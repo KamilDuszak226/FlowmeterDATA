@@ -1,0 +1,12 @@
+odsprzeganie 
+in- 1.03 MOhm
+in+ 1.00 MOhm
+
+Rg próba z zasilaczem
+9.76 kOhm - wzmocnienie około 13x
+98.1 Ohm - wzmocnienie około 1000x
+
+
+Opór kabelków ze śrubami/sondami około 0.1 Ohm
+
+2.92 kOhm Rg AD2 - wzmocnienie około 35x
