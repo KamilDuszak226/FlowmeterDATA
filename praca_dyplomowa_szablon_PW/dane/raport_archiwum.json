@@ -1,0 +1,56 @@
+{
+  "source_sha256": "9e945f03b0f820de36017b457ada05d0e9f6669d8eb5a9808df8220acbc7afdf",
+  "buffers": 10,
+  "fs_Hz": 80000,
+  "samples_per_buffer": 8192,
+  "duration_N_over_fs_s": 0.1024,
+  "last_sample_time_s": 0.1023875,
+  "statistics_ranges": {
+    "C1": {
+      "mean_V": [
+        -0.0012299393138609383,
+        -0.0011515273760671614
+      ],
+      "median_V": [
+        -0.0011094195480550702,
+        -0.0011094195480550702
+      ],
+      "sample_sd_V": [
+        0.002171274115462053,
+        0.0024279283731316365
+      ],
+      "min_V": [
+        -0.04325840868234775,
+        -0.03786333807315829
+      ],
+      "max_V": [
+        0.01945928714947976,
+        0.0336213474986021
+      ]
+    },
+    "C2": {
+      "mean_V": [
+        3.4111047353137893,
+        3.418235464100807
+      ],
+      "median_V": [
+        3.3743449521541593,
+        3.3743449521541593
+      ],
+      "sample_sd_V": [
+        0.13779967966528353,
+        0.14716142040366453
+      ],
+      "min_V": [
+        3.210268544249728,
+        3.24010061841417
+      ],
+      "max_V": [
+        4.478131696238513,
+        4.586272965084616
+      ]
+    }
+  },
+  "scope0buffer_format": "reverse-engineered; check native WaveForms CSV before final submission",
+  "interpretation": "No channel mapping, flow values, magnetic phase or trial labels. Not a calibrated flow measurement."
+}
