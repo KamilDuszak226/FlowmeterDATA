@@ -1,0 +1,72 @@
+2026-10-07
+korzystam z:
+-Miernik SANWA CD731a
+-Rezystory 0.25W 1%
+
+*Odsprzęganie:
+in- 1.03 MOhm
+in+ 1.00 MOhm
+
+*Rg próba z zasilaczem QL355T Power Supply:
+9.76 kOhm - wzmocnienie około 11.24x - do obliczenia dokładnie
+98.1 Ohm - wzmocnienie około 1020x - do obliczenia dokładnie
+Zostały wykonane zdjęcia - na ich podstawie można zrobić charakterystykę układu elektrycznego.
+
+*pomiar oporu kabelków ze śrubami/sondami -> około 0.1 Ohm opór między powierzchnią stykającą z wodą a pinem male, który zostaje wpięty w płytkę stykową.
+
+*Próba na przepływomierzu grawitacyjnym 10mm z Analog Discovery 2:
+Rg = 2.92 kOhm - wzmocnienie około 35.2x - do obliczenia dokładnie
+->brak znacznej odpowiedzi
+
+2026-10-09
+Dzisiaj testowany będzie przepływomierz grawitacyjny 5mm z Analog Discovery oraz na oscyloskopie - wzmacniacz AD623.
+
+Rg = 98.8 Ohm - wzmocnienie około 1013x - do obliczenia dokładnie
+AD623 się przesyciło - DC 5V output
+
+Rg = 1.286 kOhm - wzmocnienie około 78.76x - do obliczenia dokładnie
+AD623 się przesyciło - DC 5V output
+
+Rg = 9.83 kOhm - wzmocnienie około 11.1x - do obliczenia dokładnie
+SUKCES!!!!!!!!!!!!!!!!! dane w pliku: Official_data_N1_Rg-9dot83_kOhm
+Official_data_N2_Rg-9dot83_kOhm
+Official_data_N3_Rg-9dot83_kOhm
+
+Rg = 4.58 kOhm - wzmocnienie około 22.8x - do obliczenia dokładnie
+AD623 się przesyciło - DC 5V output
+
+Rg = 5.40 kOhm - wzmocnienie około 19.5x - do obliczenia dokładnie
+AD623 się przesyciło - DC 5V output
+
+Rg = 6.60 kOhm - wzmocnienie około 16.15x - do obliczenia dokładnie
+SUKCES!!!!!!!!!!!!!!!!! dane w pliku: Official_data_N1_Rg-6dot60_kOhm
+Po powyższym pomiarze dodałem więcej NaCl do wody.
+Official_data_N2_Rg-6dot60_kOhm
+Official_data_N3_Rg-6dot60_kOhm
+Official_data_N4_Rg-6dot60_kOhm
+
+*Pomiary przewodności wody
+Odniesienie:
++101.64 g wody ustronianka - 537 uS/cm
++0.06 g NaCl - 1748 uS/cm
++0.29 g NaCl (łącznie +0.35 g naCl) - 4247 uS/cm
++0.21 g NaCl (łącznie +0.56 g naCl) - POZA SKALĄ
++12.37 g wody ustronianka (łącznie +114.01 g wody)- POZA SKALĄ
++9.57 g wody ustronianka (łącznie +123.58 g wody)- POZA SKALĄ
++19.80 g wody ustronianka (łącznie +143.38 g wody)- POZA SKALĄ
++24.96 g wody ustronianka (łącznie +168.34 g wody)- POZA SKALĄ
++28.10 g wody ustronianka (łącznie +196.44 g wody)- 9490 uS/cm
+Stężenie ostateczne: [0.56/(196.44+0.56)]*100% = 0.28426% NaCl w roztworze NaCl z wodą ustronianka daje przewodność 9490 uS/cm
+
+Kolejna seria pomiarów będzie z wodą o przewodności 8346 uS/cm
+Rg = 6.60 kOhm - wzmocnienie około 16.15x - do obliczenia dokładnie
+Bez sukcesu, będę musiał korzystać z o wiele większego stężenia i badać przewodność poprzez rozcieńczanie roztworu do momentu możliwości pomiaru bez przekroczenia skali.
+
++9.61 g roztworu solnego wykorzystanego do wcześniejszych sukcesów
++119.52 g wody ustronianka 537 uS/cm (łącznie +129.13 g roztworu) - 5647 uS/cm
+
+A więc roztwór solny wykorzystywany wcześniej do:
+Official_data_N2_Rg-6dot60_kOhm
+Official_data_N3_Rg-6dot60_kOhm
+Official_data_N4_Rg-6dot60_kOhm
+ma przewodność równą około 69201 uS/cm
