@@ -1,0 +1,71 @@
+% Metodyka oceny i kontroli pomiaru
+\section{Zakres danych a plan kontrolny}
+Metodyka powinna rozróżniać próby faktycznie wykonane od prób niezbędnych do pełnej walidacji. W dostępnej dokumentacji są konstrukcja, kod i archiwum sygnałów, ale nie ma jednolitego protokołu z wartościami $Q$, fazą pola i przypisaniem kanałów dla każdej serii. Poniższe procedury określają wymagania wobec wyniku. Bez potwierdzenia w dzienniku nie są przedstawiane jako wykonane.
+
+Pełne sprawdzenie czujnika składa się z kontroli toru elektronicznego, warunków hydraulicznych, pola i odpowiedzi całego urządzenia. Takie rozdzielenie umożliwia ocenę przyczyny, gdy nie ma sygnału. Zamiana wzmacniacza, rodzaju wody i ustawienia magnesów jednocześnie uniemożliwia przypisanie zmiany wyniku do jednej z tych czynności.
+
+\section{Sprawdzenie toru na znanym sygnale}
+Pierwsza kontrola dotyczy liniowego odczytu małego napięcia. Elektrody należy odłączyć od wejścia, a następnie wprowadzić znaną różnicę potencjałów z zachowaniem dopuszczalnego napięcia wspólnego i ścieżki dla prądów polaryzacji. Sygnał testowy powinien obejmować co najmniej zero, oba znaki i zakres odpowiadający oczekiwanemu sygnałowi z cieczy. Nie wystarcza pojedynczy duży sygnał, ponieważ może on nie wykazać ograniczeń przy poziomie dziesiątek mikrovoltów.
+
+Jeśli wykorzystuje się dzielnik, jego napięcie wyjściowe i rezystancję Thevenina trzeba uwzględnić w ocenie. Ustawienie generatora jest wartością zadaną, a nie samoistną referencją dla napięcia po dzielniku. Wzmocnienie wyznacza się z nachylenia charakterystyki:
+\begin{equation}
+ \widehat G=\frac{\Delta V_{out}}{\Delta U_{in}},
+\end{equation}
+przy niezmienionym REF. Dla kilku punktów można dopasować prostą $V_{out}=a+G U_{in}$ i zbadać reszty. Zmiana polaryzacji ujawnia niesymetrię oraz obcięcie jednej części odpowiedzi.
+
+Należy zachować odczyty zasilania i wejść oraz przebieg wyjścia. Test z wejściami zwartymi przy poprawnym napięciu wspólnym określa tło elektroniki; test z rezystancją zbliżoną do źródła pomaga ocenić obciążenie. Zwarcie wejść do dowolnej masy nie jest właściwym testem, jeśli narusza zakres dopuszczalny użytego wzmacniacza.
+
+\TODO{M01}{Wstawić wyniki wykonanej kontroli znanego sygnału: schemat, wartości wejściowe i ich sposób pomiaru, $V_{out}$, $G$, zakres liniowy, offset oraz wykres. Jeśli kontroli nie wykonano i nie da się jej wykonać przed zamknięciem pracy, napisać wprost „nie zweryfikowano toru na znanym sygnale o oczekiwanej amplitudzie” i zachować to ograniczenie we wnioskach.}
+
+\section{Niezależna ocena przepływu}
+Przepływ należy ustalić niezależnie od badanego czujnika. Dostępny mechaniczny przepływomierz może służyć jako porównawczy, jeżeli określono jego przelicznik i zakres działania. Samo oznaczenie handlowe lub katalogowe nie jest wzorcowaniem danego egzemplarza. Przy małym przepływie objętość lub masa zebranej wody w mierzonym czasie może stanowić prostą referencję laboratoryjną.
+
+W układzie grawitacyjnym każdy pomiar powinien zawierać przedział zbierania wody i odpowiadający mu przedział zapisu elektrycznego. Gdy poziom szybko maleje, średnia z całego zbiornika nie opisuje pojedynczego półokresu wzbudzenia. Można porównywać średnią synchronicznej odpowiedzi z tego samego okna albo wykonywać krótsze, powtarzalne przedziały przy określonym poziomie napełnienia. Sposób postępowania i ewentualny błąd synchronizacji trzeba podać.
+
+Sprawdzenie hydrauliki obejmuje obserwację zwilżenia elektrod, pęcherzyków i zasysania powietrza. Jeżeli kanał nie jest pełny, w obliczeniach nie stosuje się $A=\pi D^2/4$ bez dodatkowego modelu. Próbę $Q=0$ najlepiej przeprowadzić dla wypełnionego czujnika, zachowując położenie cieczy i połączenia. Opróżnienie czujnika zmienia jednocześnie jego impedancję i warunki odbioru zakłóceń.
+
+\TODO{M02}{Podać rzeczywiste pomiary objętości lub masy, czasu, temperatury i poziomu napełnienia. Wpisać użyte przyrządy i ich rozdzielczość. Jeśli korzystano z przepływomierza wirnikowego, dołączyć jego kalibrację lub uczciwie nazwać go wskaźnikiem porównawczym. Nie zastępować tej tabeli wartościami z prawa Torricellego.}
+
+\section{Ocena pola i czasu ustalania}
+Pomiar pola powinien dotyczyć końcowego ustawienia magnesów. Minimum stanowią wartość i zwrot składowej poprzecznej w strefie elektrod dla obu polaryzacji. Mapa kilku punktów przekroju i osi pozwala sprawdzić, czy jeden odczyt jest reprezentatywny. Pełna symulacja 3D nie jest konieczna do opisania wyniku negatywnego, ale nie można twierdzić, że pole jest jednorodne bez pomiaru lub zweryfikowanego modelu.
+
+Przy wzbudzeniu zmiennym należy znać czas ustalania. Pomiar prądu cewki może wskazywać jego dynamikę, lecz sam nie określa całego przebiegu indukcji w rdzeniu. W razie braku szybkiego pomiaru pola można przynajmniej porównać napięcie przy różnych czasach półokresu, zachowując pozostałe warunki. Taka próba jest kontrolą wpływu dynamiki, nie pomiarem $B(t)$.
+
+Okno odczytu wybiera się po obserwacji odpowiedzi, a nie tylko jako arbitralnie ostatnie kilka milisekund. Jeżeli w półokresie 50 ms sygnał nie osiąga stanu ustalonego, model dwóch płaskich poziomów wymaga zmiany albo półokres należy wydłużyć. Zapis powinien obejmować znacznik stanu sterowania, aby położenie okien było odtwarzalne.
+
+\TODO{M03}{Wstawić wykonane pomiary pola albo prądu i ich warunki. Podać czas pomijania przejść i długość okna odczytu, jeśli rzeczywiście były stosowane. Jeśli brak kanału synchronizacji, pozostawić informację, że pełna demodulacja archiwum nie jest możliwa.}
+
+\section{Próby rozdzielające przepływ i zakłócenia}
+Odpowiedź przepływowa powinna mieć przewidywaną zależność od znaków $Q$ i $B$. Dla tej samej cieczy i konfiguracji należy porównać co najmniej: wypełniony czujnik bez przepływu, przepływ bez wzbudzenia oraz przepływ przy obu znakach pola. Jeżeli technicznie możliwe jest odwrócenie przepływu, daje ono dodatkową niezależną kontrolę. W układzie grawitacyjnym nie należy deklarować odwrócenia przepływu, jeżeli wymagało nieprzeprowadzonej zmiany stanowiska.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Oczekiwane własności kontrolne sygnału. Tabela opisuje model, nie wykonane wyniki.}
+\label{tab:signs}
+\begin{tabularx}{\textwidth}{p{.25\textwidth}YY}
+\toprule
+Warunek & Składowa przepływowa & Co może pozostać w odczycie \\
+\midrule
+$Q=0$, pole przełączane & Zero w modelu ustalonego ruchu & Odpowiedź na przełączanie, offset, zakłócenia \\
+$Q\ne0$, $B=0$ & Zero & Tło elektrod, ruch cieczy i zakłócenia niezwiązane z polem \\
+$Q\ne0$, $+B$ i $-B$ & Przeciwny znak przy porównywalnym $Q$ & Zakłócenie synchroniczne może również zmieniać znak \\
+$+Q$ i $-Q$, stałe $B$ & Przeciwny znak & Zmiana hydrauliki może zmienić też tło \\
+Większe $|Q|$ w tym samym układzie & Wzrost odpowiedzi w modelu liniowym & Zmiana profilu i naporu wymaga kontroli \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Przy stałym magnesie neodymowym można porównać próby „brak przepływu--przepływ--brak przepływu” oraz odwrócić magnes. Jest to użyteczny sposób ograniczenia wpływu przełączania cewek, o ile położenie i wartość pola pozostają porównywalne. Długi dryft elektrochemiczny nadal może utrudniać takie porównanie. Każda próba powinna zachować identyfikator, a kolejność wykonania nie powinna być pomijana w analizie.
+
+\TODO{M04}{Uzupełnić macierz faktycznie wykonanych prób: identyfikator, konfiguracja, $Q$, znak i wartość $B$, rodzaj wody, plik z przebiegiem, powtórzenia i obserwacja. Przy próbach niewykonanych wpisać „niewykonana”, zamiast pozostawiać opis sugerujący realizację. Podjęte próby izolacji powiązać z tym samym zestawem warunków przed i po zmianie.}
+
+\section{Rejestracja i opracowanie sygnałów}
+Podstawowym materiałem powinien być surowy przebieg napięcia z jednostkami, częstotliwością próbkowania, czasem, ustawieniami zakresu i opisem kanałów. Wariant z przełączaniem wymaga znacznika polaryzacji albo zarejestrowanego prądu lub pola. Zrzut ekranu służy prezentacji, lecz nie zastępuje pliku próbek. Należy zachować zarówno dane przed obróbką, jak i kod analizy.
+
+Przed obliczaniem średnich trzeba sprawdzić obcięcie, skoki, brakujące próbki i zakres napięcia wspólnego. Nie wolno usuwać pików wyłącznie dlatego, że utrudniają uzyskanie oczekiwanego wyniku. Jeśli zdefiniowano okno pomijania przełączeń, stosuje się je jednakowo do prób z przepływem i bez niego oraz uzasadnia na podstawie dynamiki. Filtracja powinna mieć podane pasmo i opóźnienie.
+
+Dla każdego warunku wyznacza się taki sam estymator odpowiedzi, na przykład \eqref{eq:demod}, a następnie porównuje jego rozkład z próbą zerową. Jeżeli istnieje seria znanych przepływów, można dopasować $S=a+bQ$ i podać niepewność nachylenia oraz reszty. Bez takiej serii nie prezentuje się modelowej prostej jako charakterystyki wzorcowania.
+
+Analiza widma krótkiego zapisu może wskazywać okresowe składowe, ale rozdzielczość częstotliwości jest ograniczona przez długość okna, $\Delta f\simeq1/T$. Dla około 0,1024 s wynosi ona około 9,77 Hz. Taki pojedynczy bufor jest zbyt krótki do dobrej oceny stabilności i precyzyjnego rozdzielenia częstotliwości leżących blisko siebie. Przypisanie źródła zakłócenia wymaga zmiany kontrolowanej, a nie tylko identyfikacji piku w widmie.
+
+\TODO{M05}{Wpisać rzeczywiste ustawienia końcowej akwizycji i algorytm użyty do oceny wyniku. Dołączyć eksport CSV z WaveForms, opis kanałów oraz dziennik, w którym każdy plik ma przypisaną próbę. Jeżeli oceniano wynik wyłącznie wizualnie, nazwać to obserwacją jakościową i nie przypisywać jej liczbowej granicy detekcji.}

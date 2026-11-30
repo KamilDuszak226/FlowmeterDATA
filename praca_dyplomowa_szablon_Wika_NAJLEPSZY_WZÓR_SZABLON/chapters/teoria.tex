@@ -1,0 +1,327 @@
+% Model fizyczny i skala sygnału
+\section{Indukcja ruchowa i siła Lorentza}
+Na nośnik ładunku $q$ poruszający się z prędkością $\mathbf u$ w polach elektrycznym i magnetycznym działa siła
+\begin{equation}
+ \mathbf F=q\left(\mathbf E+\mathbf u\times\mathbf B\right).
+ \label{eq:lorentz}
+\end{equation}
+W wodzie przewodzenie wiąże się z obecnością jonów. Składowa ich ruchu wynikająca z unoszenia przez ciecz powoduje poprzeczne działanie pola magnetycznego. Rozdzielenie ładunku i warunki przewodzenia prowadzą do wytworzenia pola elektrycznego oraz różnicy potencjałów odczytywanej przez elektrody. Zjawisko nazywa się indukcją ruchową. Można je opisywać w ramach prawa indukcji i elektrodynamiki poruszającego się przewodnika. Nie wymaga ono wirnika ani czujnika Halla.
+
+Uogólniona postać prawa indukcji dla poruszającego się konturu $C(t)$ brzmi
+\begin{equation}
+ \oint_{C(t)}\left(\mathbf E+\mathbf v_C\times\mathbf B\right)\cdot d\mathbf l
+ =-\frac{d}{dt}\int_{S(t)}\mathbf B\cdot d\mathbf S.
+ \label{eq:faraday}
+\end{equation}
+Prędkość $\mathbf v_C$ dotyczy elementu konturu, a pochodna obejmuje zmianę strumienia przez poruszającą się powierzchnię. Dla stacjonarnego przepływu w stałym polu możliwy jest sygnał przepływowy bez okresowego przełączania magnesu. Zmiana polaryzacji jest sposobem rozdzielania użytecznej odpowiedzi i tła, a nie warunkiem powstawania indukcji ruchowej.
+
+W elementarnym modelu jednorodnego ruchu przewodnika, przy braku prądu, równowaga odpowiada $\mathbf E=-\mathbf v\times\mathbf B$. Jeżeli linia łącząca elektrody jest równoległa do $\mathbf v\times\mathbf B$, napięcie ma moduł
+\begin{equation}
+ |U_f|=Bv\ell_e.
+ \label{eq:elementary}
+\end{equation}
+Kierunek przepływu, indukcji i rozstawu elektrod powinny tworzyć trzy wzajemnie prostopadłe osie. Elektrody ustawione wzdłuż pola albo wzdłuż przepływu nie mierzą maksymalnej składowej wynikającej z tego modelu. Znak napięcia zależy od oznaczenia elektrod; powinien zmienić się po odwróceniu pola przy niezmienionym przepływie.
+
+Nie można jednak zakładać, że $\mathbf J=0$ w każdym punkcie rzeczywistej cieczy tylko dlatego, że wzmacniacz pobiera mały prąd. W niejednorodnym polu i przy niejednorodnej prędkości mogą istnieć wewnętrzne drogi prądowe. Dlatego wzór \eqref{eq:elementary} jest punktem wyjścia, a nie pełnym rozwiązaniem dla dowolnej geometrii.
+
+\section{Równanie potencjału i warunki brzegowe}
+Dla cieczy omowej, w przybliżeniu quasi-statycznym, uogólnione prawo Ohma można zapisać jako
+\begin{equation}
+ \mathbf J=\sigma\left(-\nabla\varphi-\frac{\partial\mathbf A_m}{\partial t}
+                     +\mathbf v\times\mathbf B\right),
+ \label{eq:ohm}
+\end{equation}
+gdzie $\mathbf A_m$ jest potencjałem wektorowym pola magnetycznego. W stacjonarnym polu jego pochodna czasowa znika. Z zachowania ładunku, przy zaniedbaniu akumulacji w objętości cieczy, wynika $\nabla\cdot\mathbf J=0$. Otrzymuje się wówczas
+\begin{equation}
+ \nabla\cdot(\sigma\nabla\varphi)
+ =\nabla\cdot\left[\sigma(\mathbf v\times\mathbf B)\right].
+ \label{eq:potential}
+\end{equation}
+Przy stałej, jednorodnej i izotropowej konduktywności:
+\begin{equation}
+ \nabla^2\varphi=\nabla\cdot(\mathbf v\times\mathbf B).
+ \label{eq:poisson}
+\end{equation}
+Równanie to jest podstawą opisu przestrzennego omawianego w literaturze \cite{fox2023}. Jego wyprowadzenie pokazuje, że wartość $\sigma$ może nie występować w idealnym rozwiązaniu potencjału, mimo że zdolność cieczy do przewodzenia jest niezbędna dla działania rzeczywistego przetwornika.
+
+Na izolującej ścianie obowiązuje warunek braku prądu normalnego:
+\begin{equation}
+ \mathbf n\cdot\mathbf J=0.
+ \label{eq:boundary}
+\end{equation}
+Na elektrodach należy uwzględnić ich powierzchnię, potencjał i obciążenie. Dla idealnego wejścia napięciowego sumaryczny prąd pobierany przez elektrodę jest pomijalny. Jeżeli występuje dodatkowa elektroda odniesienia połączona z masą, warunki elektryczne są inne niż dla całkowicie izolowanej objętości. Geometria i impedancja tego połączenia należą do opisu przyrządu.
+
+Przy warunkach wyłącznie typu Neumanna potencjał jest określony z dokładnością do stałej. Napięcie między dwiema elektrodami pozostaje jednoznaczne, lecz elektronika musi mieć ustalony dopuszczalny potencjał wspólny. Uziemienie cieczy, napięcie REF wzmacniacza i masa oscyloskopu pełnią różne funkcje. Nie należy utożsamiać tych pojęć.
+
+\section{Funkcja wagowa i ograniczenia uproszczonego modelu}
+Dla liniowego problemu przewodzenia można wprowadzić pomocniczy rozkład gęstości prądu $\mathbf J_w$: prąd $I_w$ przepuszczany między elektrodami w tej samej geometrii, lecz bez przepływu. Zgodnie z zasadą wzajemności odpowiedź przepływowa może zostać zapisana, przy odpowiednim wyborze zwrotów, jako
+\begin{equation}
+ U_f=\frac{1}{I_w}\int_{\Omega}
+        \mathbf v\cdot(\mathbf B\times\mathbf J_w)\,dV
+     =\int_{\Omega}\mathbf v\cdot\mathbf W\,dV,
+ \qquad \mathbf W=\frac{\mathbf B\times\mathbf J_w}{I_w}.
+ \label{eq:weight}
+\end{equation}
+Zmiana definicji dodatniej elektrody zmienia znak wyrażenia. Znaczenie fizyczne pozostaje takie samo: różne obszary cieczy mogą wnosić różny wkład do odczytu. Bevir analizował warunki niezależności wskazania od profilu przepływu; warunek $\nabla\times\mathbf W=0$ z odpowiednim zachowaniem funkcji wagowej poza obszarem przepływu dotyczy jego modelu i założeń \cite{bevir1970}. Nie jest automatycznie spełniony dla dowolnego układu dwóch śrub i punktowego magnesu.
+
+W praktycznych obliczeniach wprowadza się zapis
+\begin{equation}
+ U_f=kBD\overline v,
+ \label{eq:bdv}
+\end{equation}
+zakładając pełny przekrój kołowy oraz elektrody po przeciwnych stronach średnicy. Współczynnik $k$ zawiera wpływ geometrii elektrod, rozkładu pola i prędkości oraz warunków elektrycznych. Przyjęcie $k=1$ jest uproszczeniem modelowym. Jeżeli $B$ oznacza jedynie wartość odczytaną w jednym punkcie, nie ma ogólnego uzasadnienia dla założenia $0<k<1$. Nie należy dowolnie dobierać $k$ w celu dopasowania nieznanego sygnału do oczekiwań.
+
+Skończona długość obszaru pola oznacza konieczność uwzględnienia jego zaniku przed i za elektrodami. Pole w centrum nie określa efektywnej czułości. Analogicznie, kanał niepełny albo ciecz omijająca powierzchnie elektrod zmienia obszar $\Omega$ i warunki brzegowe. Są to możliwe ograniczenia modelu, a nie potwierdzone przyczyny wyniku tego eksperymentu.
+
+\section{Związek napięcia z przepływem objętościowym}
+Definicja strumienia objętości ma postać
+\begin{equation}
+ Q=\int_A\mathbf v\cdot\mathbf n_A\,dA,
+ \qquad Q=A\overline v.
+\end{equation}
+Dla pełnego kanału kołowego $A=\pi D^2/4$. Po podstawieniu do \eqref{eq:bdv}:
+\begin{equation}
+ U_f=\frac{4kBQ}{\pi D}.
+ \label{eq:uq}
+\end{equation}
+Jednostki trzeba ujednolicić przed obliczeniami:
+\begin{equation}
+ 1\jedn{L/min}=\frac{10^{-3}}{60}\jedn{m^3/s},
+ \qquad 1\jedn{mT}=10^{-3}\jedn{T}.
+\end{equation}
+Wzór \eqref{eq:uq} prowadzi do różnych wniosków zależnie od tego, co utrzymuje się stałe. Przy tej samej prędkości zwiększenie $D$ zwiększa napięcie. Przy tym samym $Q$ zwiększenie $D$ zmniejsza napięcie, ponieważ prędkość maleje jak $D^{-2}$. Przy niezmienionych $B$ i $k$ zmiana z 5 mm na 10 mm zmniejsza napięcie o połowę dla tego samego strumienia objętości. Nie jest to prognoza porównania obu prototypów, jeżeli zmienił się również przepływ lub pole.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Obliczenia orientacyjne dla $D=10$ mm i $k=1$. Historyczne odczyty $B$ służą jako scenariusze, a nie pomiary pola nowego prototypu.}
+\label{tab:model}
+\begin{tabular}{rrrrr}
+\toprule
+\shortstack{$Q$\\{}[L/min]} & \shortstack{$\overline v$\\{}[m/s]} & \shortstack{$U_f$ [$\mu$V]\\272 mT} & \shortstack{$U_f$ [$\mu$V]\\41,5 mT} & \shortstack{$G U_f$ [mV]\\41,5 mT, $G=100$} \\
+\midrule
+0,1 & 0,0212 & 57,7 & 8,81 & 0,881 \\
+0,3 & 0,0637 & 173,2 & 26,42 & 2,642 \\
+0,5 & 0,1061 & 288,6 & 44,03 & 4,403 \\
+1,0 & 0,2122 & 577,2 & 88,06 & 8,806 \\
+2,0 & 0,4244 & 1154,4 & 176,13 & 17,613 \\
+5,0 & 1,0610 & 2885,9 & 440,32 & 44,032 \\
+\bottomrule
+\end{tabular}
+\par\medskip\footnotesize Ostatnia kolumna zakłada wyłącznie przykładowe $G=100$; nie oznacza potwierdzonego wzmocnienia używanego modułu.
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.88\textwidth]{model_napiecia.pdf}
+\caption{Model napięcia w pełnym kanale 10 mm dla dwóch scenariuszy pola. Linie pochodzą z równania \eqref{eq:uq}, nie z pomiarów.}
+\label{fig:model}
+\end{figure}
+
+Dla $Q=1$ L/min wartości z tabeli wynoszą odpowiednio około 577 i 88 $\mu$V. Napięcie 8 mV w tym samym modelu wymagałoby około 13,9 L/min przy 272 mT lub 90,8 L/min przy 41,5 mT. Takie obliczenie nie określa rzeczywistego przepływu stanowiska, ale pokazuje, że wcześniejszego oszacowania 8 mV nie można zachować bez wskazania odpowiadających mu parametrów. Różnica między polami wynosi około 6,55 razy; skala sygnału z elektromagnesami jest odpowiednio mniejsza, jeżeli pozostałe warunki są takie same.
+
+\TODO{T01}{Odtworzyć własne wcześniejsze obliczenie 8 mV: średnicę i rozstaw elektrod, wartość $B$, prędkość lub $Q$, jednostki oraz geometrię. Podać, które wartości były zmierzone, a które założone. Jeżeli obliczenie dotyczyło starszego prototypu, pozostawić je jako historyczne i skorygować jego interpretację.}
+
+\section{Hydraulika stanowiska grawitacyjnego}
+Źródłem naporu w finalnym wariancie jest wysokość swobodnej powierzchni wody nad wylotem. Dla cieczy nieściśliwej w przybliżeniu quasi-ustalonym równanie energii między powierzchnią w zbiorniku i wylotem ma postać
+\begin{equation}
+ \frac{p_1}{\rho g}+z_1+\alpha_1\frac{v_1^2}{2g}
+ =\frac{p_2}{\rho g}+z_2+\alpha_2\frac{v_2^2}{2g}+h_L.
+ \label{eq:bernoulli}
+\end{equation}
+Współczynniki $\alpha$ opisują wpływ profilu prędkości na strumień energii. Przy wylocie do atmosfery $p_1=p_2$; jeżeli zbiornik ma znacznie większy przekrój niż wylot, można orientacyjnie zaniedbać $v_1$. Dla modelu idealnego, bez strat i z $\alpha_2=1$, otrzymuje się prawo Torricellego:
+\begin{equation}
+ v_2\simeq\sqrt{2gH},\qquad Q\simeq A\sqrt{2gH}.
+ \label{eq:torricelli}
+\end{equation}
+W uproszczonym opisie rzeczywistego wypływu wprowadza się $C_d$:
+\begin{equation}
+ Q=C_d A\sqrt{2gH}.
+ \label{eq:cd}
+\end{equation}
+Wartość $C_d$ zależy od geometrii i warunków ruchu. Nie została zmierzona dla wykonanego lejka. W dłuższym układzie przewodów wygodniej wyrazić straty jako
+\begin{equation}
+ h_L=\left(f\frac{L_h}{D_h}+\sum_j K_j\right)\frac{v_h^2}{2g},
+ \label{eq:loss}
+\end{equation}
+z odpowiednimi prędkościami i średnicami poszczególnych odcinków. Współczynników strat nie należy przyjmować jako wartości doświadczalnych bez rozpoznania elementów stanowiska.
+
+Jeżeli łączna wysokość 20 cm jest rzeczywistą wysokością powierzchni wody nad swobodnym wylotem, model \eqref{eq:torricelli} daje $v_2\simeq1{,}98$ m/s i $Q\simeq9{,}33$ L/min dla otworu 10 mm. Jest to scenariusz idealny, nie pomiar ani ogólna granica dla układu z dodatkowymi przewodami. Niższy wylot zwiększa napór, a straty hydrauliczne zmniejszają przepływ. Dla tego scenariusza napięcia wynoszą około 5,39 mV i 0,822 mV przy dwóch historycznych wartościach pola.
+
+Podczas opróżniania zbiornika poziom zmienia się zgodnie z bilansem
+\begin{equation}
+ A_z(H)\frac{dH}{dt}=-Q(H),
+ \label{eq:drain}
+\end{equation}
+gdzie $A_z(H)$ jest polem poziomego przekroju zbiornika. W części walcowej jest stałe, a w części stożkowej zmienia się z poziomem. Przepływ grawitacyjny eliminuje silnik pompy z bezpośredniej funkcji wymuszania, ale nie zapewnia stałego $Q$. Nie oznacza też pełnego odizolowania elektrycznego: sterownik cewek i połączenia mas nadal mogą wprowadzać zakłócenia.
+
+\subsection{Profil przepływu i liczba Reynoldsa}
+Charakter ruchu zależy między innymi od liczby Reynoldsa:
+\begin{equation}
+ \mathrm{Re}=\frac{\rho\overline v D}{\mu}=\frac{\overline v D}{\nu},
+\end{equation}
+gdzie $\nu$ jest lepkością kinematyczną. Przy wyłącznie przykładowym $\nu=10^{-6}$ m$^2$/s, $D=10$ mm i $Q=1$ L/min otrzymuje się $\mathrm{Re}\simeq2122$. Nie jest to wynik pomiaru temperatury ani rozpoznania przepływu w prototypie. Pokazuje, że wymuszanie grawitacyjne nie oznacza automatycznie ruchu laminarnego. Dopływ ze stożka, krótka szyjka i wystające elementy mogą zmieniać profil również wtedy, gdy średni przepływ jest powtarzalny. Nie określono tego profilu na podstawie samych wymiarów.
+
+\section{Przewodność, twardość i warunki kontaktu}
+Konduktywność opisuje elektryczną odpowiedź roztworu i zależy od rodzaju oraz stężenia jonów i temperatury. Twardość wody odnosi się przede wszystkim do zawartości jonów wapnia i magnezu. Są to różne wielkości. Możliwa jest zmiana konduktywności bez odpowiadającej jej zmiany twardości, dlatego dodanie soli nie stanowi samo w sobie badania twardości.
+
+Jednostki spełniają zależność
+\begin{equation}
+ 1\jedn{\mu S/cm}=10^{-4}\jedn{S/m}.
+\end{equation}
+W modelu \eqref{eq:poisson} jednorodna konduktywność się skraca. W urządzeniu rzeczywistym mniejsza konduktywność zwiększa impedancję źródła i znaczenie obciążenia wejścia, prądów polaryzacji oraz zakłóceń. Dlatego nie należy uzasadniać braku odczytu wyłącznie zdaniem „woda miała za mało jonów”, jeżeli konduktywności nie zmierzono i nie zweryfikowano toru.
+
+Nie istnieje jedna wartość minimalnej konduktywności właściwa dla wszystkich przepływomierzy. Zapis o 10 $\mu$S/cm w pierwotnym opisie należy potraktować jako orientacyjne założenie, a nie uniwersalne kryterium fizyczne. Minimalna wartość dla konkretnego przyrządu zależy od jego elektrod i elektroniki. Dobra izolacja korpusu nie usuwa potencjałów elektrochemicznych metal--ciecz.
+
+\section{Model elektryczny elektrod}
+Kontakt elektrody z elektrolitem może być opisywany potencjałem elektrochemicznym i impedancją zależną od częstotliwości. Najprostszy model ma rezystancję roztworu $R_s$ oraz równoległe połączenie rezystancji przeniesienia ładunku $R_{ct}$ i pojemności warstwy podwójnej $C_{dl}$:
+\begin{equation}
+ Z_e(\omega)=R_s+\left(\frac{1}{R_{ct}}+j\omega C_{dl}\right)^{-1}.
+ \label{eq:electrode}
+\end{equation}
+Model pomija między innymi bardziej złożone procesy dyfuzji i niejednorodność powierzchni. Nie wyznaczono jego parametrów dla śrub użytych w prototypie. Ujęcie RC jest jednak uzasadnioną strukturą do analizy dynamiki, co pokazuje identyfikacja przeprowadzona dla innego przetwornika \cite{brykalski2016}.
+
+Dla źródła o impedancji różnicowej $Z_s$ i wejścia $Z_{in}$ napięcie doprowadzone do wzmacniacza może być w uproszczeniu równe
+\begin{equation}
+ U_d=U_s\frac{Z_{in}}{Z_s+Z_{in}}.
+ \label{eq:loading}
+\end{equation}
+Duża nominalna impedancja samego układu scalonego nie wyklucza obciążenia przez rezystory i kondensatory na gotowym module, upływność płytki ani przewody. Należy analizować cały tor. Różnica potencjałów spoczynkowych elektrod także podlega wzmocnieniu i może być większa od sygnału przepływowego.
+
+Prądy polaryzacji przy różnych impedancjach wejściowych dają w przybliżeniu dodatkową różnicę
+\begin{equation}
+ U_{Ib}\simeq I_{b+}Z_+-I_{b-}Z_-.
+\end{equation}
+Symetryczny układ mechaniczny nie gwarantuje $Z_+=Z_-$. Materiał, powierzchnia zwilżona, utlenienie i sposób styku muszą być opisane. Zasilanie bateryjne albo izolacja przewodów nie zastępują ustalenia ścieżki dla prądów polaryzacji.
+
+\section{Wzmacniacz pomiarowy i warunki pracy}
+W zakresie liniowym napięcie wyjściowe ma postać
+\begin{equation}
+ V_{out}=V_{\mathrm{REF}}+G(V_{+IN}-V_{-IN}).
+ \label{eq:amp}
+\end{equation}
+Do tej zależności w praktyce dochodzą offset i błędy toru. Napięcie REF przesuwa punkt zerowy wyjścia; nie jest regulacją wzmocnienia. Napięcie wspólne wejść
+\begin{equation}
+ V_{\mathrm{CM}}=\frac{V_{+IN}+V_{-IN}}{2}
+\end{equation}
+musi mieścić się w zakresie zależnym od zasilania, $G$ i $V_{out}$. Sprawdzenie jedynie napięcia na wyjściu nie wystarcza do wykluczenia nasycenia stopni wewnętrznych.
+
+Wzmocnienie ustala rezystor $R_G$. Według dokumentacji producentów:
+\begin{align}
+ G_{\mathrm{AD623}}&=1+\frac{100\jedn{k\Omega}}{R_G},\label{eq:gain623}\\
+ G_{\mathrm{INA333}}&=1+\frac{100\jedn{k\Omega}}{R_G},\label{eq:gain333}\\
+ G_{\mathrm{AD8221}}&=1+\frac{49{,}4\jedn{k\Omega}}{R_G}.\label{eq:gain8221}
+\end{align}
+Są to wzory dla układu scalonego, a nie zapewnienie, że moduł ma dowolnie dostępne wyprowadzenia $R_G$ \cite{ad623,ina333,ad8221}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Różnice istotne przy wykorzystaniu dostępnych wzmacniaczy. Parametry katalogowe nie wyznaczają szumu całego stanowiska.}
+\label{tab:amps}
+\begin{tabularx}{\textwidth}{p{.14\textwidth}YYY}
+\toprule
+Cecha & AD623 & INA333 & AD8221 \\
+\midrule
+Całkowite napięcie zasilania & 2,7--12 V & 1,8--5,5 V & 4,6--36 V \\
+Szum napięciowy, orientacyjny & 35 nV/$\sqrt{\mathrm{Hz}}$,\newline typ. przy 1 kHz & 50 nV/$\sqrt{\mathrm{Hz}}$,\newline typ., $G\ge100$ & 8 nV/$\sqrt{\mathrm{Hz}}$,\newline maks. przy 1 kHz \\
+Prąd polaryzacji wejścia & 17 nA, typ. & 200 pA, maks. & 0,5 nA, typ. \\
+Piny $R_G$ & 1 i 8 & 1 i 8 & 2 i 3 \\
+Zastrzeżenie & Sprawdzić zakres wspólny i rzeczywiste $G$ & Nie zasilać z $\pm5$ V & Potwierdzić $R_G$ na module; nie jest rail-to-rail \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dobór układu zależy od impedancji elektrod, pasma i warunków zasilania. Mały prąd polaryzacji INA333 może być korzystny dla wysokiej impedancji źródła, a mniejszy szum napięciowy AD8221 dla innych warunków. Nie przeprowadzono kontrolowanego porównania tych trzech układów w tej pracy. Ich dostępność nie oznacza, że każdy został użyty w finalnej próbie.
+
+W module AD8221 ze złączami $-VSS$, GND, $+VSS$, REF, VOUT, $-IN$ i $+IN$ brak osobnych styków $R_G$ nie dowodzi wzmocnienia jednostkowego. Rezystor może znajdować się na płytce. Wzmacniacz AD8221 ma kolejno piny: 1 $-IN$, 2 $R_G$, 3 $R_G$, 4 $+IN$, 5 $-V_S$, 6 REF, 7 OUT, 8 $+V_S$. Jest to inny układ wyprowadzeń niż w AD623 i INA333.
+
+Oznaczenia rezystora na fotografii nie odczytano jednoznacznie. Gdyby był to $68\,\Omega$, wzór \eqref{eq:gain8221} dawałby $G\simeq727{,}5$, a przy $680\,\Omega$ -- $G\simeq73{,}65$. Obie wartości są wyłącznie przykładami pokazującymi znaczenie pomylenia oznaczeń. Wzmocnienie musi zostać ustalone z identyfikacji połączeń i pomiaru znanego sygnału. Nie należy podawać w pracy $G\approx74$ jako wartości zmierzonej na podstawie zdjęcia.
+
+Przy zasilaniu pojedynczym i naprzemiennej polaryzacji przepływowy sygnał jest dwubiegunowy względem jego punktu zerowego. Ustawienie $V_{\mathrm{REF}}=0$ może uniemożliwić poprawne przedstawienie ujemnej połowy na wyjściu. Należy zapewnić wymagany zakres wspólny i zapas wyjściowy. Zwiększenie $G$ nie rozwiązuje problemu nasycenia; wzmacnia także offset elektrod i zakłócenia. Oczekiwanie amplitudy 3--5 V bez analizy dostępnego zakresu wyjścia jest nieuzasadnione.
+
+\section{Zmiana polaryzacji i detekcja synchroniczna}
+Dla ustalonego przepływu i symetrycznych wartości pola można przedstawić odczyty na końcach półokresów jako
+\begin{align}
+ V_+&=V_0+GKB\overline v+n_+,\\
+ V_-&=V_0-GKB\overline v+n_-,
+\end{align}
+gdzie $K$ zawiera zależność geometryczną. Estymator składowej zmieniającej znak ma postać
+\begin{equation}
+ \widehat S=\frac{\overline V_+-\overline V_-}{2}.
+ \label{eq:demod}
+\end{equation}
+Średnie należy obliczać w oknach po zaniku przejściowych zakłóceń. Różnica usuwa stałe wspólne tło tylko wtedy, gdy jest ono dostatecznie stabilne. Nie usuwa automatycznie zakłócenia synchronicznego z przełączaniem cewek. Dlatego analogiczny pomiar przy $Q=0$ jest niezbędną próbą kontrolną.
+
+Jeżeli znane są rzeczywiste, niejednakowe moduły pola $B_+$ i $B_-$, to przy stałej prędkości i stabilnym tle:
+\begin{equation}
+ \widehat{\overline v}
+ =\frac{\overline V_+-\overline V_-}{GK(B_++B_-)}.
+\end{equation}
+Nie można zastosować tej korekcji, gdy nie zmierzono przebiegu pola albo wartości odnoszą się do innego ustawienia magnesów. Przy malejącym naporze odczyty $V_+$ i $V_-$ odpowiadają też różnym chwilom i różnym przepływom.
+
+Pomocną sekwencją kontrolną jest $+,-,-,+$ z równymi odstępami czasowymi. Dla $V_i=V_0(t_i)+s_iS$ estymator
+\begin{equation}
+ \widehat S_{\mathrm{ABBA}}=\frac{V_1-V_2-V_3+V_4}{4}
+\end{equation}
+znosi stałą i liniową zmianę tła, ponieważ sumy współczynników i ich iloczynów z czasem są równe zeru. Zachowanie tej własności wymaga jednak rzeczywistej symetrii pól, równych odstępów i odpowiednich okien. Jest to propozycja metody; dostarczony kod realizuje naprzemienne dwa stany, nie sekwencję ABBA.
+
+\section{Dynamika elektromagnesów i zakłócenia}
+W prostym obwodzie RL prąd spełnia
+\begin{equation}
+ L\frac{di}{dt}+Ri=u(t),\qquad \tau=\frac{L}{R}.
+\end{equation}
+Po idealnej zmianie napięcia z $-U$ na $+U$, gdy prąd początkowo wynosi $-I_\infty$, rozwiązanie ma postać
+\begin{equation}
+ i(t)=I_\infty\left(1-2e^{-t/\tau}\right).
+ \label{eq:rl}
+\end{equation}
+Prąd nie zmienia znaku natychmiast; w tym modelu przechodzi przez zero po $\tau\ln2$. W rzeczywistym mostku znaczenie mają sposób recyrkulacji prądu i spadki napięcia, a w rdzeniu również nieliniowość i histereza. Relacja $B\propto i$ może być tylko lokalnym przybliżeniem. Nie zmierzono $L$, $R$ ani czasu ustalania dla użytych elektromagnesów.
+
+Przełączanie generuje składowe związane ze zmianą strumienia i pojemnościowymi sprzężeniami przewodów. Obwód utworzony przez przewody elektrod może odebrać napięcie proporcjonalne do $d\Phi/dt$. Skręcenie przewodów zmniejsza powierzchnię pętli, lecz nie usuwa wszystkich sprzężeń. W praktycznym modelu rejestrowany sygnał zawiera
+\begin{equation}
+ V_{out}(t)=V_0(t)+G U_f(t)+V_{sw}(t)+V_{cm\to d}(t)+n(t).
+ \label{eq:signal}
+\end{equation}
+Składnik $V_{sw}$ obejmuje odpowiedź na przełączenia, a $V_{cm\to d}$ -- przekształcenie zakłócenia wspólnego w różnicowe wskutek asymetrii. Formuła jest strukturą analizy; bez prób kontrolnych nie rozdziela się tych składników na podstawie wyglądu wykresu.
+
+\section{Akwizycja i interpretacja uśredniania}
+Analog Discovery 2 umożliwia różnicowy odczyt napięcia. Wejście różnicowe nie zapewnia izolacji galwanicznej od masy urządzenia i komputera. Oba przewody wejścia muszą zachować dopuszczalne napięcia względem tej masy \cite{ad2manual}. Urządzenie USB, zasilacz sterownika i oscyloskop mogą tworzyć wspólną drogę połączeń, którą trzeba pokazać na schemacie.
+
+W WaveForms występują różne rodzaje uśredniania. Tryb próbkowania kanału \textit{Average} uśrednia konwersje ADC przypadające na jedną próbkę przy redukcji częstotliwości zapisu. Odrębną funkcją jest uśrednianie kolejnych akwizycji \cite{waveforms}. W dostarczonej konfiguracji wyzwalania wartość \textit{average} ma ustawienie \textit{None}. Sam napis \textit{Average} przy kanale nie dowodzi więc uśrednienia całej sekundy ani całkowitego skasowania sygnału 10 Hz.
+
+Jeśli natomiast algorytm rzeczywiście liczy średnią z pełnych, symetrycznych okresów napięcia zmieniającego znak, to składowa przepływowa może dać średnią bliską zeru. W celu zachowania informacji trzeba rejestrować jej amplitudę lub wykonywać demodulację z odniesieniem fazowym. Tempo odświeżania wyniku w interfejsie nie jest automatycznie długością okna, po którym wyznaczono tę średnią.
+
+Dobór próbkowania zależy nie tylko od częstotliwości wzbudzenia. Należy uchwycić przejścia i czas ustalania, zachować zapas czasu dla kilku okresów oraz właściwie ograniczyć pasmo analogowe. Rozdzielczość nominalna ADC nie jest granicą detekcji całego przepływomierza. Tę granicę ustala się na podstawie zweryfikowanego toru i statystyki konkretnego estymatora.
+
+\section{Niepewność i granice wnioskowania}
+Dla niezależnie mierzonego przepływu objętościowego:
+\begin{equation}
+ Q_{\mathrm{ref}}=\frac{\Delta V}{\Delta t}
+ \quad\text{lub}\quad
+ Q_{\mathrm{ref}}=\frac{\Delta m}{\rho\Delta t}.
+ \label{eq:qref}
+\end{equation}
+W odpływie zmiennym w czasie są to średnie w danym przedziale. Odczyt elektryczny porównywany z nimi musi dotyczyć tego samego przedziału. Nie należy przypisywać chwilowego napięcia końcowego do średniego przepływu z całego opróżnienia zbiornika.
+
+Dla modelu $y=f(x_1,\ldots,x_n)$ liniowa propagacja niepewności standardowej ma postać
+\begin{equation}
+ u_c^2(y)=\sum_i\left(\frac{\partial f}{\partial x_i}\right)^2 u^2(x_i)
+ +2\sum_{i<j}\frac{\partial f}{\partial x_i}\frac{\partial f}{\partial x_j}
+ u(x_i,x_j).
+ \label{eq:gum}
+\end{equation}
+Uwzględnia ona kowariancje i wymaga określenia modelu oraz źródeł niepewności \cite{gum}. Dla niezależnych $B,Q,D,k$ i napięcia \eqref{eq:uq}, z dala od zera, otrzymuje się orientacyjnie
+\begin{equation}
+ \left(\frac{u_c(U_f)}{|U_f|}\right)^2
+ =\left(\frac{u(B)}{B}\right)^2+
+  \left(\frac{u(Q)}{Q}\right)^2+
+  \left(\frac{u(D)}{D}\right)^2+
+  \left(\frac{u(k)}{k}\right)^2.
+\end{equation}
+Nieznany rozkład pola nie jest wyłącznie niepewnością wskazania gaussomierza. Stanowi także ograniczenie modelu, którego nie usuwa liczba cyfr w odczycie 272,0 mT. W tej pracy nie podano procentowej niepewności modelu, ponieważ nie określono niezbędnych wielkości wejściowych.
+
+Dla próbek $x_i$ odchylenie standardowe z próby wynosi
+\begin{equation}
+ s=\sqrt{\frac{1}{N-1}\sum_{i=1}^N(x_i-\overline x)^2}.
+\end{equation}
+Wartość $s/\sqrt N$ jest oceną niepewności średniej tylko przy odpowiednich założeniach, między innymi niezależności. Dla skorelowanych próbek efektywna liczba obserwacji jest mniejsza. W zastosowanym pomiarze przełączanie pola, zakłócenia okresowe i uśrednianie konwersji mogą naruszać założenie niezależności. Duża liczba próbek w krótkim buforze nie zastępuje powtórzeń całej próby.
+
+Po zweryfikowaniu toru można przyjąć jawne kryterium detekcji oparte na rozkładzie estymatora przy $Q=0$ i znanym prawdopodobieństwie fałszywej detekcji. Próg równy trzykrotności odchylenia standardowego jest jedynie umowną ilustracją dla odpowiedniego modelu statystycznego. Nie wyznaczono takiego progu dla aktualnego prototypu. Niewykrycie sygnału bez tych danych nie pozwala nadać mu ilościowej górnej granicy.

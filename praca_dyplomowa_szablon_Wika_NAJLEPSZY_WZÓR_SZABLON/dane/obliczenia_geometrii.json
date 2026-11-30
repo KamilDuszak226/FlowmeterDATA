@@ -1,0 +1,12 @@
+{
+  "D_channel_m": 0.01,
+  "A_channel_m2": 7.853981633974483e-05,
+  "reservoir_cylinder_m3": 0.00040212385965949355,
+  "reservoir_frustum_m3": 0.0001528908424747033,
+  "neck_m3": 3.1415926535897933e-06,
+  "total_volume_L": 0.5581562947877866,
+  "H_illustrative_m": 0.2,
+  "ideal_speed_at_H_m_s": 1.9809088823063015,
+  "ideal_Q_at_H_L_min": 9.334813188126367,
+  "warning": "Assumed internal dimensions, full neck, free outlet. Historical B values are not verified for the new prototype."
+}

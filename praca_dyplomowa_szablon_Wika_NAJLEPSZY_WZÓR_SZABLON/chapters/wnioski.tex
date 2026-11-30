@@ -1,0 +1,23 @@
+% Wnioski i kierunki dalszych prac
+\section{Wnioski wynikające z dostępnego materiału}
+\begin{enumerate}
+\item Wykonano laboratoryjne prototypy przetwornika elektromagnetycznego, układ zmiany polaryzacji oraz stanowisko wymuszające przepływ. Dokumentacja umożliwia odtworzenie części geometrii i nominalnego sterowania, ale wymaga uzupełnienia finalnej konfiguracji.
+\item Nie uzyskano wiarygodnego potwierdzenia odpowiedzi zależnej od przepływu. Cel funkcjonalny -- działający i scharakteryzowany przepływomierz -- nie został potwierdzony. Wynik jest jakościowy i dotyczy wykonanych prób.
+\item Dla pełnego kanału 10 mm skala napięcia zależy od $Q$, pola i geometrii. Historyczne odczyty 272,0 mT i 41,5 mT dają w modelu $k=1$, przy 1 L/min, około 577 i 88 $\mu$V. Liczb tych nie uznano za pomiary finalnego czujnika.
+\item Grawitacyjne wymuszanie nie zapewnia stałego przepływu podczas opróżniania zbiornika. Deklarowana geometria daje warunkowo pojemność około 0,558 L, ale nie wyznacza rzeczywistego $Q(t)$ bez danych o naporze i stratach.
+\item Zmiana polaryzacji pozwala oddzielać stałe tło tylko przy odpowiedniej synchronizacji i uwzględnieniu dynamiki. Program sterujący sam nie potwierdza kształtu pola w cieczy, a ustawienie Average w WaveForms nie dowodzi uśrednienia całego sygnału po pełnych okresach.
+\item Archiwum WaveForms zawiera rzeczywiste zmienne napięcia. Bez przypisania kanałów, wartości przepływu i fazy pola nie umożliwia wzorcowania ani ustalenia granicy detekcji. Analiza statystyk opisuje zapis, nie sam szum elektroniki.
+\item Nie ustalono jednej przyczyny niepowodzenia. Najważniejsze nierozstrzygnięte obszary to zakres pracy toru odczytu, pole w finalnej geometrii, kontakt elektrod i warunki hydrauliczne. Symetryczne uziemienie oraz izolacja wymagają dokumentacji skuteczności.
+\item Nie określono wpływu twardości wody ani optymalnych materiałów pod względem dokładności. Te elementy pierwotnego celu pozostały niezrealizowane w zakresie dostarczonych wyników.
+\end{enumerate}
+
+Niepowodzenie demonstracji działania nie przeczy zasadzie indukcji ruchowej. Wykazuje natomiast, że wykonanie mechaniczne i obecność pola nie wystarczają do uzyskania wiarygodnej informacji metrologicznej. Główną wartością projektu jest udokumentowanie granic obecnego rozwiązania i wskazanie konkretnych kontroli niezbędnych przed jego rozwijaniem.
+
+\TODO{Z01}{Zweryfikować każde zdanie wniosków po uzupełnieniu danych. Jeśli dodatkowe testy rozstrzygną wybraną hipotezę, opisać zakres tego rozstrzygnięcia. Jeśli charakterystyka nadal nie powstanie, zachować zapis o nieosiągnięciu celu funkcjonalnego. Usunąć zwroty o zrealizowaniu pełnego zadania, jeśli nie odpowiadają wynikowi.}
+
+\section{Priorytety dalszego rozwoju}
+Dalszą pracę należy rozpocząć od sprawdzenia elektroniki znanym małym sygnałem i określenia dopuszczalnych napięć wejściowych. Następnie trzeba ustalić pole i przepływ w końcowej geometrii oraz zapewnić zapis ze znacznikiem polaryzacji. Dopiero te dane uzasadniają zwiększanie wzmocnienia, zmianę materiału elektrod lub wprowadzanie złożonych algorytmów.
+
+Rozwój układu magnetycznego powinien obejmować mapę pola i ocenę jego końców wzdłuż osi. Rozwój mechaniczny -- powtarzalny, pełny przekrój i zwilżenie elektrod. Rozwój algorytmu -- porównanie z próbą zerową i referencją $Q$ w tym samym przedziale czasu. Wpływ twardości można badać dopiero po potwierdzeniu odpowiedzi i oddzielnym opisaniu konduktywności.
+
+Opisane kierunki nie są wynikami obecnej pracy. Stanowią plan oparty na ograniczeniach, które ujawniła dokumentacja i analiza. Takie zakończenie pozostawia jasny punkt startu dla kolejnego etapu zamiast listy niesprawdzonych zmian.

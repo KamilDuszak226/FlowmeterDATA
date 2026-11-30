@@ -1,0 +1,70 @@
+% !TeX program = xelatex
+% Wersja robocza, 2026-10-07. Czerwone ramki wskazują braki do uzupełnienia.
+% Szablon: Przemysław Michalski, z inspiracji Agaty Dorau.
+% Układ, font Carlito i styl naturemag: projekt dostarczony w Wika_Szopa.zip.
+% Kompilacja: XeLaTeX -> BibTeX -> XeLaTeX -> XeLaTeX.
+\documentclass[11pt,a4paper,twoside]{mwbk}
+\input{preambula_PL_nowe.tex}
+\begin{document}
+\pagestyle{empty}
+\input{frontmatter/tytulowa}
+\input{frontmatter/streszczenia}
+\cleardoublepage
+\input{frontmatter/oswiadczenie_samodzielnosc}
+\cleardoublepage
+\input{frontmatter/oswiadczenie_licencja}
+\cleardoublepage
+\tableofcontents
+\addtocontents{toc}{\protect\thispagestyle{empty}}
+\cleardoublepage
+\pagestyle{fancy}
+% Klasa mwbk stosuje osobne style stron otwierających, końcowych i pustych.
+\makeatletter
+\let\ps@opening\ps@fancy
+\let\ps@closing\ps@fancy
+\let\ps@blank\ps@empty
+\makeatother
+
+\chapter{Wstęp i cel pracy}
+\input{chapters/wstep}
+
+\chapter{Podstawy literaturowe i ich zastosowanie}
+\input{chapters/literatura}
+
+\chapter{Model fizyczny i skala sygnału}
+\input{chapters/teoria}
+
+\chapter{Konstrukcja prototypów i stanowiska}
+\input{chapters/konstrukcja}
+
+\chapter{Metodyka oceny i kontroli pomiaru}
+\input{chapters/metodyka}
+
+\chapter{Dostępne wyniki i dyskusja}
+\input{chapters/wyniki}
+
+\chapter{Wnioski i kierunki dalszych prac}
+\input{chapters/wnioski}
+
+\cleardoublepage
+\bibliographystyle{naturemag}
+\bibliography{mybib}
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+
+\appendix
+\chapter{Materiały do uzupełnienia i proponowany konspekt końcowy}
+\input{chapters/dodatek_uzupelnienia}
+
+\chapter{Program sterowania i odtwarzalność analizy}
+\input{chapters/dodatek_program}
+
+\chapter{Zakres weryfikacji literatury}
+\input{chapters/dodatek_literatura}
+
+\chapter{Wykaz symboli i skrótów}
+\input{chapters/dodatek_symbole}
+
+\end{document}

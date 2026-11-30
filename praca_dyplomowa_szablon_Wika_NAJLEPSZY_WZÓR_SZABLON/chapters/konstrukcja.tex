@@ -1,0 +1,99 @@
+% Konstrukcja prototypów i stanowiska
+\section{Założenia konstrukcyjne}
+Konstrukcja miała umożliwić bezpośredni kontakt elektrod z wodą przepływającą przez nieprzewodzący korpus, umieszczenie poprzecznego pola magnetycznego w strefie odczytu oraz wykonanie układu bez mechanicznego wirnika. Druk 3D wybrano jako sposób szybkiego wykonania i modyfikacji geometrii. Pozwalał on zmieniać rozmieszczenie otworów, króćców i elementów mocujących bez wykonywania formy lub obróbki całego korpusu z jednolitego materiału.
+
+W projekcie trzeba rozróżnić trzy powierzchnie: przekrój przepływu, powierzchnie zwilżone elektrod i obszar pola magnetycznego. Wymiary zewnętrzne korpusu nie są rozstawem elektrod w cieczy, a nominalna średnica śruby nie jest jej rzeczywistą powierzchnią kontaktu z wodą. Wystawanie śrub do kanału może zmieniać hydraulikę, natomiast ich cofnięcie do szczeliny może zmniejszać bezpośredni kontakt. Nie określono ilościowo tych efektów dla wykonanych wersji.
+
+\TODO{K01}{Wpisać materiał każdej wersji korpusu, materiał i wymiary elektrod, średnice otworów, długość i rozstaw kontaktów zwilżonych, sposób uszczelnienia oraz parametry druku: drukarka, dysza, warstwa, obrysy, wypełnienie i orientacja. Jeśli materiał był kompozytowy lub zawierał dodatek przewodzący, podać to wprost. Nie zakładać, że czarny filament jest elektrycznie przewodzący albo izolujący na podstawie koloru.}
+
+\section{Kolejne wersje i dokumentacja CAD}
+Dokumentacja fotograficzna pokazuje kolejne próby wykonania korpusów i stanowiska. W materiale znajduje się czarny prototyp z trzema metalowymi śrubami, wskazany jako późniejsza wersja konstrukcji przed zmianą na stanowisko grawitacyjne. Zdjęcie potwierdza rozwiązanie mechaniczne, lecz dokładna funkcja każdej śruby i jej połączenie elektryczne muszą wynikać ze schematu.
+
+W przesłanym pliku \plik{Grounded_flowmeter.FCStd} szkic otworu przepływowego zawiera okrąg o promieniu 2,5 mm i więzie średnicy 5 mm. Jest to zatem projekt wcześniejszego kanału 5 mm. W modelu znajduje się parametr 85 mm przy operacji \textit{Pocket002}, lecz operacja ma typ otworu przechodzącego przez całość. Parametru tej operacji nie utożsamia się z pomierzoną długością kanału. Rzeczywiste wymiary należy odczytać z końcowej bryły i sprawdzić po wydruku.
+
+Plik \plik{Grounded_flowmeter-Body.3mf} dokumentuje bryłę tej wersji, nie nowy lejek o średnicy kanału 10 mm. Rozróżnienie jest istotne, ponieważ przypisanie wcześniejszego CAD do finalnej geometrii zmieniałoby zarówno obliczenia napięcia, jak i opis hydrauliki.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\textwidth]{prototyp_historyczny.jpg}
+\caption{Wcześniejszy czarny prototyp z trzema śrubami. Fotografia własna z pliku \plik{20260721_160734.jpg}; nie przedstawia nowego lejka grawitacyjnego. Datę i funkcje śrub należy potwierdzić w dokumentacji.}
+\label{fig:old}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Podział dostępnej dokumentacji na wersje. Daty w nazwach plików służą identyfikacji, nie zastępują dziennika badań.}
+\label{tab:versions}
+\begin{tabularx}{\textwidth}{p{.16\textwidth}YYY}
+\toprule
+Wersja & Dokumentacja & Informacja pewna w dostępnym materiale & Ograniczenie \\
+\midrule
+Wczesne próby & Zdjęcia o nazwach rozpoczynających się od 20250508, 20250630, 20251022 i 20251119 & Istnieje dokumentacja kolejnych układów i korpusów & Brak jednolitych kart prób i przypisania każdego pomiaru do wersji \\
+CAD 5 mm & FCStd i 3MF & Nominalna średnica otworu w szkicu: 5 mm & Potrzebne wymiary wydruku i przypisanie do fotografii \\
+Czarny prototyp & Zdjęcia 20260721 & Trzy śruby i korpus drukowany & Potrzebny schemat elektrod i identyfikacja wersji CAD \\
+Grawitacyjna & Opis końcowej konfiguracji & Deklarowany kanał 10 mm i geometria lejka & Brak nowego CAD, zdjęć i opisanych surowych serii \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\TODO{K02}{Uzupełnić tabelę wersji na podstawie własnej chronologii. Dla każdej podać: datę, problem poprzedniej wersji, zmianę, wynik próby i odnośnik do pliku. Włączyć 3--5 najbardziej czytelnych własnych zdjęć z podpisami. Nie opisywać wszystkich fotografii tylko po kolei; wybrać te, które pokazują decyzje konstrukcyjne.}
+
+\section{Geometria wariantu grawitacyjnego}
+Końcowe stanowisko opisano jako układ grawitacyjny z przepływem przez kanał o średnicy 1 cm. Lejek składa się z szyjki walcowej o długości 4 cm, części stożkowej o wysokości 8 cm oraz górnego walca o średnicy 8 cm i wysokości 8 cm. Do obliczeń przyjęto, że szyjka ma średnicę wewnętrzną 1 cm, a stożek jest ścięty: jego średnice wynoszą 8 cm u góry i 1 cm u dołu. Wszystkie trzy części traktowano jako współosiowe.
+
+\begin{figure}[htbp]
+\centering\includegraphics[height=.50\textheight]{lejek_geometria.pdf}
+\caption{Schemat geometrii przyjętej do obliczeń na podstawie deklarowanych wymiarów. Nie jest pomiarem gotowej części. Położenia elektrod, magnesów, mas i przewodów nie zostały określone w tym schemacie.}
+\label{fig:funnel}
+\end{figure}
+
+Objętości poszczególnych części wynoszą
+\begin{align}
+ V_{wal}&=\pi R^2h_{wal},\\
+ V_{st}&=\frac{\pi h_{st}}{3}(R^2+Rr+r^2),\\
+ V_{sz}&=\pi r^2h_{sz}.
+\end{align}
+Dla $R=4$ cm, $r=0{,}5$ cm, $h_{wal}=h_{st}=8$ cm i $h_{sz}=4$ cm otrzymano odpowiednio około 402,1 cm$^3$, 152,9 cm$^3$ i 3,14 cm$^3$. Suma wynosi około 558,2 cm$^3$, czyli 0,558 L. Pole przekroju szyjki wynosi $78{,}54$ mm$^2$. Obliczona pojemność wymaga potwierdzenia objętością napełnienia, ponieważ opis nie rozstrzyga, czy wszystkie podane wymiary są wewnętrzne.
+
+Wprowadzenie zasilania grawitacyjnego miało ograniczyć wpływ pompy na odczyt. Usunięcie pompy z funkcji wymuszania nie rozstrzyga jednak o jakości przepływu przy elektrodach. Należy ustalić, czy sekcja pomiarowa jest stale pełna, czy powietrze nie zasysa się przez wylot oraz czy pole obejmuje ciecz na całym przekroju. Szyjka o proporcji $L/D=4$ nie daje podstaw do założenia w pełni rozwiniętego profilu tylko z jej wymiarów.
+
+\TODO{K03}{Dostarczyć zdjęcie i szkic przekroju finalnego układu. Zaznaczyć: wymiary wewnętrzne, poziom napełnienia, rzeczywisty wylot, elektrody i ich rozstaw, obszar pola, króćce oraz przewody. Potwierdzić, czy 4 cm to długość szyjki z elektrodami, czy odrębnego elementu. Zmierzyć średnicę wydruku i pojemność. Wpisać obserwację pełnego wypełnienia kanału, jeśli była rzeczywiście sprawdzana.}
+
+\section{Układ magnetyczny}
+W badaniach wykorzystywano magnes neodymowy i elektromagnesy z możliwością zmiany polaryzacji. Zadeklarowano odczyt indukcji 272,0 mT dla magnesu neodymowego oraz 41,5 mT dla elektromagnesów wewnątrz wcześniejszego przepływomierza. Odczyty te potwierdzają obecność pola w miejscu pomiaru. Nie określają kierunku całego wektora, jednorodności pola w przekroju ani jego dynamiki podczas pracy sterownika.
+
+Wartości nie zostały niezależnie przypisane do finalnego kanału 10 mm. Zmiana szczeliny i położenia magnesów może zmienić indukcję. Dlatego w modelowych obliczeniach potraktowano je jako historyczne scenariusze. Nie zastąpiono nimi brakującej mapy pola w nowym prototypie.
+
+\TODO{K04}{Podać model gaussomierza, typ i kierunek sondy, zakres i niepewność, miejsce odczytu, odstęp biegunów, orientację magnesów, prąd i napięcie cewek oraz stan sterownika podczas pomiaru. Jeśli 272,0 mT i 41,5 mT zmierzono także w finalnym układzie 10 mm, dołączyć taki zapis. W przeciwnym razie zachować zastrzeżenie. Nie wyznaczać mapy pola przez interpolację pojedynczego odczytu.}
+
+\section{Sterowanie elektromagnesami}
+Fotografie dokumentują mikrokontroler z rodziny Arduino i moduł mostka H oraz dwa cylindryczne elektromagnesy. Przesłany program ustawia pary wyjść cyfrowych 12/8 oraz 4/2 w przeciwnych stanach logicznych. Po 50 ms odwraca te stany i po kolejnych 50 ms powtarza cykl. Nominalna częstotliwość wynosi około 10 Hz, z niewielkim wydłużeniem okresu przez wykonywanie instrukcji.
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.94\textwidth]{sterownik_historyczny.jpg}
+\caption{Udokumentowany układ sterowania elektromagnesami. Fotografia własna z pliku \plik{20260526_125637.jpg}. Zdjęcie pokazuje elementy, ale nie zastępuje schematu ich połączeń i pomiaru prądu.}
+\label{fig:driver}
+\end{figure}
+
+Kod nie zawiera osobnego etapu pomiaru, okna pomijania przejść ani zdefiniowanej synchronizacji z urządzeniem zbierającym napięcie. Nie zawiera też jawnej regulacji prądu cewek. Ustawienia pinów \textit{enable} modułu nie wynikają z programu i muszą być określone przez rzeczywiste połączenia. Przełączana dioda LED sygnalizuje stan programu, lecz w przesłanym zapisie nie ma odpowiadającego jej kanału fazowego.
+
+Przeciwne stany logiczne dla dwóch cewek mogą dawać pożądane przeciwne bieguny tylko przy odpowiedniej orientacji i połączeniu uzwojeń. Nie są dowodem wzmocnienia zamiast znoszenia pola w szczelinie. Weryfikacja powinna polegać na pomiarze kierunku i wartości pola przy każdym z ustalonych stanów.
+
+\TODO{K05}{Potwierdzić modele Arduino i mostka H, napięcie zasilacza, ustawienia zworki i wejść EN, sposób podłączenia obu uzwojeń oraz aktualną wersję programu. Dołączyć rzeczywisty schemat, w tym obwody recyrkulacji prądu. Podać, czy kod z dodatku B był używany w ostatniej próbie grawitacyjnej. Jeśli nie, zastąpić załącznik wersją rzeczywiście zastosowaną.}
+
+\section{Tor odczytu i wyposażenie}
+Do prób pomiaru małych napięć wykorzystywano AD623. W materiale znajduje się również moduł CJMCU-8221 z układem AD8221AR oraz informacja o dostępności INA333. Fotografie dodatkowego modułu zawierają oznaczenie OPA1632. Nie utożsamia się go ze wzmacniaczem pomiarowym AD8221; jego obecność w wyposażeniu nie stanowi dowodu wykorzystania w końcowej konfiguracji.
+
+Analog Discovery 2 stanowił narzędzie akwizycji i źródło możliwych napięć zasilania. Dostępny był także oscyloskop. Przedstawiony plik WaveForms pozwala odtworzyć część ustawień jednego środowiska, ale bez karty pomiarowej nie pozwala ustalić wszystkich fizycznych połączeń. W szczególności zapis włączenia jednej szyny zasilania nie jest pomiarem napięć na nóżkach wzmacniacza podczas wszystkich prób.
+
+Finalny schemat powinien określać: oba wejścia, rezystor wzmocnienia, REF, szyny zasilania, odsprzęganie, obciążenie wyjścia i ewentualne filtry. Powinien również pokazywać, gdzie wpina się urządzenie pomiarowe oraz gdzie znajduje się wspólny punkt odniesienia. Bez tego nie można porównać warunków pracy z katalogowym zakresem wspólnym.
+
+\TODO{K06}{Dostarczyć schemat finalnego toru odczytu i listę wartości elementów. Wpisać faktycznie użyty wzmacniacz, zmierzone $R_G$ i $G$, $+V_S$, $-V_S$, $V_{\mathrm{REF}}$, napięcia obu wejść względem masy i obciążenie wyjścia. Zaznaczyć przewody C1+/C1-, C2+/C2- AD2 i masę. Opisać pomiar wzmocnienia i jego wynik. Nie łączyć opisów kilku wariantów w jeden nieistniejący układ.}
+
+\section{Uziemienie, ekranowanie i izolacja}
+W końcowym układzie zadeklarowano symetryczne uziemienie i próby odizolowania części pomiarowej od zakłóceń. Informacja ta opisuje podjęte działanie. Nie określa jednak impedancji połączenia cieczy z masą, miejsca kontaktu, rozkładu prądów ani tego, które połączenia pozostały wspólne przez urządzenia pomiarowe.
+
+Symetria położenia dwóch kontaktów odniesienia może zmniejszać asymetrię, lecz nie stanowi sprawdzenia skuteczności. Należy oddzielić odniesienie potencjału cieczy, połączenie ochronne urządzeń i ekran przewodu. Połączenie ekranu w obu końcach może tworzyć inną drogę prądową niż połączenie jednostronne. O wyniku decyduje rzeczywista topologia, a nie ogólne określenie „układ uziemiony”.
+
+Płytka stykowa i długie przewody są wygodne przy uruchamianiu, ale wymagają oceny upływności i sprzężeń. Nie uznano ich za dowiedzioną przyczynę niepowodzenia. W szczególności nie ma danych pozwalających stwierdzić, że po wykonaniu izolacji poziom zakłóceń obniżył się o określoną wartość.
+
+\TODO{K07}{Narysować rzeczywisty schemat mas i uziemień: ciecz, oba kontakty odniesienia, zasilacz cewek, wzmacniacz, Arduino, AD2, USB i ewentualny oscyloskop. Podać, co dokładnie odizolowano i jak sprawdzono izolację. Jeśli stosowano baterię, ekran lub skrętkę, opisać konkretną próbę i zachowany wynik porównania.}

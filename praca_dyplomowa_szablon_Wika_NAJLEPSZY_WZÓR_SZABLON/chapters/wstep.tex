@@ -1,0 +1,33 @@
+% Wstęp i cel pracy
+\section{Problem pomiarowy}
+Pomiar ilości i intensywności przepływu wody jest istotnym elementem sterowania urządzeniami dozującymi. W zgłoszeniu tematu jako potencjalne zastosowanie wskazano automatyczne ekspresy do kawy. Uzasadnieniem projektu była możliwość wykonania czujnika bez wirnika znajdującego się w strumieniu cieczy. W przepływomierzu elektromagnetycznym elementem reagującym na ruch jest sama przewodząca ciecz, a informację odczytuje się za pomocą elektrod. Brak wirnika usuwa jeden z możliwych mechanizmów blokowania czujnika, jednak nie zapewnia odporności na zabrudzenie elektrod, rozszczelnienie korpusu, uszkodzenie elektroniki ani błędy pomiaru.
+
+Przedmiotem pracy jest laboratoryjna próba takiego pomiaru. Nie jest nim konstrukcja układu zliczającego impulsy z czujnika Halla reagującego na magnes wirnika. Obecność magnesu w obu rozwiązaniach nie oznacza wspólnej zasady przetwarzania: w badanym prototypie poszukiwany jest analogowy sygnał elektryczny powstający wskutek ruchu cieczy w polu magnetycznym.
+
+Trudność ma charakter zarówno konstrukcyjny, jak i metrologiczny. Pole musi obejmować odpowiednią część przewodzącej cieczy, elektrody muszą mieć z nią kontakt, a tor elektroniczny powinien odróżniać małe napięcie przepływowe od potencjałów elektrochemicznych, zakłóceń i napięcia wspólnego. Wynik obejmuje więc działanie całego łańcucha: hydraulika--pole magnetyczne--elektrody--wzmacniacz--akwizycja. Samo występowanie przepływu i silnego pola w jednym punkcie nie wystarcza do potwierdzenia działania przyrządu.
+
+\section{Cel pierwotny i zakres osiągnięty}
+Pierwotny temat obejmował projekt i wykonanie przetwornika wraz z elektroniką, budowę stanowiska testowego, charakteryzację urządzenia oraz badanie wpływu twardości wody. Powstały kolejne wersje mechaniczne i układ sterujący polaryzacją elektromagnesów. Podejmowano próby odczytu napięcia między elektrodami. W końcowym wariancie zastąpiono wymuszanie przepływu pompą układem grawitacyjnym.
+
+Dotychczas nie uzyskano wiarygodnego potwierdzenia sygnału zależnego od przepływu. Z tego powodu w pracy rozdziela się cel funkcjonalny, który nie został potwierdzony, od rezultatów konstrukcyjnych i analitycznych. Opracowanie prototypu, rozpoznanie skali sygnału oraz identyfikacja ograniczeń eksperymentu są osiągniętymi elementami projektu, lecz nie stanowią pełnego wzorcowania przepływomierza.
+
+Końcowym celem opracowania jest udokumentowanie wykonanej konstrukcji i prób jej uruchomienia oraz określenie, jakie wnioski można wyprowadzić z dostępnych danych. Oznacza to ocenę stopnia realizacji założeń zamiast przypisywania urządzeniu deklarowanej dokładności. Nie określono wpływu twardości na wskazania, ponieważ brak potwierdzonej odpowiedzi przepływowej uniemożliwia interpretację zmian wskazania w taki sposób.
+
+\TODO{C01}{Potwierdzić z promotorem, jak w końcowej pracy przedstawić ograniczenie pierwotnego zakresu. Jeśli wykonano jakiekolwiek badania twardości lub konduktywności, dostarczyć ich rzeczywiste wyniki i metodę, nawet gdy nie dały użytecznej charakterystyki. Nie zmieniać formalnego tytułu bez uzgodnienia.}
+
+\section{Pytania badawcze i znaczenie wyniku negatywnego}
+Przyjęto następujące pytania porządkujące analizę:
+\begin{enumerate}
+\item Jakiego rzędu napięcia należy oczekiwać dla znanej geometrii i jawnie przyjętych parametrów przepływu oraz pola?
+\item Czy zastosowany tor odczytu pracował w zakresie liniowym i czy jego rzeczywiste wzmocnienie zostało sprawdzone?
+\item Czy warunki prób pozwalały odróżnić odpowiedź na przepływ od odpowiedzi na zmianę pola i od zakłóceń?
+\item Które ograniczenia można wykazać na podstawie zachowanych plików, a które pozostają hipotezami?
+\item Jaki minimalny zakres dodatkowej dokumentacji pozwala rzetelnie zamknąć projekt bez przebudowy całego urządzenia?
+\end{enumerate}
+
+Sformułowanie wyniku ma zasadnicze znaczenie. Obserwacja „nie uzyskano pozytywnego wyniku” opisuje nieskuteczność identyfikacji sygnału w danych warunkach. Nie jest równoważna stwierdzeniu $U_f=0$. Aby uznać, że napięcie jest mniejsze od konkretnej granicy, trzeba wcześniej wykazać sprawność toru, jego czułość i poziom tła oraz przypisać próbę do znanego przepływu. Bez tych informacji wynik jest negatywny na poziomie demonstracji działania, a nie ilościowym ograniczeniem zjawiska fizycznego.
+
+\section{Zasady opracowania materiału}
+W dalszej części oddzielono cztery rodzaje informacji. Pierwszą grupą są dane zgłoszone przez wykonawcę podczas badań, w tym odczyty indukcji i opis geometrii. Drugą stanowi dokumentacja, z której odtworzono ustawienia i kod sterujący. Trzecią są obliczenia przy jawnych założeniach. Czwartą są hipotezy wymagające niezależnego sprawdzenia. Wartości obliczone nie są prezentowane jako wynik pomiaru, a ustawienia zapisane w jednym pliku nie są uznawane za konfigurację wszystkich prób.
+
+Fotografie pozwalają potwierdzić istnienie kolejnych wersji i rozpoznać elementy. Nie potwierdzają same w sobie wzmocnienia modułu, konduktywności cieczy, pełnego wypełnienia kanału ani skuteczności izolacji elektrycznej. Takie ograniczenie dokumentacji uwzględniono w analizie wyników.

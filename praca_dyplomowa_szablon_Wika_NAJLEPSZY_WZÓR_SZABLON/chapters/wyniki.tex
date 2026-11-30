@@ -1,0 +1,185 @@
+% Dostępne wyniki i dyskusja
+\section{Rezultaty konstrukcyjne}
+Wykonano kolejne drukowane korpusy oraz układ sterowania polaryzacją elektromagnesów. Istnieje dokumentacja fotograficzna części mechanicznych i elektronicznych, model wcześniejszego korpusu oraz kod sterowania. W końcowym etapie wykonano układ zasilania grawitacyjnego z kanałem o deklarowanej średnicy 10 mm. Zadeklarowano również symetryczne uziemienie i podjęte próby odizolowania układu.
+
+Są to rezultaty wykonawcze. Nie wykazują jeszcze czułości czujnika, powtarzalności ani zakresu jego poprawnej pracy. W szczególności stwierdzenie, że urządzenie zostało wykonane, nie jest równoważne stwierdzeniu, że zostało wzorcowane. Ograniczenia te należy zachować także w opisie stopnia realizacji projektu.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Stopień udokumentowania pierwotnego zakresu na podstawie dostępnego materiału.}
+\label{tab:scope}
+\begin{tabularx}{\textwidth}{p{.28\textwidth}YY}
+\toprule
+Zadanie & Dostępny rezultat & Czego nie potwierdzono \\
+\midrule
+Przetwornik i elektronika & Wykonane prototypy, CAD wcześniejszej wersji, fotografie, program przełączania & Sprawnego i zweryfikowanego odczytu przepływu w końcowym układzie \\
+Stanowisko testowe & Próby z pompami i zadeklarowany wariant grawitacyjny & Referencyjnego $Q(t)$ i pełnego protokołu finalnych prób \\
+Charakteryzacja & Historyczne odczyty $B$, zapisy napięcia i analiza ograniczeń & Charakterystyki kalibracyjnej, dokładności, granicy detekcji i powtarzalności \\
+Wpływ twardości & Brak wyników w udostępnionym materiale & Zależności wskazania od twardości przy kontrolowanym przepływie \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\TODO{W01}{Dołączyć dziennik prób albo odtworzyć z zachowanych notatek tabelę rzeczywiście wykonanych pomiarów. Dla każdej zmiany wpisać wynik, także wtedy, gdy nie poprawiła odczytu. Potwierdzić i ewentualnie skorygować tabelę \ref{tab:scope}; brak wyników w rozmowie nie przesądza, że nie masz ich w notatkach laboratoryjnych.}
+
+\section{Odczyty indukcji i obliczenia geometrii}
+Zadeklarowane odczyty 272,0 mT i 41,5 mT pozwalają porównać orientacyjną skalę pól w miejscu wcześniejszego pomiaru. Bez danych o gaussomierzu, pozycji sondy i geometrii nie określono ich niepewności ani reprezentatywności. W nowym układzie 10 mm nie ma udokumentowanego pomiaru potwierdzającego identyczne wartości. W tabeli \ref{tab:model} i na rysunku \ref{fig:model} wykorzystano je wyłącznie do obliczeń warunkowych.
+
+Obliczenia pojemności lejka wynikają z deklarowanych wymiarów. Dają 0,558 L przy przyjęciu wymiarów wewnętrznych i stożka ściętego. Nie jest to wynik pomiaru objętości. Nie wyznaczono współczynnika wypływu ani rzeczywistego czasu opróżnienia. Z tej geometrii nie otrzymuje się charakterystyki badanego przepływomierza bez niezależnego pomiaru wody i odczytu elektrycznego.
+
+Skrypty do obliczeń zapisano wraz z tabelą modelowych napięć. Umożliwiają powtórzenie rachunku i zmianę założeń, lecz nie dodają informacji o rzeczywistych warunkach niewprowadzonych do modelu. W szczególności liczba cyfr w wygenerowanej tabeli nie określa dokładności oszacowania.
+
+\section{Archiwum WaveForms: metoda odtworzenia}
+Plik \plik{Flowmeter_Workspace.dwf3work} zawiera ustawienia środowiska oraz zapisane bufory oscyloskopu. Odtworzono dziesięć buforów, każdy z 8192 wartościami dla dwóch kanałów. Struktura archiwum wykorzystuje nazwy kodowane w UTF-16 BE i skompresowane dane. Próbki odczytano jako liczby zmiennoprzecinkowe podwójnej precyzji w porządku little-endian. Ich interpretację jako woltów porównano z poziomami zapisanymi w konfiguracji.
+
+W metadanych buforów odczytano częstotliwość 80 kHz. Dla 8192 próbek odpowiada ona długości $N/f_s=0{,}1024$ s i czasowi ostatniej próbki 0,1023875 s względem pierwszej. W konfiguracji widnieją podstawa czasu 10 ms/div i rzeczywista szerokość 0,1024 s, zgodne z takim odczytem. W innym polu konfiguracji zapisano także 8 kHz. Dlatego do osi czasu wykorzystano metadane konkretnych buforów, a nie uogólniono jednej wartości konfiguracyjnej na wszystkie tryby.
+
+Dekodowanie przeprowadzono na podstawie rozpoznanej struktury pliku; nie jest to oficjalny eksport urządzenia. Skrypt sprawdza długości rozpakowanych danych, liczbę próbek, skończoność wartości i zgodność metadanych wszystkich buforów. Wersja końcowa powinna zawierać porównanie z natywnym eksportem CSV z WaveForms. Dołączony skrót SHA-256 identyfikuje analizowany plik, a nie potwierdza metrologicznej poprawności zapisu.
+
+\TODO{W02}{Otworzyć ten sam plik w WaveForms i wyeksportować bufor 0 oraz pozostałe potrzebne bufory do CSV. Porównać próbki, jednostki i krok czasu z dołączoną analizą. Podać datę i identyfikatory prób, przypisanie C1 i C2 oraz $Q$, stan pola, wzmacniacz i zasilanie. Jeśli przypisania nie można odzyskać, zachować poniższą analizę jako archiwalną analizę napięć o nieznanych warunkach, a nie wyniki finalnego czujnika.}
+
+\section{Statystyki zachowanych przebiegów}
+Wyznaczono średnią, medianę, odchylenie standardowe z próby oraz minimum i maksimum dla każdego kanału i bufora. Wartości charakteryzują zapisany przebieg, a nie sam szum wzmacniacza. Obejmują składowe okresowe, przejścia i ewentualne zakłócenia. Bufory nie są przypisane do różnych znanych przepływów ani potwierdzone jako niezależne powtórzenia.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Zakresy statystyk obliczonych oddzielnie dla dziesięciu buforów. Jednostki C1: mV; jednostki C2: V.}
+\label{tab:archive}
+\begin{tabularx}{\textwidth}{Yrr}
+\toprule
+Statystyka & C1 [mV] & C2 [V] \\
+\midrule
+Średnia w buforze & od $-1{,}230$ do $-1{,}152$ & od 3,4111 do 3,4182 \\
+Mediana w buforze & $-1{,}109$ & 3,3743 \\
+Odchylenie standardowe w buforze & od 2,171 do 2,428 & od 0,1378 do 0,1472 \\
+Minimum w buforze & od $-43{,}258$ do $-37{,}863$ & od 3,2103 do 3,2401 \\
+Maksimum w buforze & od 19,459 do 33,621 & od 4,4781 do 4,5863 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.96\textwidth]{archiwum_bufor0.pdf}
+\caption{Odtworzony archiwalny bufor 0. Wykres zawiera rzeczywiste próbki z udostępnionego pliku. Przypisanie sygnałów do węzłów układu i warunki próby pozostają nieznane.}
+\label{fig:archive}
+\end{figure}
+
+Dla bufora 0 kanał C1 ma średnią około $-1{,}230$ mV i odchylenie standardowe około 2,238 mV. Kanał C2 ma średnią około 3,4174 V, medianę około 3,3743 V i odchylenie standardowe około 0,1420 V. Jego maksimum wynosi około 4,5042 V. Różnica między średnią a medianą oraz duże odchylenia wskazują, że opis jednym poziomem stałym pomija istotne właściwości tego zapisu.
+
+Nie można jednak stwierdzić na tej podstawie, że C2 jest nasyconym wyjściem AD623 albo AD8221. Nie określono połączenia kanału, REF, zasilania i obciążenia w tej próbie. Z tego samego powodu nie przelicza się odchylenia 0,142 V na szum wejściowy przez dzielenie przez domniemane $G$. Byłaby to liczba oparta na niepotwierdzonych założeniach.
+
+Przebiegi wykazują zmienność, więc określenie „brak sygnału” należy rozumieć jako brak rozpoznanej składowej przepływowej, a nie brak jakiegokolwiek napięcia. W zapisie nie ma oznaczonej próby zerowej ani znacznika pola pozwalających rozdzielić składowe równania \eqref{eq:signal}. Nie odtworzono więc amplitudy synchronicznej odpowiedzi i nie wyznaczono granicy detekcji.
+
+\section{Informacje z zapisanej konfiguracji}
+W pliku zapisano urządzenie \textit{Discovery2} i wersję WaveForms 3.24.4. W części oscyloskopu kanał C1 jest wyłączony w konfiguracji, a C2 włączony; mimo tego archiwum zawiera próbki obu kanałów. Nie zakłada się, że aktualny stan interfejsu opisuje moment zapisu każdego bufora. Dla obu kanałów tryb próbkowania ustawiono na \textit{Average}. Uśrednianie akwizycji w części wyzwalania ma wartość \textit{None}.
+
+Wyzwalanie jest automatyczne, na zbocze narastające kanału 2, przy poziomie 0 V. Zachowany przebieg C2 mieści się znacznie powyżej tego poziomu. Jeżeli taki przebieg był źródłem wyzwalania w chwili próby, ustawienie nie wyznaczałoby jego przejścia przez zero. W trybie automatycznym możliwe jest odświeżanie obrazu bez stabilnego wyzwolenia na żądanym zdarzeniu. Jest to wskazówka do weryfikacji synchronizacji, a nie dowód, że wszystkie pomiary wykonano w ten sposób.
+
+Szyna dodatnia jest ustawiona na +5 V i włączona, a ujemna na $-5$ V, ale wyłączona. Zapis nie potwierdza więc jednoczesnego zasilania $\pm5$ V z obu szyn AD2. Nie wyklucza innego zewnętrznego źródła i nie jest pomiarem napięcia przy wzmacniaczu. Bez schematu nie można przypisać tego ustawienia do przyczyny wyniku.
+
+Aktualizacja narzędzia Logger ma ustawienie 1 s. Jak wyjaśniono w części teoretycznej, czas aktualizacji i tryb próbkowania nie wystarczają do stwierdzenia, że sygnał naprzemienny był uśredniany po pełnych dziesięciu okresach. Właściwe rozstrzygnięcie wymaga opisu algorytmu wyznaczania odczytu i jego powiązania z przebiegiem sterowania.
+
+\TODO{W03}{Zweryfikować, czy powyższe ustawienia opisują którąkolwiek istotną próbę, czy tylko stan środowiska w chwili zapisania pliku. Podać rzeczywiste zasilanie układu i sposób wyzwalania finalnych pomiarów. Nie wnioskować z samego wyłączenia szyny ujemnej, że nie miała ona napięcia z innego źródła albo że układ był uszkodzony.}
+
+\section{Wynik końcowej próby grawitacyjnej}
+Po wykonaniu wariantu grawitacyjnego nadal nie uzyskano pozytywnego potwierdzenia działania. Informacja o symetrycznym uziemieniu i próbach izolacji nie pozwala ilościowo porównać poziomu tła przed i po zmianie. Nie udostępniono surowego przebiegu z tego wariantu z równoczesną informacją o przepływie i polu. Archiwalnych buforów nie przypisano automatycznie do końcowej próby.
+
+Na tym poziomie dokumentacji wynik końcowy ma charakter jakościowy: w zastosowanym układzie nie wykazano odpowiedzi, którą można wiarygodnie zidentyfikować jako sygnał przepływowy. Nie określono minimalnego mierzalnego $Q$, czułości ani błędu wskazania. Nie stwierdzono też, czy ograniczenie pochodziło głównie z warunków pola, elektrochemii, elektroniki, hydrauliki czy analizy danych.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Karta finalnej próby -- dane wymagane do jej ilościowej oceny. Czerwone pola nie są wynikami.}
+\label{tab:final}
+\begin{tabularx}{\textwidth}{p{.4\textwidth}Y}
+\toprule
+Parametr & Dostępna informacja \\
+\midrule
+Średnica przepływu & Deklarowana: 10 mm; pomiar gotowej części: \brakdanych \\
+Wymuszanie & Grawitacyjne, lejek o opisanej geometrii \\
+Zakres $Q$ i sposób referencji & \brakdanych \\
+Pole w finalnej geometrii & \brakdanych \\
+Materiał i geometria elektrod & \brakdanych \\
+Konduktywność i temperatura wody & \brakdanych \\
+Wzmacniacz, rzeczywiste $G$, REF & \brakdanych \\
+Surowe przebiegi i synchronizacja & \brakdanych \\
+Uziemienie i izolacja & Zadeklarowane jako symetryczne; schemat i kontrola: \brakdanych \\
+Wynik jakościowy & Brak wiarygodnego potwierdzenia odpowiedzi przepływowej \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\TODO{W04}{Wstawić rzeczywiste dane końcowej próby i przynajmniej jeden podpisany przebieg: wypełniony czujnik przy $Q=0$ oraz próba z przepływem, jeśli są dostępne. Napisać, jak rozpoznawano „wynik pozytywny”: wizualna zmiana, amplituda na częstotliwości wzbudzenia, różnica polaryzacji czy regresja względem $Q$. Jeśli nie ma danych, zachować jakościowy charakter wyniku i usunąć twierdzenia o ilościowej czułości.}
+
+\section{Twardość i dobór materiałów}
+Nie przedstawiono serii pozwalającej określić wpływ twardości wody. Do takiej oceny potrzebne byłyby niezależnie określone skład lub twardość, konduktywność i temperatura oraz porównywalne przepływy, pole i stan elektrod. Bez potwierdzonego odczytu sam brak wskazania dla kilku rodzajów wody nie rozdziela wpływu ich właściwości od ograniczeń toru pomiarowego.
+
+Podobnie nie wykazano optymalności materiału korpusu lub elektrod. Kolejne wykonane części mogą dokumentować poprawę szczelności, montażu czy możliwości rozmieszczenia magnesów, ale wybór „najlepszego” materiału wymaga określenia kryterium i porównania. W dostępnych danych można opisać wykorzystane materiały i zauważone problemy, bez przypisywania im potwierdzonej przewagi metrologicznej.
+
+\TODO{W05}{Jeśli masz notatki dotyczące przecieków, zabrudzenia, korozji, jakości druku lub trwałości, wstawić je jako obserwacje konstrukcyjne. Podać czas i warunki, bez uogólnienia na trwałość eksploatacyjną. Usunąć z wcześniejszego streszczenia sformułowanie o „doborze optymalnych materiałów”, jeśli brak porównania według jawnego kryterium.}
+
+\section{Dyskusja wyniku negatywnego}
+\subsection{Co można stwierdzić}
+Dostępne informacje potwierdzają wykonanie prototypów i podjęcie prób pomiaru. Pozwalają sprawdzić część założeń rachunkowych, odtworzyć nominalne sterowanie i przeanalizować zachowane napięcia. Nie potwierdzają sprawnego przyrządu do pomiaru strumienia wody. To zasadniczy wniosek funkcjonalny pracy.
+
+Wynik nie rozstrzyga jednak, że napięcie przepływowe nie powstało. Teoria przewiduje jego powstawanie w przewodzącej cieczy przy odpowiedniej geometrii. Zależność od lokalnego pola, prędkości i warunków brzegowych oznacza, że rzeczywista odpowiedź może różnić się od prostego oszacowania. Elektronika i sposób analizy mogą z kolei uniemożliwić jej poprawny odczyt. Te możliwości trzeba rozważać oddzielnie.
+
+Nie można także uznać, że samo wykonanie stanowiska grawitacyjnego wykluczyło zakłócenia. Wyeliminowanie pompy ogranicza jedno potencjalne źródło. Nie usuwa sterownika cewek, potencjałów elektrod, połączeń mas, zmiennego naporu ani nieznanego pola w nowej szczelinie. Brak poprawy po tej zmianie zawęża pytanie o rolę pompy tylko wtedy, gdy oba warianty porównano przy zbliżonym $Q$ i pozostałych kontrolowanych parametrach.
+
+\subsection{Błędna skala oczekiwanego napięcia}
+Jednym z rozpoznanych ograniczeń jest brak udokumentowania założeń oszacowania 8 mV. Dla kanału 10 mm model daje dziesiątki mikrovoltów przy polu 41,5 mT i przepływach rzędu części litra na minutę. Przy 1 L/min jest to około 88 $\mu$V, czyli około 91 razy mniej niż 8 mV. W takiej sytuacji oczekiwanie kilku woltów po wzmocnieniu mogło kierować uwagę na niewłaściwy zakres odczytu.
+
+Nie oznacza to ustalenia, że rzeczywisty przepływ wynosił 1 L/min ani że pole w finalnym wariancie było równe 41,5 mT. Porównanie służy wykazaniu konieczności ponownego policzenia skali, a nie zastąpieniu nieznanych danych. Ocenę wcześniejszego rachunku należy ograniczyć do tych założeń, które uda się odtworzyć.
+
+Zwiększenie średnicy z 5 do 10 mm nie gwarantuje większego napięcia. Przy stałym $Q$ przeciwnie -- zmniejsza je. W układzie grawitacyjnym większy przekrój może zwiększyć sam przepływ, więc końcowy efekt zależy od hydrauliki. To przykład decyzji konstrukcyjnej, której nie można ocenić, utrzymując w rachunku jednocześnie prędkość i przepływ jako te same niezależne wartości.
+
+\subsection{Geometria pola, elektrod i cieczy}
+Silny odczyt punktowy nie określa średniej skutecznej indukcji w strefie pomiaru. Pole magnesów cylindrycznych może być nierównomierne, a układ dwóch cewek wymaga sprawdzenia znaków. Zależność wagowa \eqref{eq:weight} wskazuje, że również zmiana rozmieszczenia elektrod i profilu ruchu może zmienić sygnał. Nie przeprowadzono jednak własnej mapy lub modelu wystarczającego do oszacowania tego wpływu.
+
+Hipoteza niewłaściwej orientacji albo niekorzystnego rozkładu pola jest więc uzasadnionym kierunkiem kontroli. Nie stanowi dowiedzionej diagnozy. Odróżnienie wymaga pomiaru w finalnej geometrii i porównania odpowiedzi po kontrolowanej zmianie orientacji. Symulacja bez sprawdzenia wartości i kierunków pola rzeczywistego magnesu nie zastąpi takiej próby.
+
+Podobne ograniczenie dotyczy pełnego wypełnienia kanału. Wylot grawitacyjny może dawać swobodny strumień, pęcherze lub okresowy brak styku z elektrodami. Jeśli nie odnotowano takiego zjawiska, nie należy podawać go jako zaobserwowanej przyczyny. Należy określić sposób weryfikacji wypełnienia i dostępność takiej obserwacji.
+
+\subsection{Tor elektroniczny i kontakt elektrochemiczny}
+Nieznane wzmocnienie modułu jest istotnym ograniczeniem. Różnica między 68 i 680 $\Omega$ zmieniałaby $G$ prawie dziesięciokrotnie. Równie istotne są REF, zakres wspólny oraz napięcia zasilania. Jeżeli któryś stopień jest nasycony, dalsze uśrednianie nie przywraca utraconej informacji. Nie wykazano jednak nasycenia finalnego układu.
+
+Archiwalny poziom C2 około 3,4 V z dużymi odchyleniami nie może zostać bezpośrednio utożsamiony z sygnałem 3--5 V oczekiwanym po wzmocnieniu. Bez przypisania kanału może być odczytem innego węzła albo wynikiem tła i zmian nieprzepływowych. Powinien być punktem wyjścia do sprawdzenia konfiguracji, a nie pozytywnym wynikiem kalibracji.
+
+Napięcia elektrochemiczne i impedancje obu kontaktów mogą być niesymetryczne. Zastosowanie takich samych śrub nie ustala ich potencjałów w cieczy. Jeżeli ich spoczynkowa różnica jest duża, wysokie $G$ może ograniczyć zakres wyjścia, nawet gdy poszukiwane napięcie przepływowe jest małe. Niezależny pomiar spoczynkowej różnicy oraz próba toru przy znanym wejściu rozdzielają te problemy.
+
+Zamiana AD623 na INA333 lub AD8221 jest zmianą warunków elektronicznych, ale bez kontroli wzmacniacza nie daje podstaw do uznania jednej z tych części za rozwiązanie problemu. Rekomendacja układu powinna wynikać z impedancji źródła i warunków pracy, a nie tylko z katalogowej gęstości szumu przy 1 kHz. Dla pracy zakończonej wynikiem negatywnym ważniejsze jest opisanie zweryfikowanego zakresu danego toru niż wymienienie większej liczby dostępnych układów.
+
+\subsection{Dynamika i sposób oceny sygnału}
+Półokres 50 ms jest faktem wynikającym z kodu, lecz pole może nie osiągać wartości ustalonej w takim czasie. Przełączenia wprowadzają także składowe powiązane z $dB/dt$. Z tego powodu obserwacja pików przy komutacji nie potwierdza przepływu, a ich brak nie potwierdza poprawnego zasilania cewek. Rejestracja prądu lub znacznika stanu pozwala przypisać odpowiedź do czasu od przełączenia.
+
+Skuteczna detekcja powinna rozróżnić składową nieparzystą w $B$ i zależną od $Q$ od sygnału występującego także przy $Q=0$. Przykładowa demodulacja \eqref{eq:demod} nie gwarantuje tego sama: zakłócenie związane z mostkiem H może również być nieparzyste w sterowaniu. Próba zerowa wykonana w wypełnionym czujniku jest w tym przypadku częścią identyfikacji źródła sygnału.
+
+Zachowany zapis zawiera około jednego nominalnego okresu wzbudzenia na bufor. To ogranicza analizę dryftu i powtarzalności. Nie ma informacji fazowej ani opisu przepływu. Zastosowanie bardziej złożonego przetwarzania, w tym dekompozycji na mody empiryczne, nie wytworzy tych brakujących informacji. Zaawansowana filtracja może mieć znaczenie dopiero po ustaleniu, że tor rejestruje użyteczną składową i nie pracuje w nasyceniu.
+
+\subsection{Macierz hipotez i wymaganych dowodów}
+\begin{longtable}{p{.22\textwidth}p{.33\textwidth}p{.34\textwidth}}
+\caption{Hipotezy wyjaśniające brak potwierdzonego odczytu. Żadna z poniższych przyczyn nie została rozstrzygnięta dla finalnego układu.}\label{tab:hypotheses}\\
+\toprule
+Hipoteza & Związek z dostępnymi danymi & Dowód potrzebny do rozstrzygnięcia \\
+\midrule
+\endfirsthead
+\toprule Hipoteza & Związek z dostępnymi danymi & Dowód potrzebny do rozstrzygnięcia \\
+\midrule\endhead
+\bottomrule\endfoot
+Niewłaściwa skala oczekiwanego $U_f$ & Rachunek dla 10 mm może dawać dużo mniej niż 8 mV & Pomiar $Q$, pola i rozstawu oraz odtworzenie poprzedniego rachunku \\
+Brak reprezentatywnego pola & Są dwa punktowe odczyty z niepełnym opisem & Mapa i kierunek pola w aktualnej szczelinie, oba znaki \\
+Niepełne wypełnienie & Układ grawitacyjny nie gwarantuje wypełnienia & Obserwacja cieczy w sekcji elektrod i równoległy pomiar odpływu \\
+Niewłaściwe $G$, REF lub zakres wspólny & Moduł nie ma osobnych styków $R_G$, konfiguracja zasilania wymaga wyjaśnienia & Test znanego sygnału, pomiar obu wejść i szyn, identyfikacja rezystora \\
+Impedancja i potencjały elektrod & Brak ich pomiaru, obecne metalowe kontakty z wodą & Pomiar spoczynkowej różnicy, obciążenia i reakcji na sygnał testowy \\
+Zbyt wolna odpowiedź wzbudzenia & W kodzie półokres 50 ms; brak $B(t)$ i $i(t)$ & Pomiar czasu ustalania lub kontrolowane porównanie dłuższych półokresów \\
+Sprzężenie przełączania i mas & Mostek H i wspólne urządzenia pomiarowe & Te same zapisy przy $Q=0$, schemat mas i próba jednej kontrolowanej zmiany \\
+Utrata informacji w analizie & Brak fazy i protokołu; różne znaczenia Average & Surowe dane z synchronizacją i odtworzony algorytm oceny \\
+\end{longtable}
+
+\subsection{Jak zamknąć projekt bez nieuzasadnionych deklaracji}
+Rzetelne zakończenie nie wymaga deklarowania sukcesu użytkowego. Wymaga pokazania, co wykonano, jak sprawdzano konstrukcję i dlaczego dostępny wynik ma określone ograniczenia. Najsilniejszą wersją zakończenia negatywnego byłaby seria opisanych prób zerowych i przepływowych poprzedzona weryfikacją elektroniki. Umożliwiłaby ocenę odpowiedzi i, przy odpowiednich danych, ilościowe ograniczenie czułości.
+
+Jeżeli pozostały czas nie pozwala uzyskać pełnej serii, warto dokończyć pomiary o największej wartości diagnostycznej: kontrolę znanego sygnału i jedną powtarzalną próbę przepływu z referencją oraz próbę zerową. Taka kontrola może być wykonana na obecnym prototypie bez rozpoczynania nowej architektury. Nie gwarantuje uruchomienia przyrządu; zwiększa wartość informacyjną negatywnego wyniku.
+
+Jeżeli nie wykonuje się już kolejnych pomiarów, końcowa praca powinna pozostać opisem projektu i jakościową analizą ograniczeń. Wtedy należy szczególnie dokładnie odtworzyć istniejącą chronologię, podłączenia i pliki. Nie należy przedstawiać nieznanego wyniku jako „sygnału poniżej szumu” lub „zerowej czułości”. Ocenę zgodności takiego zakresu z zadaniem dyplomowym należy uzgodnić z promotorem.
+
+\TODO{D01}{Wybrać realną ścieżkę zakończenia i opisać ją zgodnie z wykonanymi działaniami. Jeśli wykonasz dodatkowe kontrole, dopisać ich dane do rozdziału wynikowego i zaktualizować macierz hipotez. Jeżeli kończysz bez nowych pomiarów, pozostawić nierozstrzygnięte przyczyny i jakościowy wynik. Nie usuwać ograniczeń tylko w celu uzyskania bardziej stanowczego zakończenia.}

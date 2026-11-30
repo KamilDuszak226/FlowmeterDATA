@@ -1,0 +1,33 @@
+% Program sterowania i odtwarzalność analizy
+\section{Dostarczony program}
+Poniższy listing odtwarza przekazany program bez zmian funkcjonalnych. Nazwy stanów w komentarzach nie są pomiarem rzeczywistych biegunów. Wersja kodu i połączenie pinów muszą być przypisane do konkretnej próby.
+\begingroup\singlespacing
+\lstinputlisting[language=C++,basicstyle=\ttfamily\fontsize{9}{10}\selectfont,
+  caption={Dostarczony program zmiany polaryzacji elektromagnesów.},
+  label={lst:coil}]{dane/coil_driver_ac.ino}
+\endgroup
+
+\section{Pliki analizy}
+W komplecie źródeł znajdują się następujące materiały:
+\begin{itemize}
+\item \plik{main.tex}: plik główny, wczytujący stronę tytułową, rozdziały i dodatki.
+\item \plik{chapters/} i \plik{frontmatter/}: tekst roboczy, formularze i czerwone komentarze.
+\item \plik{preambula_PL_nowe.tex}: układ i typografia według przesłanego szablonu.
+\item \plik{mybib.bib} i \plik{naturemag.bst}: zweryfikowane źródła i styl bibliografii z szablonu, kolejność pierwszego cytowania.
+\item \plik{analiza.py}: rachunek geometrii i napięć, dekodowanie archiwum i statystyki, generowanie trzech rysunków.
+\item \plik{dane/model_napiecia.csv}: wartości obliczone dla przyjętych scenariuszy.
+\item \plik{dane/obliczenia_geometrii.json}: jawne założenia i wynik rachunku objętości.
+\item \plik{dane/statystyki_archiwum.csv}: statystyki każdego kanału i bufora.
+\item \plik{dane/bufor_0.csv}: odtworzone próbki bufora 0.
+\item \plik{dane/raport_archiwum.json}: metadane, zakresy statystyk i skrót pliku źródłowego.
+\item Oryginalny przesłany plik WaveForms i kod sterowania oraz rysunki i dwie fotografie wykorzystane w tekście.
+\end{itemize}
+
+Analizę uruchamia się poleceniem \plik{python analiza.py} w katalogu źródeł. Wymaga ona bibliotek NumPy i Matplotlib. Generowane wartości zachowują rozróżnienie: tabela $U(Q)$ jest modelem, a statystyki archiwum dotyczą rzeczywistych próbek o nieustalonych warunkach. Skrypt nie wyznacza kalibracji, niepewności ani fikcyjnych danych.
+
+Skrót SHA-256 analizowanego pliku WaveForms:
+\begin{center}\small
+\nolinkurl{9e945f03b0f820de36017b457ada05d0e9f6669d8eb5a9808df8220acbc7afdf}
+\end{center}
+
+\TODO{B01}{Po eksporcie z WaveForms porównać natywne CSV z wynikiem dekodowania. Jeśli zmienisz źródłowy plik, ponownie uruchomić analizę i zaktualizować skrót, statystyki i rysunki. Przed złożeniem umieścić w dodatku przede wszystkim własne schematy i aktualne karty prób; nie trzeba drukować całego skryptu Python.}

@@ -1,0 +1,32 @@
+% Podstawy literaturowe i ich zastosowanie
+\section{Dobór źródeł}
+Do opisu fizyki i ograniczeń wykorzystano publikacje naukowe z identyfikowalnymi autorami, czasopismem lub konferencją oraz DOI albo adresem wydawcy. Parametry układów scalonych ustalano na podstawie dokumentacji producentów. Zasady rachunku niepewności odniesiono do przewodnika JCGM. Dokumentacja techniczna i przewodnik metrologiczny są odrębnymi rodzajami źródeł; nie przedstawia się ich jako artykułów badawczych.
+
+Przegląd obejmuje wybrane publikacje potrzebne do oceny prototypu, a nie deklarację przeszukania wszystkich istniejących baz. Przy publikacjach, których pełnego tekstu nie zweryfikowano, wykorzystano wyłącznie sprawdzony abstrakt i metadane. Zakres dostępności podano w dodatku C. Artykułów dotyczących kanałów otwartych nie traktowano jako bezpośredniej walidacji cylindrycznego czujnika z pełnym przekrojem.
+
+\section{Rozkład przestrzenny pola i funkcja wagowa}
+Bevir przedstawił uogólnioną teorię napięcia indukowanego i jego zależności od pola prędkości \cite{bevir1970}. Istotna dla projektu jest możliwość zapisania odpowiedzi jako całki prędkości z wektorem wagowym. Ujęcie to wyjaśnia, dlaczego informacja o średniej prędkości i jednym odczycie indukcji nie określa w pełni sygnału rzeczywistego czujnika. W ramach modelu autora warunek niezależności wskazania od rozkładu przepływu jest bardziej wymagający niż samo ustawienie elektrod naprzeciw siebie.
+
+Fox i Morrison analizują odpowiedź przestrzenną dla kanału o przekroju kołowym \cite{fox2023}. Publikacja jest szczególnie przydatna dla tej pracy, ponieważ pokazuje związek mierzonego potencjału z lokalnym rozkładem przepływu i pola. Dla przyjętego modelu przewodność jednorodnej cieczy znika z równania potencjału. Nie oznacza to jednak, że rzeczywisty tor odczytu pracuje poprawnie przy dowolnie małej przewodności. Wnioskiem projektowym jest konieczność oddzielenia idealnego modelu cieczy od impedancji elektrod i elektroniki.
+
+Watral, Michalski i Starzyński porównali konstrukcje cewek oraz wpływ ich długości na rozkład pola \cite{watral2014}. Badanie dotyczy przekroju prostokątnego. Dla niniejszego prototypu istotna jest metoda oceny całej strefy pomiarowej i efektów brzegowych, a nie przejęcie współczynników liczbowych z obcej geometrii. Własny pomiar 272,0 mT albo 41,5 mT w jednym miejscu nie jest odpowiednikiem mapy pola przedstawianej w analizie cewek.
+
+Michalski i Piotrowski rozpatrywali wpływ geometrii i warunków przepływu na błędy przetwornika dla kanałów otwartych \cite{michalski2001}. Praca wspiera potrzebę opisu obszaru wypełnionego cieczą i warunków brzegowych. Jeżeli szyjka lejka jest pełna, źródło naporu pozostaje otwarte, ale sekcja pomiarowa odpowiada kanałowi zamkniętemu. Jeżeli występuje swobodny strumień albo niepełne wypełnienie, model pełnej rury nie może być bezpośrednio zastosowany.
+
+Raport badawczy Wengera rozwija teorię cylindrycznych przepływomierzy i wpływu zaburzenia profilu prędkości \cite{wenger1971}. Część obliczeń dotyczy ciekłych metali i istotnego oddziaływania magnetohydrodynamicznego. Nie przeniesiono tych wyników liczbowych na wodę. Przydatne jest ogólne rozróżnienie między wpływem warunków dopływu, przewodzących ścian i pola magnetycznego na czułość przyrządu.
+
+\section{Dynamika wzbudzenia i właściwości elektrod}
+Jakubowski, Brykalski i Michalski uwzględniają rzeczywiste układy toru pomiarowego przy formowaniu przebiegu pola \cite{jakubowski2014}. Z publikacji wynika praktyczna potrzeba dopasowania algorytmu do odpowiedzi całego toru. Przełączenie logiczne sterownika nie jest pomiarem prostokątnego pola w cieczy. Własny kod określa nominalny czas zmiany polaryzacji, lecz bez rejestracji prądu lub indukcji nie pozwala stwierdzić, w której części półokresu pole jest ustalone.
+
+Brykalski i współautorzy identyfikują zastępczy obwód RC przetwornika i badają jego wpływ na estymację \cite{brykalski2016}. Wyniki dotyczą ich układu i konkretnego wzbudzenia. Dla niniejszej pracy stanowią uzasadnienie traktowania elektrod i cieczy jako elementów dynamicznych. Zmiana kształtu odpowiedzi po przełączeniu nie musi być zmianą przepływu; może wynikać z transmitancji toru i sprzężeń elektrycznych.
+
+Cui i współautorzy opisują wykorzystanie EIS do uzyskiwania informacji o cieczy i stanie elektrod \cite{cui2016}. Zweryfikowany abstrakt wskazuje na rozróżnienie informacji o przepływie, konduktywności i zanieczyszczeniu przetwornika. Jest to istotna wskazówka diagnostyczna: podanie rodzaju wody nie zastępuje pomiaru właściwości elektrycznych kontaktu elektrod. Nie zakłada się, że w obecnym projekcie przeprowadzono EIS lub wyznaczono parametry tego kontaktu.
+
+Ge i współautorzy proponują pomiar z różnicową detekcją korelacyjną \cite{ge2020}. Publikacja potwierdza, że odróżnianie sygnału od zakłóceń jest samodzielnym problemem badawczym. Jej parametry osiągnięte w innym urządzeniu nie są granicą detekcji tego prototypu. W obecnej analizie metody synchroniczne wykorzystuje się jako propozycję kontrolowanego odczytu, a nie jako dowód, że dodatkowe filtrowanie odzyska informację z dowolnego zapisu.
+
+\section{Konsekwencje dla zakresu pracy}
+Przegląd literatury prowadzi do trzech wymagań wobec dokumentacji. Po pierwsze, geometria, pole i przepływ powinny być opisane oddzielnie, ponieważ ich wpływ na sygnał jest powiązany przestrzennie. Po drugie, należy znać działanie toru elektronicznego przy małym znanym sygnale wejściowym. Po trzecie, w przypadku wzbudzenia zmiennego w czasie trzeba zachować informację o jego fazie. Sama wartość średnia napięcia nie identyfikuje składowej przepływowej.
+
+Literatura nie wskazuje jednej przyczyny niepowodzenia wykonanej konstrukcji. Dostarcza modeli i testów, które pozwalają przyczyny rozróżnić. Dlatego dyskusja ma formę analizy zgodności hipotez z dokumentacją, a nie retrospektywnego wyboru przyczyny na podstawie podobieństwa do opisanego artykułu.
+
+\TODO{L01}{Jeżeli chcesz wykorzystać szczegółowe rezultaty Bevir (1970), Cui i in. (2016) lub Ge i in. (2020), przeczytać ich pełne teksty i uzupełnić zakres weryfikacji w dodatku C. Trzech starszych polskich tytułów wskazanych w rozmowie nie wykorzystano jako przeczytanych pełnych tekstów. Ich opis bibliograficzny nie jest równoznaczny z dostępem do treści.}

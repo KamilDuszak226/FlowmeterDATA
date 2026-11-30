@@ -1,0 +1,87 @@
+% Materiały do uzupełnienia i proponowany konspekt końcowy
+\begingroup\singlespacing
+\section{Instrukcja uzupełnienia wersji roboczej}
+\TODO{R00}{Ta sekcja dodatku jest instrukcją redakcyjną, a nie częścią pracy do złożenia. Usunąć ją po uzupełnieniu wszystkich braków. Czerwone ramki wskazują dane, dokumentację lub decyzje, które musi dostarczyć autor. Czarny tekst stanowi propozycję treści i wymaga sprawdzenia z własnym dziennikiem laboratoryjnym. Przyszłych testów nie wolno zmieniać na czas przeszły bez ich wykonania.}
+
+Podstawą tej wersji są: przesłane zgłoszenie tematu i roboczy tekst pracy, zdjęcia prototypów i elektroniki, wcześniejszy model FreeCAD, program sterowania elektromagnesami, plik środowiska WaveForms oraz deklarowane wymiary nowego stanowiska. Nie udostępniono kompletnej, opisanej serii pomiarowej dla wariantu grawitacyjnego. Dlatego treść części doświadczalnej nie zawiera fikcyjnych charakterystyk, niepewności, przewodności wody ani tabel z domniemanymi wynikami.
+
+Do zamknięcia pracy najważniejsze są: identyfikacja finalnej konfiguracji, schemat połączeń, zachowane przebiegi z opisem warunków, niezależna informacja o przepływie oraz wyniki sprawdzenia toru odczytu. Jeśli tych danych nie uda się odzyskać lub zmierzyć, należy pozostawić wyraźne ograniczenia i zrezygnować z wniosków wymagających tych danych. Uzupełnienie samych fotografii nie zastąpi sprawdzenia wzmocnienia ani wzorcowania przepływu.
+
+\begin{enumerate}
+\item Zachować rozdziały o fizyce, konstrukcji i metodzie. W wynikach umieścić tylko próby wykonane i udokumentowane, także nieudane.
+\item Wprowadzić tabelę wszystkich wersji prototypu i osobną kartę konfiguracji końcowej. Rozróżnić kanał 5 mm z wcześniejszego CAD od aktualnego kanału 10 mm.
+\item Dopisać przebieg każdej istotnej próby: co zmieniono, po co, co zaobserwowano i jaką informację ta próba faktycznie daje.
+\item Dla brakujących testów kontrolnych wybrać: wykonać, odtworzyć z istniejącego zapisu albo uczciwie oznaczyć jako niewykonane. Nie zastępować ich opisem literaturowym.
+\item Uzgodnić z promotorem zakres końcowy w odniesieniu do pierwotnego zadania badania wpływu twardości. Negatywny wynik nie gwarantuje sam w sobie spełnienia wymagań pracy.
+\item Po uzupełnieniu danych zaktualizować streszczenia, dyskusję i wnioski, a następnie usunąć wszystkie czerwone uwagi oraz tę instrukcję.
+\end{enumerate}
+
+\TODO{R01}{W pierwszej kolejności uzupełnić ramki K03--K06, M01--M05 i W01--W04: są to braki mające największy wpływ na ocenę wyniku negatywnego. Pozostałe ramki porządkują opis i formę pracy. Szczegółowa lista materiałów jest w dodatku A.}
+
+\endgroup
+\section{Co powinno znaleźć się w poszczególnych rozdziałach}
+\begin{longtable}{p{.22\textwidth}p{.38\textwidth}p{.29\textwidth}}
+\caption{Zakres końcowego tekstu. To instrukcja uzupełnienia, nie dodatkowe wyniki badań.}\label{tab:chapters}\\
+\toprule
+Rozdział & Treść, którą należy zachować lub dopracować & Materiał autora niezbędny do zamknięcia \\
+\midrule\endfirsthead
+\toprule Rozdział & Treść, którą należy zachować lub dopracować & Materiał autora niezbędny do zamknięcia \\
+\midrule\endhead
+\bottomrule\endfoot
+Wstęp i cel & Motywacja, odróżnienie od czujnika Halla, pierwotny zakres, cel osiągnięty i nieosiągnięty & Uzgodnienie z promotorem sposobu przedstawienia ograniczenia charakteryzacji i twardości \\
+Literatura & Funkcja wagowa, rozkład pola, dynamika i elektrody; rozróżnienie geometrii publikacji & Potwierdzenie przeczytanych źródeł, ewentualne uzupełnienie pełnych tekstów \\
+Model fizyczny & Lorentz, indukcja ruchowa, równanie potencjału, $U(Q)$, hydraulika, wzmacniacze, demodulacja i niepewność & Odtworzenie założeń oszacowania 8 mV; nowe $B,Q,D$ dopiero po pomiarze \\
+Konstrukcja & Kolejne korpusy, CAD, lejek, magnesy, sterownik, tor odczytu i masy & Chronologia, wymiary gotowej części, materiały, fotografie oraz rzeczywiste schematy \\
+Metodyka & Referencja $Q$, kontrola elektroniki, próba zerowa, oba znaki pola, zapis surowych danych & Lista wykonanych i niewykonanych kontroli; przyrządy, zakresy, warunki i kryterium detekcji \\
+Wyniki i dyskusja & Dane własne, archiwum z ograniczeniami, nieudane próby; konfrontacja modelu z danymi, hipotezy i dowody & Opisane przebiegi, wartości referencyjne, dziennik prób i rozstrzygnięcia z rzeczywiście wykonanych kontroli \\
+Wnioski & Niepotwierdzony cel funkcjonalny, osiągnięte rezultaty i niezrealizowane elementy & Sprawdzenie zgodności każdego wniosku z tabelą wyników \\
+Dodatki & Kod, dane źródłowe, schematy, parametry druku, instrukcja analizy & Aktualna wersja kodu i finalne pliki, odnośniki do wszystkich serii \\
+\end{longtable}
+
+Zmiany względem pierwotnego konspektu polegają na przeniesieniu ciężaru z deklarowanej charakterystyki sprawnego urządzenia na udokumentowane uruchamianie, kontrolę założeń i analizę ograniczeń. Części o twardości nie należy rozwijać w fikcyjny rozdział wynikowy. Powinna zawierać krótkie wyjaśnienie, dlaczego zadanie pozostało nierozstrzygnięte, albo rzeczywiste dane, jeżeli istnieją. Podobnie dobór materiałów należy opisać jako decyzje konstrukcyjne, a nie optymalizację dokładności bez porównania.
+
+\TODO{A01}{Po przygotowaniu wersji do złożenia usunąć tabelę instruktażową lub przenieść ją do własnych notatek. W samej pracy pozostawić schematy, parametry, dziennik i dane, które zapewniają odtwarzalność.}
+
+\section{Minimalny pakiet dokumentacji finalnego wariantu}
+\begin{enumerate}
+\item \textbf{Geometria i materiały:} zdjęcie całego stanowiska i zbliżenia, rysunek przekroju z wymiarami, pomiar kanału, materiał korpusu i śrub, powierzchnie zwilżone, położenia magnesów i kontaktów odniesienia.
+\item \textbf{Schematy:} rzeczywisty sterownik cewek, tor odczytu z wartościami, mapa wszystkich mas i uziemień. Rysunek ideowy z notatnika należy przepisać czytelnie po sprawdzeniu z układem.
+\item \textbf{Konfiguracja elektroniki:} faktycznie użyty wzmacniacz, $R_G$, test $G$, REF, napięcia szyn i obu wejść, zakres wyjścia, filtry i sposób podłączenia AD2.
+\item \textbf{Hydraulika i ciecz:} poziom wody i rzeczywisty wylot, objętość lub masa w przedziale czasu, temperatura, konduktywność, obserwacja wypełnienia i powietrza. Gdy wielkości nie zmierzono, podać brak, nie szacować jej jako wyniku.
+\item \textbf{Pole i czas:} wartości oraz zwroty pola w aktualnej geometrii, czas półokresu i rzeczywista wersja kodu, ewentualny prąd cewki, znacznik polaryzacji i okna pomiaru.
+\item \textbf{Dane:} surowe CSV, ustawienia WaveForms i plik z przypisaniem każdego zapisu do próby. Jeden nieopisany zrzut ekranu nie zapewnia ilościowego wyniku.
+\item \textbf{Wynik negatywny:} kryterium rozpoznania odpowiedzi, porównanie z próbą zerową, powtórzenia i ograniczenia. Jeśli kryterium było wizualne, opisać je jako jakościowe.
+\end{enumerate}
+
+\section{Szablon karty próby}
+\begin{tabularx}{\textwidth}{p{.31\textwidth}Y}
+\toprule
+Pole & Wartość do wpisania \\
+\midrule
+Identyfikator i data & \brakdanych \\
+Wersja czujnika i zdjęcie & \brakdanych \\
+Cel kontroli; co zmieniono & \brakdanych \\
+Rodzaj wody, $T$, $\sigma$ & \brakdanych \\
+Przepływ i referencja & \brakdanych \\
+Pole, znaki i ustawienie & \brakdanych \\
+Wzmacniacz, $G$, REF, szyny & \brakdanych \\
+Opis kanałów i synchronizacji & \brakdanych \\
+Ustawienia zapisu i filtry & \brakdanych \\
+Nazwa pliku surowych danych & \brakdanych \\
+Obserwacja i jej ograniczenie & \brakdanych \\
+\bottomrule
+\end{tabularx}
+
+\TODO{A02}{Kartę skopiować dla każdej istotnej rzeczywistej próby. Jeśli nie pamiętasz konkretnej wartości, wpisać „nie zapisano”. Oddzielić brak zapisu od stwierdzenia, że wielkość nie występowała. Nie datować prób wyłącznie nazwą zdjęcia.}
+
+\section{Ostatnie pomiary o największej wartości diagnostycznej}
+Jeżeli możliwa jest jeszcze krótka sesja laboratoryjna, jej celem powinno być domknięcie dokumentacji, a nie wykonanie kolejnego niezweryfikowanego prototypu. Kolejność wynika z zależności informacji:
+\begin{enumerate}
+\item Zarejestrować rzeczywistą konfigurację i zmierzyć szyny oraz REF.
+\item Sprawdzić $G$ i liniowość przy znanym małym sygnale obu znaków.
+\item Zmierzyć rzeczywisty odpływ grawitacyjny i potwierdzić pełne zwilżenie elektrod.
+\item Zapisać wypełniony układ przy $Q=0$ i podczas przepływu, zachowując pozostałe warunki oraz znacznik stanu wzbudzenia, jeśli jest używane.
+\item Sprawdzić oba znaki pola lub wykonać porównanie ze stałym magnesem, jeżeli takie ustawienie jest dostępne i porównywalne.
+\item Wyeksportować dane i natychmiast opisać pliki. Uzupełnić rezultat również wtedy, gdy nadal nie ma wykrytej odpowiedzi.
+\end{enumerate}
+Nie wszystkie punkty muszą prowadzić do nowego sukcesu funkcjonalnego. Ich wykonanie pozwala jednak oddzielić sprawdzony tor i faktyczny przepływ od nieznanej odpowiedzi czujnika. Jeśli testów nie wykonano, pozostają propozycją w dodatku, a nie częścią wyników.
