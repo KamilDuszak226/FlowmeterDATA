@@ -1,0 +1,720 @@
+\section{Zasada działania przetwornika elektromagnetycznego}
+
+Na ładunek elektryczny poruszający się w polu elektrycznym
+i magnetycznym działa siła Lorentza:
+
+\begin{equation}
+    \mathbf{F}=q\left(\mathbf{E}+\mathbf{u}\times\mathbf{B}\right),
+    \label{eq:lorentz}
+\end{equation}
+
+gdzie $q$ oznacza ładunek elektryczny
+[$\mathrm{C}$], $\mathbf E$ natężenie pola elektrycznego
+[$\mathrm{V/m}$], $\mathbf u$ prędkość nośnika ładunku
+względem układu laboratoryjnego [$\mathrm{m/s}$],
+a $\mathbf B$ indukcję magnetyczną [$\mathrm{T}$].
+Człon $q\left(\mathbf u\times\mathbf B\right)$ opisuje
+magnetyczną część siły działającej na poruszający się
+ładunek \cite{Feynman1964LecturesII}.
+
+W wodnym roztworze NaCl przewodzenie prądu odbywa się
+za pośrednictwem jonów. Pole magnetyczne oddziałuje
+na nośniki przemieszczające się wraz z cieczą, prowadząc
+do rozdziału ładunków i powstania pola elektrycznego.
+Wynikająca z tego różnica potencjałów stanowi podstawę
+pomiaru za pomocą elektrod. Jej znak zależy od kierunku
+przepływu, zwrotu pola magnetycznego oraz kolejności
+podłączenia elektrod.
+
+Dalszy model dotyczy pola magnetycznego stałego w czasie.
+Pomija się pole wytwarzane przez prądy w cieczy.
+Dla izotropowego ośrodka omowego, przy pomijalnym lokalnym
+gromadzeniu ładunku w rozpatrywanej skali czasu, zachodzi
+
+\begin{equation}
+    \mathbf j =
+    \kappa\left(-\nabla\varphi+\mathbf v\times\mathbf B\right),
+    \qquad
+    \nabla\cdot\mathbf j=0,
+    \label{eq:prad}
+\end{equation}
+
+gdzie $\mathbf j$ jest gęstością prądu [$\mathrm{A/m^2}$],
+$\kappa$ przewodnością elektryczną właściwą cieczy
+(konduktywnością) [$\mathrm{S/m}$],
+$\varphi$ potencjałem elektrycznym [$\mathrm{V}$],
+a $\mathbf v$ lokalną prędkością cieczy [$\mathrm{m/s}$].
+Prędkość cieczy $\mathbf v$ należy odróżnić od prędkości
+pojedynczego nośnika $\mathbf u$.
+Przy przyjętych założeniach $\mathbf E=-\nabla\varphi$,
+gdzie $\nabla\varphi$ jest gradientem potencjału.
+
+Po podstawieniu zależności na $\mathbf j$ do równania
+zachowania prądu otrzymuje się
+\begin{equation}
+    \nabla\cdot
+    \left[
+        \kappa\left(-\nabla\varphi+\mathbf v\times\mathbf B\right)
+    \right]=0.
+    \label{eq:potencjal_ogolny}
+\end{equation}
+
+Dla dodatniej, jednorodnej przestrzennie przewodności
+$\kappa$ równanie upraszcza się do postaci
+\begin{equation}
+    \nabla^2\varphi =
+    \nabla\cdot\left(\mathbf v\times\mathbf B\right).
+    \label{eq:potencjal}
+\end{equation}
+
+Rozwiązanie wymaga określenia geometrii obszaru,
+położenia elektrod oraz warunków brzegowych
+\cite{FoxMorrison2023SpatialResponse}.
+
+Jednorodna przewodność $\kappa$ skraca się w równaniu
+potencjału. Nie jest więc prostym mnożnikiem indukowanej SEM.
+W rzeczywistym układzie przewodność wpływa jednak
+na impedancję źródła i warunki współpracy elektrod
+z torem pomiarowym. Rejestrowane napięcie wyjściowe
+wzmacniacza może ponadto zawierać offsety, dryf
+(powolne zmiany poziomu zerowego)
+i zakłócenia, dlatego nie należy utożsamiać go wyłącznie
+z SEM związaną z przepływem.
+
+Wzbudzenie magnetyczne o zmiennej polaryzacji może ułatwiać
+oddzielenie składowej przepływowej od wolnozmiennych
+przesunięć zera. W idealnym modelu odwrócenie pola
+przy zachowaniu kierunku przepływu odwraca znak składowej
+przepływowej. Wykorzystanie tej właściwości wymaga
+odpowiedniego sterowania wzbudzeniem oraz przetwarzania
+sygnału. Zmiany pola wprowadzają jednocześnie dodatkową
+składową indukcyjną, a rejestrowany przebieg zależy
+od dynamiki toru pomiarowego. Znaczenie kształtu wzbudzenia,
+filtracji i pasma układu omówiono w pracy dotyczącej
+przepływomierza do kanałów otwartych
+\cite{Jakubowski2014FormowaniePola}.
+Samo zastosowanie zmiennego pola nie gwarantuje zatem
+poprawy jakości pomiaru.
+
+W ramach niniejszej pracy przygotowano i sprawdzono układ
+elektromagnesów umożliwiający zmianę polaryzacji pola.
+Podczas prób zaobserwowano silne zakłócenia rejestrowanego
+napięcia, dlatego rozwiązania tego nie wykorzystano
+w pomiarach końcowych. Obserwacja ta nie pozwala
+jednoznacznie ustalić mechanizmu powstawania zakłóceń.
+Końcowe badania przeprowadzono z polem magnetycznym
+stałym w czasie.
+
+
+\section{Geometria pomiaru i uproszczony model napięcia}
+
+W podstawowym układzie pomiarowym kierunek przepływu cieczy,
+kierunek pola magnetycznego i oś łącząca elektrody
+są wzajemnie prostopadłe. Takie ustawienie maksymalizuje
+rzut iloczynu $\mathbf v\times\mathbf B$ na oś elektrod
+przy zadanych wartościach prędkości i indukcji.
+Jeżeli przepływ jest skierowany wzdłuż dodatniej osi $z$,
+a pole magnetyczne wzdłuż dodatniej osi $x$,
+wektor $\mathbf v\times\mathbf B$ jest skierowany
+wzdłuż dodatniej osi $y$. Odwrócenie pola lub kierunku
+przepływu odwraca znak składowej napięcia związanej
+z przepływem. Rzeczywista odpowiedź zależy również
+od przestrzennego rozkładu pola i położenia elektrod
+\cite{FoxMorrison2023SpatialResponse}.
+
+Strumień objętości cieczy definiuje zależność
+\begin{equation}
+    Q=\int_A v_z\,\mathrm dA,
+    \qquad
+    \overline v=\frac{Q}{A},
+    \label{eq:definicja_przeplywu}
+\end{equation}
+gdzie $Q$ jest strumieniem objętości [$\mathrm{m^3/s}$],
+$A$ polem wypełnionego przekroju poprzecznego
+[$\mathrm{m^2}$], $v_z$ składową prędkości normalną
+do tego przekroju [$\mathrm{m/s}$], a $\overline v$
+jej średnią wartością w przekroju.
+Związek $Q=A\overline v$ wynika z definicji średniej
+i nie wymaga jednakowej prędkości w każdym punkcie przekroju.
+
+Do oszacowania napięcia można zastosować uproszczony model
+\begin{equation}
+    U_{\mathrm{emf}}
+    \approx K B\ell_e\overline v
+    =\frac{K B\ell_e}{A}\,Q.
+    \label{eq:model}
+\end{equation}
+Symbol $U_{\mathrm{emf}}$ oznacza modelową składową napięcia
+związaną z przepływem [$\mathrm V$], $B$ reprezentatywną
+składową indukcji magnetycznej [$\mathrm T$],
+$\ell_e$ geometryczny rozstaw elektrod [$\mathrm m$],
+a $K$ bezwymiarowy współczynnik uwzględniający odstępstwa
+od przyjętej idealizacji. Współczynnik ten może obejmować
+wpływ rozkładu pola, profilu prędkości i geometrii elektrod.
+Jego stałość w rozpatrywanym zakresie pracy wymaga
+sprawdzenia modelowego lub doświadczalnego.
+
+Dla idealizowanego, długiego kanału kołowego, jednorodnego
+pola poprzecznego, elektrod umieszczonych na przeciwległych
+końcach średnicy i osiowosymetrycznego przepływu otrzymuje
+się zależność odpowiadającą $K=1$ oraz $\ell_e=d$.
+Wartości te są założeniami modelu i nie stanowią wyniku
+wzorcowania wykonanego prototypu
+\cite{FoxMorrison2023SpatialResponse}.
+
+Dla całkowicie wypełnionego kanału kołowego o średnicy
+wewnętrznej $d$ pole przekroju wynosi $A=\pi d^2/4$.
+Po dodatkowym przyjęciu $\ell_e=d$ otrzymuje się
+\begin{equation}
+    U_{\mathrm{emf}}
+    \approx K B d\,\frac{Q}{\pi d^2/4}
+    =\frac{4KB}{\pi d}\,Q.
+    \label{eq:srednica}
+\end{equation}
+Przy niezmiennych $B$, $K$ i $d$ modelowa czułość względem
+strumienia objętości jest więc równa
+\begin{equation}
+    S_Q=\frac{\partial U_{\mathrm{emf}}}{\partial Q}
+    \approx\frac{4KB}{\pi d},
+    \label{eq:czulosc_modelowa}
+\end{equation}
+gdzie $S_Q$ ma jednostkę $\mathrm{V\,s/m^3}$.
+
+Z równania~\eqref{eq:czulosc_modelowa} wynika,
+że zmniejszenie średnicy z 10 do 5 mm podwaja modelową
+czułość przy zachowaniu pozostałych założeń.
+Natomiast przy tej samej średniej prędkości cieczy napięcie
+jest proporcjonalne do $d$, więc zmniejsza się dwukrotnie.
+Są to dwa różne warunki porównania.
+
+W stanowisku grawitacyjnym zmiana średnicy zmienia również
+warunki hydrauliczne i może zmieniać sam przepływ
+\cite{Moebs2016UniversityPhysics}.
+
+Końcowy wariant urządzenia był
+przepływomierzem grawitacyjnym z cylindrycznym kanałem
+o nominalnej średnicy $10\ \mathrm{mm}$.
+Podane wymiary rzeczywiste wynoszą
+$d=(10\pm1)\ \mathrm{mm}$ oraz
+$\ell_e=(8{,}8\pm1)\ \mathrm{mm}$.
+Rozstawu elektrod nie utożsamia się zatem automatycznie
+ze średnicą kanału. Przy zastosowaniu pola przekroju
+$A=\pi d^2/4$ właściwą postacią modelowej czułości jest
+
+\begin{equation}
+        S_Q\approx\frac{4KB\ell_e}{\pi d^2}.
+    \label{eq:czulosc_niezalezny_rozstaw}
+\end{equation}
+
+Porównanie średnic 10 i 5 mm przedstawione
+powyżej dotyczy idealizacji $\ell_e=d$.
+Nie jest wynikiem doświadczalnego porównania czułości
+obu konstrukcji. W rzeczywistym prototypie należy ponadto
+uwzględnić skończone rozmiary elektrod i ich wystawanie
+do wnętrza kanału. Pole $\pi d^2/4$ opisuje przekrój
+cylindrycznego kanału bez tych lokalnych przeszkód.
+
+% DO POTWIERDZENIA: sposób pomiaru wymiarów i znaczenie
+% zapisu ±1 mm; wypełnienie kanału podczas rejestracji.
+\textcolor{red}{Do uzupełnienia: metoda pomiaru wymiarów
+i interpretacja zapisu $\pm1\ \mathrm{mm}$.
+Bez tych informacji nie traktuje się podanych wartości
+jako niepewności standardowych. Do potwierdzenia pozostaje
+również całkowite wypełnienie kanału podczas pomiarów.}
+
+\textcolor{red}{UPDATE DO WYKORZYSTANIA: Mierzone suwmiarką 0.05mm, chodziło mi o ±0.1mm, tutaj pomyłka, przepraszam, podwoiłem dokładność suwmiarki, w celu uwzględnienia wpływu ludzkiego. Wypełnienie uznaję za spełnionie, nie stwierdziłem występowania żadnych pęcherzyków, kanał wydawał się być pełny i całe elektrody miały styczność z cieczą.}
+
+
+\section{Pole magnetyczne, profil prędkości i warunki brzegowe}
+
+Rozwiązanie równania potencjału wymaga określenia warunków
+brzegowych. Na elektrycznie izolującej ścianie kanału
+przyjmuje się
+\begin{equation}
+    \mathbf n\cdot\mathbf j=0,
+    \label{eq:izolujaca_sciana}
+\end{equation}
+gdzie $\mathbf n$ jest jednostkowym wektorem normalnym
+do powierzchni ściany, a $\mathbf j$ gęstością prądu.
+Warunek ten oznacza brak przepływu prądu przez ścianę.
+Powierzchnie elektrod oraz wlot i wylot wymagają odrębnego
+określenia warunków elektrycznych. Duża impedancja wejściowa
+toru ogranicza prąd pobierany przez pomiar, lecz nie wyklucza
+lokalnych prądów wewnątrz cieczy.
+
+Przestrzenny charakter pomiaru opisuje teoria wektora
+wagowego \cite{bevir1970,FoxMorrison2023SpatialResponse}.
+Przy odpowiedniej normalizacji tego wektora napięcie
+przepływowe można zapisać jako
+\begin{equation}
+    U_{\mathrm{emf}}
+    =
+    \int_{\Omega}
+    \mathbf v(\mathbf r)\cdot\mathbf W(\mathbf r)\,
+    \mathrm dV.
+    \label{eq:waga}
+\end{equation}
+Symbol $\Omega$ oznacza rozpatrywaną objętość cieczy,
+$\mathbf r$ wektor położenia, $\mathrm dV$ element objętości,
+a $\mathbf W$ wektor wagowy. Przy zastosowanej normalizacji
+jego jednostką jest $\mathrm{V\,s/m^4}$.
+Wektor wagowy określa udział ruchu cieczy w danym miejscu
+w napięciu między elektrodami. Zależy od pola magnetycznego,
+geometrii obszaru przewodzącego oraz rozmieszczenia
+i kształtu elektrod.
+
+Dwa przepływy o jednakowym $Q$ mogą dawać różne napięcia,
+jeżeli różnią się przestrzennym rozkładem prędkości.
+Nie oznacza to jednak zależności od każdego rodzaju zmiany
+profilu: w idealizacji kanału kołowego i jednorodnego pola
+różne osiowosymetryczne profile mogą prowadzić do takiej
+samej odpowiedzi przy jednakowym $Q$
+\cite{FoxMorrison2023SpatialResponse}.
+Dla wykonanego prototypu nie wyznaczono wektora wagowego,
+a współczynnik $K$ pozostaje parametrem uproszczonego modelu.
+
+Znaczenie rozkładu pola pokazali Watral, Michalski
+i Starzyński \cite{watral2014}.
+Autorzy porównali konstrukcje cewek wzbudzających oraz wpływ
+ich długości na rozkład indukcji w przetworniku o przekroju
+prostokątnym. Zastosowanie tych wyników do niniejszej pracy
+ma charakter jakościowy: uzasadniają one potrzebę kontroli
+rozkładu pola, ale nie wyznaczają wartości $K$ dla badanego
+kanału kołowego. Punktowy odczyt indukcji nie zastępuje
+takiej kontroli.
+
+Podczas opróżniania stanowiska grawitacyjnego maleje
+wysokość słupa cieczy. Na profil prędkości mogą wpływać
+również zwężenia, chropowatość ścian, geometria końców
+elektrod i obecność pęcherzyków gazu.
+Do oceny warunków przepływu w całkowicie wypełnionym
+kanale kołowym można wykorzystać liczbę Reynoldsa
+\begin{equation}
+    \mathrm{Re}
+    =
+    \frac{\rho|\overline v|d}{\mu}
+    =
+    \frac{4\rho|Q|}{\pi\mu d},
+    \label{eq:reynolds}
+\end{equation}
+gdzie $\rho$ jest gęstością roztworu
+[$\mathrm{kg/m^3}$], a $\mu$ lepkością dynamiczną
+[$\mathrm{Pa\,s}$]. Liczba Reynoldsa jest bezwymiarowa.
+Jej obliczenie wymaga przepływu i właściwości cieczy
+odpowiadających analizowanej próbie.
+
+Geometria lejka oraz orientacyjny czas jego
+opróżniania pozwalają oszacować średni strumień objętości
+za cały okres wypływu. Przyjęto model złożony z górnego
+walca o promieniu $R=4\ \mathrm{cm}$ i wysokości
+$H_c=8\ \mathrm{cm}$, części stożkowej o wysokości
+$H_s=8\ \mathrm{cm}$ oraz dolnego walca o promieniu
+$r=0{,}5\ \mathrm{cm}$ i długości $L=4{,}9\ \mathrm{cm}$.
+Część stożkową przybliżono stożkiem ściętym o promieniach
+podstaw $R$ i $r$, ponieważ łączy ona dwa przekroje
+o niezerowej średnicy.
+
+Jeżeli podane wymiary opisują wnętrze lejka,
+jego geometryczna pojemność wynosi w tym modelu
+
+\begin{equation}
+        \begin{aligned}
+            V_{\mathrm{geom}}
+            &=
+            \pi R^2H_c
+            +\frac{\pi H_s}{3}
+            \left(R^2+Rr+r^2\right)
+            +\pi r^2L \\
+            &\approx
+            5{,}6\times10^{-4}\ \mathrm{m^3}
+            =
+            0{,}56\ \mathrm l.
+        \end{aligned}
+    \label{eq:objetosc_lejka_geom}
+\end{equation}
+
+Symbol $V_{\mathrm{geom}}$ oznacza
+pojemność wyznaczoną z uproszczonej geometrii.
+W obliczeniu pominięto objętość wypieraną przez elektrody
+oraz szczegóły kształtu połączeń poszczególnych części.
+Nie jest to bezpośredni pomiar objętości zebranego roztworu.
+
+Dla napełnienia do górnej krawędzi
+i pomijalnej objętości pozostałej po zakończeniu wypływu
+można przyjąć $V_{\mathrm{odp}}\approx V_{\mathrm{geom}}$,
+gdzie $V_{\mathrm{odp}}$ oznacza objętość, która opuściła
+lejek. Przy podanym czasie opróżniania
+$t_{\mathrm{opr}}\approx23\ \mathrm s$ średni strumień
+objętości jest wówczas równy
+
+\begin{equation}
+        \begin{aligned}
+            \langle Q\rangle_{\mathrm{opr}}
+            &=
+            \frac{V_{\mathrm{odp}}}{t_{\mathrm{opr}}}
+            \approx
+            2{,}4\times10^{-5}\ \mathrm{m^3/s} \\
+            &\approx
+            24\ \mathrm{ml/s}
+            \approx
+            1{,}5\ \mathrm{l/min}.
+        \end{aligned}
+    \label{eq:sredni_przeplyw_oproznianie}
+\end{equation}
+
+Nawiasy $\langle\cdot\rangle_{\mathrm{opr}}$
+oznaczają średnią czasową za cały okres opróżniania.
+Przy założeniu całkowicie wypełnionego przekroju
+o nominalnym polu $A_{\mathrm{nom}}=\pi d^2/4$
+odpowiada jej średnia prędkość
+
+\begin{equation}
+        \langle\overline v\rangle_{\mathrm{opr}}
+        \approx
+        \frac{\langle Q\rangle_{\mathrm{opr}}}
+        {A_{\mathrm{nom}}}
+        \approx0{,}31\ \mathrm{m/s}.
+    \label{eq:srednia_predkosc_oproznianie}
+\end{equation}
+
+Jest to oszacowanie dla niezakłóconego
+przekroju cylindrycznego. Nie odtwarza ono lokalnego
+rozkładu prędkości przy wystających elektrodach ani
+chwilowego przepływu $Q(t)$. Sam czas opróżnienia lejka
+nie pozwala przypisać niezależnej wartości przepływu
+do wybranego okna rejestracji napięcia.
+
+Pomiary prowadzono w pomieszczeniu
+klimatyzowanym, którego temperaturę określono
+na $23\,^\circ\mathrm C$. Informację tę należy
+odróżnić od bezpośredniego pomiaru temperatury cieczy.
+Do orientacyjnego porównania można rozpatrzyć scenariusz,
+w którym ciecz zastąpiono czystą wodą o temperaturze
+$23\,^\circ\mathrm C$. Z zależności IAPWS dla ciśnienia
+$0{,}1\ \mathrm{MPa}$ otrzymuje się w przybliżeniu
+$\rho_{\mathrm w}=997{,}5\ \mathrm{kg/m^3}$ oraz
+$\mu_{\mathrm w}=0{,}932\ \mathrm{mPa\,s}$
+\cite{IAPWS2011LiquidWater}.
+Indeks $\mathrm w$ oznacza tutaj parametry czystej wody,
+a nie zmierzone właściwości badanych roztworów.
+
+\begin{equation}
+        \mathrm{Re}_{\mathrm{w,opr}}
+        \approx
+        \frac{
+            \rho_{\mathrm w}
+            \langle\overline v\rangle_{\mathrm{opr}}d
+        }{\mu_{\mathrm w}}
+        \approx3{,}3\times10^3.
+    \label{eq:reynolds_scenariusz_wodny}
+\end{equation}
+
+Wartość ta określa wyłącznie rząd wielkości
+liczby Reynoldsa w przyjętym scenariuszu wodnym
+i przy średnim przepływie za całe opróżnianie.
+Nie identyfikuje reżimu przepływu we wszystkich chwilach
+rzeczywistej próby.
+
+Przyjęcie jednakowej lepkości wszystkich
+roztworów NaCl nie wynika z podobnych czasów opróżniania.
+Dane literaturowe opisują zależność lepkości od stężenia
+i temperatury \cite{Kestin1981NaClViscosity}.
+Podobny czas opróżniania przy jednakowej objętości
+początkowej wskazuje na porównywalny średni przepływ,
+ale nie stanowi pomiaru lepkości.
+Parametry czystej wody można zatem stosować jako jawne
+przybliżenie do oszacowania rzędu wielkości, natomiast
+ilościowe obliczenia dla roztworów wymagają uwzględnienia
+ich składu i temperatury.
+
+% DO POTWIERDZENIA: wymiary wewnętrzne, wysokość części
+% stożkowej po ścięciu, poziom napełnienia, objętość resztkowa
+% oraz definicja początku i końca pomiaru czasu.
+\textcolor{red}{Do potwierdzenia pozostają: wewnętrzny
+charakter podanych wymiarów, wysokość części stożkowej
+między jej podstawami, początkowy poziom napełnienia,
+objętość resztkowa i sposób wyznaczenia czasu opróżniania.
+Do przypisania właściwości fizycznych konkretnym roztworom
+potrzebne są również ich stężenia i temperatura cieczy.}
+
+\textcolor{red}{UPDATE DO WYKORZYSTANIA: Wymiary podałem wewnętrzne. 8cm to wysokość po ścięciu. Czas określiłem ze stoperem, powiedzmy, że +-1 sekunda dokładności. O stężeniach później napiszę. W ogóle, do obliczeń w teorii załóż, że pomiary są na zwykłej wodzie, nie wymyślaj jakichś konkretnych wartości.}
+
+
+\section{Przewodność elektryczna i kontakt elektrod z cieczą}
+
+Elektrody wykonano ze śrub M5 ze stali
+nierdzewnej, wkręconych od boków kanału.
+Ich nominalna średnica wynosiła
+$d_e=5\ \mathrm{mm}$, a końcówki wystawały do wnętrza
+na około $h_e=0{,}5\ \mathrm{mm}$.
+Elektrody miały zatem skończoną powierzchnię kontaktu
+z cieczą i lokalnie zmieniały geometrię obszaru przepływu.
+
+Przybliżenie jednej elektrody gładkim walcem
+z płaskim, całkowicie zwilżonym czołem pozwala oszacować
+jej odsłoniętą powierzchnię geometryczną jako sumę pola
+czoła i powierzchni bocznej wystającego odcinka:
+
+\begin{equation}
+    \textcolor{blue}{
+        A_{\mathrm{e,geom}}
+        \approx
+        \frac{\pi d_e^2}{4}+\pi d_e h_e
+        \approx27{,}5\ \mathrm{mm^2}.
+    }
+    \label{eq:powierzchnia_elektrody_geom}
+\end{equation}
+
+Symbol $A_{\mathrm{e,geom}}$ oznacza
+uproszczoną powierzchnię jednej elektrody i należy
+odróżnić go od pola przekroju przepływu $A$.
+Oszacowanie pomija gwint, szczegóły kształtu czoła,
+krzywiznę ściany kanału i niepełne zwilżenie.
+Nie jest pomiarem rzeczywistej powierzchni
+elektrochemicznie czynnej.
+
+W rzeczywistym pomiarze znaczenie ma współpraca impedancji
+źródła napięcia z impedancją wejściową toru.
+W liniowym modelu obwodowym można zapisać
+\begin{equation}
+    U_{\mathrm{in}}(\omega)
+    =
+    H(\omega)\,U_{\mathrm{oc}}(\omega),
+    \qquad
+    H(\omega)
+    =
+    \frac{Z_{\mathrm{in}}(\omega)}
+    {Z_s(\omega)+Z_{\mathrm{in}}(\omega)}.
+    \label{eq:obciazenie}
+\end{equation}
+Symbole $U_{\mathrm{oc}}$ i $U_{\mathrm{in}}$ oznaczają
+odpowiednio zespolone amplitudy napięcia źródła
+bez obciążenia oraz napięcia na wejściu toru.
+Impedancja $Z_s$ obejmuje właściwości elektryczne cieczy
+i kontaktów elektrod, a $Z_{\mathrm{in}}$ jest impedancją
+wejściową całego podłączonego układu, wraz z elementami
+zewnętrznymi. Impedancje mają jednostkę $\Omega$.
+Częstość kołowa $\omega=2\pi f$ jest wyrażona
+w $\mathrm{rad/s}$, gdzie $f$ oznacza częstotliwość
+[$\mathrm{Hz}$]. Transmitancja $H$ jest bezwymiarowa
+i opisuje zmianę amplitudy oraz fazy napięcia.
+
+Brykalski i współautorzy \cite{brykalski2016} zidentyfikowali
+zastępczą sieć RC elektrod zanurzonych w wodzie
+i przeanalizowali wpływ jej współpracy z wejściem
+wzmacniacza na estymację prędkości przy wzbudzeniu
+impulsowym. Parametry tego modelu dotyczą badanego
+przez nich przetwornika i nie są parametrami urządzenia
+wykonanego w niniejszej pracy.
+
+Przy stałej geometrii zwiększenie przewodności elektrycznej
+właściwej $\kappa$ zmniejsza rezystancję objętości cieczy.
+Może to ograniczać osłabienie napięcia przez obciążenie toru.
+W granicy $|Z_{\mathrm{in}}|\gg|Z_s|$ zachodzi jednak
+$H\approx1$, więc dalsze zmniejszanie impedancji źródła
+nie zwiększa istotnie napięcia w tym modelu.
+Nie wynika stąd proporcjonalność $U_{\mathrm{emf}}$
+do $\kappa$.
+
+Zmiana stężenia NaCl wpływa na przewodność zależną także
+od temperatury \cite{McCleskey2011Conductivity}.
+Zmienia również właściwości fizyczne roztworu,
+w tym lepkość i gęstość \cite{Kestin1981NaClViscosity}.
+Porównanie różnych roztworów w stanowisku grawitacyjnym
+wymaga zatem sprawdzenia, czy zachowano porównywalny przepływ.
+
+Na całkowite napięcie mogą ponadto wpływać potencjały
+elektrochemiczne elektrod oraz zmiany warunków ich kontaktu
+z cieczą \cite{FoxMorrison2023SpatialResponse}.
+Zarejestrowana odpowiedź towarzysząca otwarciu wypływu
+stanowi istotny wynik działania prototypu.
+Ilościowe przypisanie jej wyłącznie składowej
+elektromagnetycznej wymaga dodatkowych pomiarów kontrolnych.
+
+% DO POTWIERDZENIA: gatunek stali oraz rzeczywiste połączenia
+% wejściowe, filtry i elementy polaryzujące wejścia.
+\textcolor{red}{Do uzupełnienia pozostają: gatunek stali
+nierdzewnej oraz schemat połączeń wejściowych, filtrów
+i elementów polaryzujących wejścia wzmacniacza.}
+
+\textcolor{red}{Bez przesady, znajdź sobie gatunek stali nierdzewnej jakiejś losowej śruby M5 z castoramy i załóż, że to taka stal. A najlepiej sprawdź z jakiej stali są robione ogólnie takie śruby i mniej więcej jakieś właściwości średnie ustal. Znajdź dobrą publikację naukową z potrzebnymi właściwościami stali nierdzewnej i z niej korzystaj i cytuj. Schematy rzeczywiście jeszcze muszę zrobić.}
+
+
+\section{Pole stałe i wzbudzenie zmienne w czasie}
+
+Nieruchome magnesy trwałe umożliwiają wytworzenie pola
+bez zasilania cewek. W przyjętym modelu pola stałego
+w czasie nie występuje składowa napięcia proporcjonalna
+do szybkości jego zmian. Nadal mogą występować potencjały
+elektrod, powolne zmiany poziomu zerowego
+(dryf) i zakłócenia toru pomiarowego.
+
+Z liniowego modelu napięcia przepływowego wynika możliwość
+porównania odpowiedzi dla przeciwnych polaryzacji pola.
+Jeżeli w rozpatrywanym punkcie toru
+\begin{equation}
+    U(+B)=U_0+U_F,
+    \qquad
+    U(-B)=U_0-U_F,
+    \label{eq:model_dwoch_polaryzacji}
+\end{equation}
+gdzie $U_0$ oznacza wspólne przesunięcie zera,
+a $U_F$ składową przepływową dla dodatniej polaryzacji,
+to
+\begin{equation}
+    U_{\mathrm{odd}}
+    =
+    \frac{U(+B)-U(-B)}{2}
+    =
+    U_F.
+    \label{eq:odd}
+\end{equation}
+Wszystkie napięcia w tych równaniach odnoszą się
+do tego samego punktu pomiarowego i są wyrażone w woltach.
+Porównanie wymaga jednakowego przepływu, jednakowej wartości
+bezwzględnej pola, niezmiennego wzmocnienia,
+dostatecznie stałego $U_0$ oraz uwzględnienia czasu
+ustalania odpowiedzi. W rzeczywistym układzie
+$U_{\mathrm{odd}}$ zawiera również zakłócenia zmieniające
+znak wraz z polem. Jest więc składową nieparzystą względem
+pola, a jej utożsamienie z napięciem przepływowym wymaga
+sprawdzenia założeń.
+
+Zmienne wzbudzenie wprowadza dodatkowe wymagania dotyczące
+dynamiki układu. Jakubowski, Brykalski i Michalski
+\cite{Jakubowski2014FormowaniePola} opisali dla kanału
+otwartego składową zależną od zmian pola oraz wpływ układu
+wzbudzenia i filtracji na przebieg napięcia.
+Ich praca pokazuje potrzebę doboru pobudzenia
+z uwzględnieniem właściwości całego toru.
+Współczynników tego modelu nie przenosi się bezpośrednio
+do badanego prototypu.
+
+W ramach niniejszej pracy przygotowano i sprawdzono układ
+elektromagnesów umożliwiający zmianę polaryzacji pola.
+Podczas prób zaobserwowano silne zakłócenia rejestrowanego
+napięcia. Z tego względu rozwiązania nie wykorzystano
+w pomiarach końcowych, które przeprowadzono w polu stałym
+w czasie. Nie ustalono jednoznacznie mechanizmu powstawania
+tych zakłóceń. Zależność~\eqref{eq:odd} przedstawia możliwość
+dalszej weryfikacji prototypu i nie stanowi podstawy
+opracowania końcowych serii pomiarowych.
+
+
+\section{Wzmacniacz pomiarowy AD623
+i warunki pracy toru}
+
+Do wzmacniania różnicy napięć między
+elektrodami zastosowano wzmacniacz pomiarowy AD623.
+Układ wzmacnia składową różnicową i tłumi składową wspólną,
+czyli napięcie występujące jednocześnie na obu wejściach.
+Tłumienie składowej wspólnej jest skończone i zależy
+od warunków pracy \cite{AD623Datasheet2020}.
+
+Nominalne wzmocnienie ustala rezystor
+$R_G$ podłączony między wyprowadzeniami 1 i 8 układu AD623:
+
+\begin{equation}
+        G=1+\frac{100\,000\ \Omega}{R_G}.
+    \label{eq:ad623_wzmocnienie_modelowe}
+\end{equation}
+
+Współczynnik $G$ jest bezwymiarowy.
+Dokumentacja podaje zakres programowanego wzmocnienia
+od 1 do 1000 \cite{AD623Datasheet2020}.
+Dla rezystancji stosowanych w opisanych próbach otrzymano
+wartości przedstawione w tabeli~\ref{tab:wzmocnienia_ad623}.
+Są to wzmocnienia obliczone z zależności katalogowej,
+bez doświadczalnego wzorcowania całego toru.
+
+\begin{table}[htbp]
+    \centering
+
+    \label{tab:wzmocnienia_ad623}
+    \begin{tabular}{cc}
+        \hline
+        $R_G$ [$\mathrm{k\Omega}$]
+        & $G$ \\
+        \hline
+        $9{,}83$
+        & $11{,}17$ \\
+        $6{,}60$
+        & $16{,}15$ \\
+        $7{,}96$
+        & $13{,}56$ \\
+        \hline
+    \end{tabular}
+    \caption{Nominalne wzmocnienia AD623 obliczone dla rezystancji stosowanych w pomiarach.}
+\end{table}
+
+Napięcia na wejściach można rozłożyć
+na składową różnicową i wspólną:
+
+\begin{equation}
+        U_{\mathrm{diff}}
+        =
+        U_{\mathrm{IN+}}-U_{\mathrm{IN-}},
+        \qquad
+        U_{\mathrm{CM}}
+        =
+        \frac{U_{\mathrm{IN+}}+U_{\mathrm{IN-}}}{2}.
+    \label{eq:ad623_skladowe_wejsciowe}
+\end{equation}
+
+Symbole $U_{\mathrm{IN+}}$
+i $U_{\mathrm{IN-}}$ oznaczają napięcia obu wejść względem
+przyjętego potencjału odniesienia toru, natomiast
+$U_{\mathrm{CM}}$ jest napięciem wspólnym.
+Wszystkie te wielkości wyraża się w woltach.
+
+W zakresie pracy liniowej napięcie
+wyjściowe można przybliżyć zależnością
+
+\begin{equation}
+        U_{\mathrm{out}}
+        \approx
+        U_{\mathrm{REF}}
+        +G\,U_{\mathrm{diff}}
+        +U_{\mathrm{err}},
+    \label{eq:ad623_napiecie_modelowe}
+\end{equation}
+
+gdzie $U_{\mathrm{REF}}$ jest napięciem
+na wejściu REF, a $U_{\mathrm{err}}$ łącznym błędem
+napięciowym odniesionym do wyjścia. Wejście REF ustala
+poziom odniesienia napięcia wyjściowego
+\cite{AD623Datasheet2020}.
+
+Dobór wzmocnienia wymaga uwzględnienia
+całej różnicy napięć wejściowych, w tym potencjałów elektrod.
+Dopuszczalny zakres pracy zależy jednocześnie od napięć
+zasilania, napięcia wspólnego, wzmocnienia i obciążenia.
+Określenie wyjścia jako rail-to-rail nie oznacza
+nieograniczonej pracy liniowej przy dowolnych napięciach
+wejściowych \cite{AD623Datasheet2020}.
+
+Przy stałych REF i błędach toru,
+niezmiennym wzmocnieniu oraz zachowaniu zakresu liniowego
+zmiana napięcia wejściowego daje
+
+\begin{equation}
+        \Delta U_{\mathrm{out}}
+        \approx G\,\Delta U_{\mathrm{diff}}.
+    \label{eq:ad623_przyrost_napiecia}
+\end{equation}
+
+Podzielenie zmiany napięcia wyjściowego
+przez $G$ pozwala w tych warunkach oszacować zmianę napięcia
+różnicowego na wejściu. Jej przypisanie wyłącznie
+$U_{\mathrm{emf}}$ wymaga oddzielenia pozostałych składowych
+odpowiedzi elektrod i toru pomiarowego.
+
+% DO POTWIERDZENIA: rzeczywiste napięcia zasilania,
+% połączenie REF, drogi przepływu prądów polaryzacji
+% oraz zastosowane filtry i połączenia mas.
+\textcolor{red}{Do uzupełnienia pozostają:
+rzeczywiste napięcia zasilania AD623, sposób podłączenia REF,
+drogi przepływu prądów polaryzacji wejść oraz schemat
+filtrów i połączeń mas.}
+
+\textcolor{red}{Schematy jeszcze zrobię. Ogólnie, w moim obiegu, sama woda była uziemiona (wspólny ground dla wszystkiego) i ten sam ground był REF.}

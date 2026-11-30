@@ -1,0 +1,54 @@
+\section{Stanowisko grawitacyjne}
+Lejek wraz z przetwornikiem zamocowano nad naczyniem odbierającym ciecz. Fotografie z 9 października pokazują użycie prowadnicy do wiertarki jako pionowego uchwytu. Napęd wypływu stanowi różnica poziomów; w tej konfiguracji nie pracuje pompa. Wcześniej posiadane pompy, zawór elektromagnetyczny i czujniki przepływu nie są dowodem włączenia ich do tego układu.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\textwidth,height=.66\textheight,keepaspectratio]{stanowisko_09_10.png}
+\caption{Stanowisko grawitacyjne na prowadnicy do wiertarki, udokumentowane 9.10.2026. Fotografia: \plik{20261009_152705.jpg}.}\label{fig:stanowisko9}
+\end{figure}
+
+Podczas opróżniania lejka zmienia się wysokość słupa cieczy. Nie można więc zakładać stałego przepływu w całym zapisie. W przybliżeniu bez strat prędkość wypływu zależałaby od pierwiastka z wysokości, ale rzeczywisty kanał i adapter wprowadzają straty. Bez pomiaru wysokości i niezależnego $Q$ nie wyznaczono przebiegu przepływu z samej geometrii zbiornika. Pojemność lejka podzielona przez czas opróżniania nie daje chwilowego $Q$ w oknie analizy napięcia.
+
+Blokowanie i uruchamianie wypływu może mechanicznie oddziaływać na przetwornik. Według informacji uzupełniającej autora 16 października palec zastąpiono gumowym czopkiem. Następnie AD2 i płytkę umieszczono w wykonanym aluminiowym ekranie, opisanym jako połączony z uziemieniem stanowiska. Zdjęcia potwierdzają obecność metalowej obudowy. Nie dokumentują jej skuteczności ekranowania ani wszystkich połączeń wewnętrznych.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{stanowisko_16_10.jpg}
+\caption{Stanowisko z metalowym ekranem w dokumentacji laboratorium 16.10.2026. Fotografia: \plik{20261016_163156.jpg}. Przebieg widoczny na monitorze nie zastępuje brakującego eksportu liczbowego.}\label{fig:stanowisko16}
+\end{figure}
+
+% BRAK H01: warunki hydrauliczne i synchronizacja.
+\TODO{H01}{Potwierdzić całkowite wypełnienie kanału, poziom napełnienia przed każdą próbą, miejsce i sposób zamknięcia wypływu oraz znaczenie znaczników „początek” i „koniec”. Nie ma zsynchronizowanego pomiaru przepływu odniesienia.}
+
+\section{Chronologia potwierdzona dziennikiem}
+\subsection{Laboratorium 7 października 2026 r.}
+W dzienniku wymieniono miernik SANWA CD731a, rezystory 0,25 W o nominalnej tolerancji 1\% oraz testy z zasilaczem QL355T. Przy wejściach zapisano około $1{,}03\jedn{M\Omega}$ dla IN$-$ i $1{,}00\jedn{M\Omega}$ dla IN$+$. Określenie „odsprzęganie” w notatce nie identyfikuje samo w sobie sposobu połączenia tych rezystorów. Dla testu elektroniki wymieniono $R_G=9{,}76\jedn{k\Omega}$ i $98{,}1\jedn{\Omega}$. Zgodnie z wyjaśnieniem autora zdjęcia z zasilaczem i oscyloskopem dotyczą testów bez podłączonego przepływomierza.
+
+Odczyt około $0{,}1\jedn{\Omega}$ odnosi się do ciągłości metalowego połączenia między powierzchnią śruby lub sondy a pinem przewodu. Nie jest pomiarem impedancji elektroda--ciecz. Próba wariantu 10 mm przy $2{,}92\jedn{k\Omega}$ nie dała znacznej odpowiedzi. Dziennik nie zawiera ilościowego wyniku przepływu dla tej próby.
+
+\subsection{Laboratorium 9 października 2026 r.}
+Badano wariant 5 mm z AD623 i AD2. Przy $98{,}8\jedn{\Omega}$ i $1{,}286\jedn{k\Omega}$ zapisano nasycenie i poziom wyjściowy około 5 V. Po zwiększeniu $R_G$ do $9{,}83\jedn{k\Omega}$ odnotowano sukces i trzy eksporty. Kolejne nastawy $4{,}58$ i $5{,}40\jedn{k\Omega}$ również opisano jako nasycone. Przy $6{,}60\jedn{k\Omega}$ uzyskano cztery zapisy. Po pierwszym z nich dodano NaCl; trzy późniejsze stanowią osobną grupę składu medium.
+
+Pomiary przewodności i rozcieńczenia wykonano w dalszej części tego samego wpisu. Próba roztworu o wskazaniu $8346\jedn{\mu S/cm}$ została opisana jako nieudana. Brak pełnego przebiegu i kontroli pozostałych warunków nie pozwala uznać tego wskazania za graniczną przewodność działania urządzenia.
+
+\subsection{Laboratorium 16 października 2026 r.}
+Informacja uzupełniająca autora obejmuje udane próby po zmianie zamknięcia wypływu i zastosowaniu ekranu, przy $R_G=6{,}60$ oraz $7{,}96\jedn{k\Omega}$. Roztwór nr 2 miał powstać przez zmieszanie 1:1 roztworu nr 1 z Ustronianką, a nr 3 -- przez analogiczne rozcieńczenie roztworu nr 2. Nie zapisano tu jednoznacznie, czy stosunek był masowy czy objętościowy.
+
+% BRAK D01: nie odtwarzać wyników 16.10 z opisów wcześniejszego opracowania.
+\TODO{D01}{Potrzebne są późniejszy dziennik z 16.10 oraz komplet 14 dalszych eksportów odpowiadających deklarowanym 21 zapisom. Szczególnie trzeba zachować oba różne pomiary roztworu nr 3 opisane „N2”. W bieżącym folderze są tylko dwa zdjęcia stanowiska z tego dnia.}
+
+\section{Przygotowanie i pomiary roztworów}
+Medium późniejszych serii stanowiła Ustronianka z NaCl. Woda ta jest wodą mineralną, a nie dejonizowaną. Wynik $537\jedn{\mu S/cm}$ odnosi się do pomiaru użytej wody bazowej. Nie jest certyfikowaną wartością dla wszystkich opakowań tej marki. Wcześniejszy pomiar porównawczy wody z kranu nie dokumentuje zastosowania jej w opisanych próbach przetwornika.
+
+Miernik przewodności miał według autora zakres do $10\jedn{mS/cm}$. Silnie zasolone próbki przekraczały zakres, dlatego zastosowano pomiar po rozcieńczeniu. Jeżeli pobrano masę $X$ roztworu i dodano masę $Y$ wody bazowej, współczynnik rozcieńczenia masowego wynosi
+\begin{equation}D=\frac{X+Y}{X}.\label{eq:D}\end{equation}
+Przy liniowym modelu przyrostu przewodności ponad tło $b$ otrzymuje się
+\begin{equation}\kappa_{0,\mathrm{lin}}=b+D(Z-b),\label{eq:ec}\end{equation}
+gdzie $Z$ jest wskazaniem dla rozcieńczenia. Ścisły bilans dotyczy ilości substancji, a nie przewodności. Model~\eqref{eq:ec} wymaga dodatkowych założeń o liniowości i porównywalnej temperaturze; nie jest uniwersalnym prawem mieszania.
+
+Dane dla pojedynczych elektrolitów zależą od stężenia i temperatury, co dokumentuje praca McCleskeya~\cite{mccleskey2011}. Repozytorium NIST udostępnia dane związane z tą publikacją, nie drugie niezależne doświadczenie. Zastosowanie modelu do wody mineralnej wymaga ponadto uwzględnienia składu jonowego, omawianego przez McCleskeya i współautorów~\cite{mccleskey2012}. Kompensacja temperatury nie jest obojętnym przeliczeniem bez założeń; jej ograniczenia przedstawia praca z 2013 r.~\cite{mccleskey2013}.
+
+% BRAK C01: miernik EC i warunki odczytów.
+\TODO{C01}{Uzupełnić model miernika EC, jego wzorcowanie, zakres i jednostki wskazań, temperaturę, stan ATC, czas mieszania i stabilizacji. Rozstrzygnąć niespójne wpisy oraz znaczenie proporcji 1:1. Nie potwierdzono tożsamości partii roztworu nr 1 między dniami.}
+
+Dodawanie NaCl zmienia zawartość jonów i przewodność, ale nie jest kontrolowanym zwiększaniem twardości związanej z jonami wapnia i magnezu. Z tego powodu porównań zasolenia nie przedstawiono jako realizacji czwartego formalnego zadania. Nie ma również podstaw do nazywania roztworów chemicznie nasyconymi.
+
+Praca z 2025 r. dotycząca znacznika solnego~\cite{mccleskey2025} wykorzystuje zmiany przewodności do innej metody wyznaczania przepływu w cieku. Nie opisuje przetwornika elektromagnetycznego i nie stanowi wzorcowania niniejszego stanowiska.

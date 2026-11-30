@@ -1,0 +1,152 @@
+%autorzy szablonu: Przemysław Michalski, z inspiracji Agaty Dorau, przemyslaw.michalski@pw.edu.pl
+
+\linespread{1.3} %interlinia 1.5
+
+\usepackage[MeX]{polski}
+\usepackage[version=4]{mhchem} 
+
+%fonty
+% \usepackage[T1]{fontenc}
+% \usepackage[utf8]{inputenc}
+% \usepackage[sfdefault,scaled=.95]{FiraSans}
+% \usepackage{newtxsf}
+\usepackage{float}
+
+\usepackage{fontspec}
+
+% Ustawienie czcionki głównej (Calibri) z cyframi stałej szerokości
+\setmainfont{Carlito}[Scale=1.05, Numbers=Monospaced]
+
+% Czcionka bezszeryfowa 
+\setsansfont{Carlito}[Scale=1.05, Numbers=Monospaced]
+
+
+%definicje kolorów
+\usepackage[table]{xcolor}
+\definecolor{sliwka}{RGB}{150,95,119} %kolor śliwkowy, zgodny z zaleceniami
+\definecolor{grafit}{RGB}{60,60,60} %kolor grafitowy, zgodny z zaleceniami (przy druku monochromatycznym)
+
+
+%linki w PDFie - linkowane są przypisy oraz bibliografia
+\usepackage{hyperref}
+\hypersetup{
+	pdftitle = {}, %tytuł dokumentu PDF
+	pdfauthor = {}, %autor PDFa
+	colorlinks,
+	linktoc=page,
+	linkcolor=grafit,
+	citecolor=grafit,
+	filecolor=grafit,
+	urlcolor=grafit
+}
+
+\usepackage{amsmath,amsfonts,amssymb} %fonty matematyczne
+\usepackage{icomma} %brak spacji po przecinku w trybie matematycznym (zwykle przecinek jest traktowany jako rozdział między kolejnymi trzema cyframi)
+\usepackage{textcomp} %the package supports the Text Companion fonts, which provide many text symbols
+\usepackage{gensymb} %stopien Celsjusza (\celcius), stopien (\degree), mikro (\micro), om (\textohm) i promil (\perthousand) w trybie tekstowym
+
+\usepackage{graphicx}
+
+%marginesy
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry} 
+
+%nagłówek i stopka
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt} %brak linii w nagłówku
+\renewcommand{\footrulewidth}{1.5pt} %linia w stopce
+\renewcommand{\footrule}{{\color{grafit}%
+	\vskip-\footruleskip\vskip-\footrulewidth
+	\hrule width\headwidth height\footrulewidth\vskip\footruleskip}} %kolor linii w stopce
+
+\fancyhead{} %pusty nagłówek
+\cfoot{} %pusta środkowa część stopki
+\fancyfoot[LE,RO]{\thepage} %numer strony w stopce na parzystej stronie z lewej, na nieparzystej - z prawej
+
+%listy - kształt punktów
+\renewcommand\labelitemi{\color{grafit}{\tiny$\blacksquare$}} %1. poziom
+\renewcommand\labelitemii{\color{grafit}{\tiny$\square$}} %2. poziom
+\renewcommand\labelitemiii{\color{grafit}{\tiny$\bullet$}} %3. poziom
+
+%wcięcia w listach
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=0pt, leftmargin=1cm, itemindent=0cm}
+
+%stylistyka
+\usepackage{nowidow}
+\widowpenalty=10000 %nie pozostawia wdów na końcu strony
+\clubpenalty=10000 %nie pozostawia sierot
+\brokenpenalty 10000 %nie dzieli stron, gdy przenoszony jest wyraz
+\sloppy % zakaz wydłużania linii poza margines
+\frenchspacing %,,kontynentalne" zwyczaje typograficzne
+
+%odstępy
+\usepackage[skip=4pt,indent=0cm,parfill=0pt]{parskip}
+
+%obrazki/tabele/równania
+\usepackage{array}
+\usepackage{multicol}
+\usepackage{multirow}
+\renewcommand*{\figurename}{Rys.} 
+\renewcommand*{\tablename}{Tab.}
+\setlength{\arrayrulewidth}{1pt} %grubość linii tabeli
+\arrayrulecolor{grafit} %kolor linii tabeli
+\renewcommand\thefootnote{\textcolor{grafit}{\arabic{footnote}}} %kolor numeru przypisu
+\usepackage[font={footnotesize},justification=centerlast]{caption} %czcionka 9 pkt w podpisach tabeli/obrazków
+\numberwithin{equation}{chapter} %numerowanie równań od numeru rozdziału
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+\usepackage{subfigure}
+
+\usepackage{lipsum} %generuje tekst
+
+
+\newenvironment{dedication}
+{
+    \vspace*{\stretch{10}} % Rozciąga przestrzeń nad dedykacją
+    \hspace*{7cm} % Przenosi dedykację na prawą stronę
+    \begin{minipage}{0.5\textwidth} % Ustaw szerokość dedykacji
+    \raggedleft % Wyrównuje do prawej
+}
+{
+    \end{minipage}
+    \vspace*{\stretch{2}} % Rozciąga przestrzeń pod dedykacją
+}
+
+\let\lll=\relax
+
+\usepackage{booktabs,longtable,tabularx,listings,xurl,setspace}
+
+\usepackage[most]{tcolorbox}
+
+\newenvironment{tekstangielski}{\begingroup\language=0\relax}{\endgroup}
+
+\graphicspath{{img/}}
+
+\setcounter{tocdepth}{2}
+
+\setcounter{secnumdepth}{2}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\definecolor{brak}{RGB}{170,0,0}
+
+\newif\ifwersjarobocza
+\wersjaroboczatrue
+\newcommand{\TODO}[2]{\ifwersjarobocza
+  \begin{tcolorbox}[breakable,colback=white,colframe=brak,coltext=brak,
+    boxrule=.6pt,left=2mm,right=2mm,top=1mm,bottom=1mm,
+    before skip=6pt,after skip=6pt,fontupper=\small]
+  \textbf{DO UZUPEŁNIENIA [#1].} #2
+  \end{tcolorbox}\fi}
+\newcommand{\brakdanych}{\textcolor{brak}{\textbf{brak danych}}}
+
+\newcommand{\jedn}[1]{\,\symup{#1}}
+
+\newcommand{\doi}[1]{\url{https://doi.org/#1}}
+\DeclareRobustCommand{\plik}[1]{\texttt{\detokenize{#1}}}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  keepspaces=true,frame=single,rulecolor=\color{grafit},numbers=left,
+  numberstyle=\tiny,numbersep=6pt,xleftmargin=18pt,framexleftmargin=6pt,
+  showstringspaces=false,tabsize=2}
+\hyphenation{e-lek-tro-mag-ne-tycz-ne-go e-lek-tro-mag-ne-tycz-ny e-lek-tro-mag-ne-tycz-nym e-lek-tro-mag-ne-tycz-ne e-lek-tro-mag-ne-tycz-nych prze-pły-wo-mie-rza prze-pły-wo-mie-rzy prze-pły-wo-mierz prze-pły-wo-wej prze-pły-wo-wych cha-rak-te-ry-sty-ki cha-rak-te-ry-za-cji cha-rak-te-ry-za-cja wzmac-nia-cza wzmac-nia-czy po-mia-ro-we-go po-mia-ro-wych po-mia-ro-wym kon-duk-tyw-no-ści grawi-ta-cyj-ne-go grawi-ta-cyj-nym e-lek-tro-che-micz-nych e-lek-tro-che-micz-ne}

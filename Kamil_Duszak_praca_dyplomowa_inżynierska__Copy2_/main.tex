@@ -1,0 +1,272 @@
+%autorzy szablonu: Przemysław Michalski, z inspiracji Agaty Dorau, przemyslaw.michalski@pw.edu.pl
+%lista symboli matematycznych: http://www.math.boun.edu.tr/instructors/gurel/symbols-a4.pdf
+\documentclass[11pt,a4paper,twoside]{mwbk}
+\input{preambula_PL_nowe.tex}
+
+
+\begin{document}
+	%strona tytułowa
+	
+	\pagestyle{empty}
+	
+	\begin{titlepage}	
+		\begin{minipage}{\textwidth}
+			\begin{center}
+				\includegraphics[scale=0.25]{img/WF_PL.png} \\
+				\vspace{1.5cm}
+				\includegraphics[width=0.6\textwidth]{img/inzynierska.png} %podmienić na magisterska.png dla studiów II stopnia
+			\end{center}
+		\end{minipage}%
+		\vspace{1.5cm}
+		\begin{minipage}{\textwidth}
+			\begin{center}
+				{\large na kierunku Fizyka Techniczna \\
+					w specjalności Materiały i Nanostruktury}
+			\end{center}
+		\end{minipage}%
+		\vspace{1.5cm}
+		\begin{minipage}{\textwidth}
+			\begin{center}	
+				{\LARGE Projekt, wykonanie oraz charakteryzacja przepływomierza magnetycznego}
+				\vspace{0.5cm}\\
+				{\large numer pracy według wydziałowej ewidencji prac: \textcolor{red}{DO UZUPEŁNIENIA}}
+			\end{center}
+		\end{minipage}%
+		\vspace{1.5cm}
+		\begin{minipage}{\textwidth}
+			\begin{center}
+				{\LARGE Kamil Duszak}
+				\vspace{0.5cm}\\
+				{\large Numer albumu: 314044}
+			\end{center}
+		\end{minipage}%
+		\vspace{1.5cm}
+		\begin{minipage}{\textwidth}
+			\begin{center}	
+				{\large promotor: \\
+					Dr inż. Dariusz Tefelski}\\
+
+			\end{center}
+		\end{minipage}%	
+		\vfill	
+		\begin{minipage}[b]{\textwidth}
+			\begin{center}	
+				{\large WARSZAWA 2026}
+			\end{center}
+		\end{minipage}
+	\end{titlepage}
+	
+	\newpage
+	\mbox{ }
+	
+	\newpage
+	{\Large Streszczenie}\\
+	{\color{grafit}\rule[1pt]{\textwidth}{2pt}}
+	
+	\textbf{Tytuł pracy:} Projekt, wykonanie oraz charakteryzacja przepływomierza magnetycznego
+	
+Praca dotyczy projektu i wykonania laboratoryjnego przepływomierza elektromagnetycznego do cieczy przewodzących. Przedstawiono podstawy indukcji ruchowej, znaczenie geometrii pola i elektrod oraz rozróżnienie między indukowaną siłą elektromotoryczną a napięciem rejestrowanym przez tor pomiarowy. Opisano rozwój konstrukcji drukowanych z PETG, stanowisko grawitacyjne oraz odczyt ze wzmacniaczem AD623 i urządzeniem Analog Discovery 2.
+
+Niezależnie opracowano siedem dostępnych eksportów z 9 października 2026 r., zawierających łącznie 357 próbek C1. Zastosowano różnicę średnich z ustalonych okien czasowych i zbadano jej wrażliwość na położenie znacznika początku. Zachowano wszystkie próby, odrębnie traktując pomiary przed i po dodaniu NaCl. Zweryfikowano także obliczenia wzmocnienia, zapisane pomiary pola magnetycznego i przybliżenie przewodności roztworu na podstawie rozcieńczenia. Uzyskano rejestrowalną odpowiedź napięciową związaną z rozpoczęciem wypływu. Dostępna dokumentacja nie pozwala jednak na pełne wzorcowanie względem strumienia objętości, ocenę dokładności ani jednoznaczne rozdzielenie wszystkich składników sygnału.
+
+\textcolor{red}{ZDECYDOWANIE DO ZMIANY PO NAPISANIU PRACY}
+
+
+
+	\vspace{0.025\textheight}
+	\textit{Słowa kluczowe:}\\
+	\textit{{Przepływomierz elektromagnetyczny, Pomiar przepływu, Projekt urządzenia pomiarowego, AD623, Druk $3$D, Siła Lorentza,  Przewodność elektryczna}}
+	
+	\vfill
+	
+	\begin{multicols}{2}
+		\begin{flushleft}
+			podpis opiekuna naukowego
+		\end{flushleft}
+		\begin{flushright}
+			podpis studenta
+		\end{flushright}
+	\end{multicols}
+	
+	\newpage
+	\mbox{ }
+	
+	\newpage
+	{\Large Abstract}\\
+	{\color{grafit}\rule[1pt]{\textwidth}{2pt}}
+	
+	\textbf{Thesis title:} Design, construction and characterization of a magnetic flowmeter
+	
+This thesis addresses the design and construction of a laboratory electromagnetic flowmeter for electrically conducting liquids. It explains motional induction, the role of magnetic field and electrode geometry, and the distinction between the induced electromotive force and the voltage recorded by the acquisition system. The development of PETG prototypes, a gravity-driven test rig, and a measurement chain using an AD623 instrumentation amplifier and an Analog Discovery 2 device are described.
+
+Seven available exports from 9 October 2026, comprising 357 C1 samples, were independently analysed. A difference between means in fixed time windows was calculated and its sensitivity to event-marker timing was examined. All trials were retained, with the measurements before and after the addition of NaCl treated separately. Gain calculations, recorded magnetic field measurements, and a dilution-based linear conductivity estimate were also checked. A measurable voltage response associated with the onset of discharge was obtained. The available records do not establish a complete calibration against volumetric flow rate, measurement accuracy, or an unambiguous separation of all signal components. The source exports and the later laboratory journal for 16 October 2026 remain to be supplied.
+
+
+	
+	\vspace{0.025\textheight}
+	\textit{Keywords}\\
+	\textit{Electromagnetic flowmeter, Flow measurement, Measuring device design, AD623, 3D printing, Lorentz force, Electrical conductivity}
+	
+	\vfill
+	
+	\begin{multicols}{2}
+		\begin{flushleft}
+			supervisor's signature
+		\end{flushleft}
+		\begin{flushright}
+			student's signature
+		\end{flushright}
+	\end{multicols}
+	
+	\newpage
+	\mbox{ }
+
+\newpage
+\textbf{\Large Oświadczenie o samodzielności wykonania pracy}\\
+{\color{grafit}\rule[1pt]{\textwidth}{2pt}}
+
+\vspace{11mm}
+\includegraphics[scale=0.15]{img/poczatek/pw_godlo.png} \\
+\vspace{5mm}
+\newline {\large Kamil Duszak
+\newline 314044
+\newline Fizyka Techniczna}
+\vspace{5mm}
+\begin{center}
+    \textbf{{\large Oświadczenie}}
+\end{center}
+\vspace{2mm}
+{Świadomy/-a odpowiedzialności karnej za składanie fałszywych zeznań oświadczam, że niniejsza praca dyplomowa została napisana przeze mnie samodzielnie, pod opieką kierującego pracą dyplomową.
+}
+\vspace{2mm}
+\newline Jednocześnie oświadczam, że:
+\begin{itemize}
+    \item niniejsza praca dyplomowa nie narusza praw autorskich w rozumieniu ustawy 
+z dnia 4 lutego 1994 roku o prawie autorskim i prawach pokrewnych 
+(Dz.U. z 2006 r. Nr 90, poz. 631 z późn. zm.) oraz dóbr osobistych chronionych prawem cywilnym,
+    \item niniejsza praca dyplomowa nie zawiera danych i informacji, które uzyskałem/-am w sposób niedozwolony,
+    \item niniejsza praca dyplomowa nie była wcześniej podstawą żadnej innej urzędowej procedury związanej z nadawaniem dyplomów lub tytułów zawodowych,
+    \item wszystkie informacje umieszczone w niniejszej pracy, uzyskane ze źródeł pisanych i elektronicznych, zostały udokumentowane w wykazie literatury odpowiednimi odnośnikami,
+    \item znam regulacje prawne Politechniki Warszawskiej w sprawie zarządzania prawami autorskimi i prawami pokrewnymi, prawami własności przemysłowej oraz zasadami komercjalizacji.
+\end{itemize}
+
+\vfill
+
+\begin{multicols}{2}
+    \begin{flushleft}
+        Warszawa, dnia .........................
+    \end{flushleft}
+    \begin{flushright}
+        podpis dyplomanta
+    \end{flushright}
+\end{multicols}
+
+\newpage
+\mbox{   }
+
+\newpage
+\textbf{\Large Oświadczenie o udzieleniu Uczelni licencji do pracy}\\
+{\color{grafit}\rule[1pt]{\textwidth}{2pt}}
+
+\vspace{11mm}
+\includegraphics[scale=0.15]{img/poczatek/pw_godlo.png} \\
+\vspace{5mm}
+\newline {\large Kamil Duszak
+\newline 314044
+\newline Fizyka Techniczna}
+\vspace{5mm}
+\begin{center}
+    \textbf{{\large Oświadczenie studenta w przedmiocie udzielenia licencji Politechnice Warszawskiej}}
+\end{center}
+\vspace{3mm}
+Oświadczam, że jako autor pracy dyplomowej pt. 
+,,Projekt, wykonanie oraz charakteryzacja przepływomierza
+magnetycznego'' udzielam Politechnice Warszawskiej nieodpłatnej licencji na niewyłączne, nieograniczone w czasie, umieszczenie pracy dyplomowej w elektronicznych bazach danych oraz udostępnianie pracy dyplomowej w zamkniętym systemie bibliotecznym Politechniki Warszawskiej osobom zainteresowanym.
+
+Licencja na udostępnienie pracy dyplomowej nie obejmuje wyrażenia zgody na wykorzystywanie pracy dyplomowej na żadnym innym polu eksploatacji, w szczególności kopiowania pracy dyplomowej w całości lub w części, utrwalania w innej formie czy zwielokrotniania.
+
+\vfill
+
+\begin{multicols}{2}
+    \begin{flushleft}
+        Warszawa, dnia .........................
+    \end{flushleft}
+    \begin{flushright}
+        podpis dyplomanta
+    \end{flushright}
+\end{multicols}
+
+\newpage
+\mbox{   }
+\newpage
+
+
+\begin{dedication}
+    \textit{\textcolor{red}{DEDYKACJA DO UZUPEŁNIENIA}}
+\end{dedication}
+
+	
+	%spis treści
+	\tableofcontents
+	\addtocontents{toc}{\protect\thispagestyle{empty}}
+	\pagestyle{empty}
+
+
+\chapter{Cel pracy}
+\thispagestyle{fancy}
+\input{chapters/01_cel}
+\thispagestyle{fancy}
+
+\chapter{Fizyka}
+\thispagestyle{fancy}
+\input{chapters/02_fizyka}
+\thispagestyle{fancy}
+
+%\chapter{Realizacja}
+%\thispagestyle{fancy}
+%\input{chapters/03_realizacja}
+%\thispagestyle{fancy}
+
+%\chapter{Metodyka}
+%\thispagestyle{fancy}
+%\input{chapters/04_metodyka}
+%\thispagestyle{fancy}
+
+%\chapter{Analiza}
+%\thispagestyle{fancy}
+%\input{chapters/05_analiza}
+%\thispagestyle{fancy}
+
+%\chapter{Wyniki}
+%\thispagestyle{fancy}
+%\input{chapters/06_wyniki}
+%\thispagestyle{fancy}
+
+%\chapter{Ocena}
+%\thispagestyle{fancy}
+%\input{chapters/07_ocena}
+%\thispagestyle{fancy}
+
+%\chapter{Podsumowanie}
+%\thispagestyle{fancy}
+%\input{chapters/08_podsumowanie}
+%\thispagestyle{fancy}
+
+%\appendix
+
+%\chapter{Braki}
+%\thispagestyle{fancy}
+%\input{chapters/B_braki}
+%\thispagestyle{fancy}
+
+%\chapter{Symbole}
+%\thispagestyle{fancy}
+%\input{chapters/C_symbole}
+%\thispagestyle{fancy}
+
+\bibliographystyle{naturemag}
+\bibliography{mybib}
+
+\listoffigures
+\listoftables
+\end{document}

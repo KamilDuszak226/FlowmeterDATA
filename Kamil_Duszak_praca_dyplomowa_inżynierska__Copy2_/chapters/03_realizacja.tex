@@ -1,0 +1,63 @@
+\section{Założenia wykonawcze i kolejne konstrukcje}
+Projekt obejmował część hydrauliczną, układ pola magnetycznego i elektronikę do pomiaru małych napięć. W kolejnych konstrukcjach zmieniano obudowę, przekrój przepływowy, sposób mocowania elektrod i organizację stanowiska. Modele opracowano w FreeCAD; zachowano zarówno pliki parametryczne FCStd, jak i eksporty siatkowe 3MF. Zgodnie z informacją wykonawczą autora wszystkie drukowane elementy wykonano z PETG na drukarce PRUSA XL. Nie ma podstaw do przypisania któremukolwiek etapowi PLA ani innego modelu drukarki.
+
+Archiwum zawiera modele pierwszego prototypu, jego poprawki, wersji z rozszerzeniem, wersji większej, wariantu z połączeniem odniesienia, uchwytów magnesów i konstrukcji grawitacyjnych. Same nazwy plików nie określają dat badań. Czarny prototyp z trzema śrubami był rozwiązaniem aktualnym na wcześniejszym etapie, natomiast końcowe opisy uruchomienia dotyczą konstrukcji grawitacyjnej o nominalnej średnicy 5 mm. Nie utożsamiono odrębnych modeli wyłącznie na podstawie koloru wydruku.
+
+Przez wcześniejszy okres nie uzyskiwano oczekiwanej różnicy potencjałów. Próby obejmowały zmiany podłączeń, izolacji i odniesienia potencjałów. Brak sygnału w tych próbach nie rozstrzygał, czy przyczyną była geometria, tor elektroniczny, kontakt elektrod czy warunki hydrauliczne. Nie przeprowadzono identyfikacji umożliwiającej przypisanie jednej przyczyny wszystkim nieudanym uruchomieniom.
+
+\section{Warianty grawitacyjne 10 i 5 mm}
+Stanowisko grawitacyjne umożliwiło wymuszanie wypływu bez pompy. Dziennik 7 października dokumentuje badanie wariantu 10 mm przy $R_G=2{,}92\jedn{k\Omega}$ i brak znacznej odpowiedzi. Wariant 5 mm stanowił kolejną zmianę konstrukcyjną i został użyty w udanych próbach 9 października. Tego następstwa nie należy traktować jako kontrolowanego porównania samych średnic: zmieniały się również nastawy i warunki pomiaru.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{modele_3mf.pdf}
+\caption{Widoki wygenerowane bezpośrednio ze źródłowych siatek 3MF wariantu 5 mm. Osie odnoszą się do układów współrzędnych osobnych modeli, nie do wspólnego złożenia.}\label{fig:cad}
+\end{figure}
+
+Niezależny odczyt siatki korpusu 5 mm daje obwiednię $40\times90\times14\jedn{mm}$. W modelu parametrycznym występują więzy średnicy 5 mm; nominalny wymiar kanału jest zgodny z oznaczeniem wariantu podanym przez autora. Wymiary te opisują model cyfrowy. Nie określają odchyłek wydruku, rzeczywistego światła po zamontowaniu elektrod ani efektywnego rozstawu ich czynnych powierzchni.
+
+Model \plik{Funnel_with_5mm_adapter.FCStd} zawiera średnice 80 i 85 mm w szkicu części zbiornikowej oraz wyciągnięcie o długości 80 mm. Odpowiadający eksport ma całkowitą wysokość 212 mm. Występują w nim również odrębne odcinki i adapter o wymiarze nominalnym 5 mm. Nie przyjęto dla niego automatycznie wcześniejszego opisu lejka 10 mm: szyjki 40 mm, stożka 80 mm i zbiornika 80 mm. Różnica wymaga odniesienia do właściwego modelu, a nie skopiowania wymiarów między wariantami.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.82\textwidth]{prototyp_5mm.jpg}
+\caption{Wydrukowany przetwornik i magnes widoczny w dokumentacji z laboratorium 9.10.2026. Fotografia źródłowa: \plik{20261009_140246.jpg}. Kolor i wygląd śrub nie stanowią identyfikacji stopu materiału.}\label{fig:korpus}
+\end{figure}
+
+% BRAK K01: metrologia wykonanego kanału i elektrod.
+\TODO{K01}{Potwierdzić materiał i czynny rozstaw elektrod, głębokość ich wkręcenia, sposób uszczelnienia oraz rzeczywistą średnicę światła kanału. Dołączyć rysunek wykonawczy z oznaczeniem powierzchni kontaktu z cieczą.}
+
+\section{Wzbudzenie magnetyczne}
+Rozpatrywano magnesy neodymowe i elektromagnesy. Dla magnesów zachowano pomiary w środku szczeliny przy odległościach 13 i 15 mm. Dla elektromagnesu zapisano dziewięć punktów przy szczelinie 13 mm i napięciach od 4 do 12 V. Wyniki przedstawiono w rozdziale~\ref{ch:wyniki}. Fotografie wariantu 5 mm z 9 października pokazują elementy magnesów trwałych. Brakuje jednak karty konfiguracji wiążącej każdą z siedmiu prób z konkretną szczeliną i pomiarem pola. Wartości 272,0 mT nie przypisano wszystkim próbom jako znanego pola efektywnego.
+
+Zachowany program \plik{coil_driver_ac.ino.ino} przełącza dwie pary wyjść cyfrowych między przeciwnymi stanami. W każdej polaryzacji wykonuje \texttt{delay(50)}, a więc nominalny okres sekwencji wynosi około 100 ms, co odpowiada około 10 Hz, z pominięciem czasu instrukcji. Nazwa katalogu zawierająca „5Hz” nie jest poprawnym odczytem tej wersji kodu. Częstotliwość rzeczywistego prądu i pola wymaga pomiaru; obecność programu nie dowodzi użycia go w końcowych próbach grawitacyjnych.
+
+\section{Wzmacniacz AD623 i rejestracja}
+Końcowe udokumentowane próby odczytu wykonano z AD623 i Analog Discovery 2 sterowanym przez WaveForms. Podstawowa zależność producenta~\citeD{ad623} ma postać
+\begin{equation}G=1+\frac{100\,000\jedn{\Omega}}{R_G}.\label{eq:gain}\end{equation}
+Rezystor ustalający wzmocnienie łączy wyprowadzenia 1 i 8. Dokumentowany zakres programowania wynosi 1--1000. REF określa odniesienie wyjścia i powinien być sterowany z punktu o małej impedancji. Do oceny liniowości trzeba uwzględnić jednocześnie poziom wspólny wejść, napięcia zasilające i zakres wyjścia; oznaczenie rail-to-rail nie znosi tych ograniczeń.
+
+\begin{table}[htbp]\centering
+\caption{Funkcje wyprowadzeń samego układu AD623 według dokumentacji producenta.}\label{tab:piny}
+\begin{tabular}{cccc}\toprule
+Wyprowadzenie & Funkcja & Wyprowadzenie & Funkcja \\\midrule
+1 & $R_G$ & 8 & $R_G$ \\
+2 & IN$-$ & 3 & IN$+$ \\
+4 & $-V_S$ & 7 & $+V_S$ \\
+5 & REF & 6 & wyjście \\\bottomrule
+\end{tabular}
+\end{table}
+
+Uproszczony model napięcia rejestrowanego można zapisać jako
+\begin{equation}U_{\mathrm{out}}=U_{\mathrm{REF}}+G\,[\Uem+U_{\mathrm{el}}+U_{\mathrm{zakl}}]+U_{\mathrm{off}},\label{eq:out}\end{equation}
+gdzie $U_{\mathrm{el}}$ reprezentuje różnicowe efekty elektrod, $U_{\mathrm{zakl}}$ pozostałe zakłócenia odniesione do wejścia, a $U_{\mathrm{off}}$ łączny offset toru odniesiony do wyjścia. Jest to model porządkujący składniki, bez identyfikacji ich wartości. Zmiana $U_{\mathrm{out}}/G$ nie jest automatycznie pomiarem samej $\Uem$.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\textwidth,height=.57\textheight,keepaspectratio]{elektronika_09_10.png}
+\caption{Rzeczywisty montaż elektroniki na płytce stykowej. Fotografia \plik{20261009_153519.jpg} dokumentuje wykonanie, lecz zasłonięte przewody nie pozwalają jednoznacznie odtworzyć wszystkich węzłów.}\label{fig:elektronika}
+\end{figure}
+
+W plikach projektów WaveForms zapisano nastawy zasilaczy $+5$ i $-5\jedn{V}$. Nie jest to potwierdzenie napięć zmierzonych bezpośrednio na wyprowadzeniach AD623 podczas każdej próby. Fotografia płytki nie rozstrzyga połączenia REF, wejść różnicowych AD2 ani topologii mas. W obecnym materiale można potwierdzić funkcjonalny ciąg: elektrody, wzmacniacz, wejście C1 rejestratora i zapis. Pełnego schematu nie zastąpiono schematem aplikacyjnym producenta.
+
+% BRAK E01: rzeczywista lista połączeń końcowej konfiguracji.
+\TODO{E01}{Dostarczyć schemat lub jednoznaczną listę połączeń: oba wejścia AD623, $R_G$, REF, zasilanie na pinach 4 i 7, kondensatory, ewentualne filtry, punkty masy, wejścia C1+/C1$-$ AD2 i połączenie ekranu. Potwierdzić zmierzone napięcia zasilające.}
+
+INA333, AD8221AR oraz moduł z oznaczeniem OPA1632 należały do elementów rozważanych lub posiadanych. Nie udokumentowano ich użycia jako wzmacniacza w końcowych seriach. Numeracja AD8221 nie opisuje AD623. Przypuszczenie o niepodłączonym pinie modułu AD8221 nie jest wynikiem testu ciągłości i nie zostało użyte do odtworzenia elektroniki.

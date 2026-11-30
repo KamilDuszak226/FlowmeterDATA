@@ -1,0 +1,107 @@
+\section{Odpowiedź napięciowa 9 października 2026 r.}
+Siedem niezależnych eksportów obejmuje łącznie 357 próbek C1. Identyfikatory P01--P07 nadano według metadanych czasu eksportu, z zachowaniem oryginalnych nazw w tabeli źródeł. Wszystkie przebiegi przedstawiono na rys.~\ref{fig:przebiegi}. Widoczne są różne poziomy początkowe, przebiegi przejściowe i dryf. Zapisów nie sprowadzono do jednej wspólnej skali przez usunięcie ich poziomu DC.
+
+\begin{figure}[p]\centering
+\includegraphics[width=.98\textwidth,height=.83\textheight,keepaspectratio]{przebiegi_09_10.pdf}
+\caption{Wszystkie dostępne przebiegi z 9.10.2026. Oś czasu przeliczono według równania~\eqref{eq:czas}. Linia przerywana oznacza znacznik początku, kropkowana -- znacznik końca. Zielone i pomarańczowe pasy wskazują okna użyte w $A_5$.}\label{fig:przebiegi}
+\end{figure}
+
+\begin{table}[htbp]\centering
+\caption{Wyniki niezależnego przeliczenia siedmiu prób. Iloraz $A_5/G$ jest zmianą odniesioną przez model wzmocnienia do wejścia, a nie wyznaczoną SEM.}\label{tab:proby}
+\input{data/derived/trials_table.tex}
+\end{table}
+
+Przy $9{,}83\jedn{k\Omega}$ uzyskano $A_5$ od około 0,011 do 0,264 V. P01 przedstawia wyraźny spadek w otoczeniu znacznika i późniejszą odbudowę napięcia. P02 ma mniejszą różnicę okien. W P03 różnica jest niewielka na tle ewolucji przebiegu. Zachowanie P03 pozostaje częścią wyniku; nie zastąpiono go inną próbą i nie uznano automatycznie za błąd zapisu.
+
+Pierwsza próba przy $6{,}60\jedn{k\Omega}$, P04, poprzedzała dodanie NaCl. Jej $A_5$ wynosi około 0,117 V. W trzech późniejszych zapisach P05--P07 uzyskano odpowiednio około 0,413, 0,438 i 0,274 V. Zmiana amplitudy po dodaniu soli współwystępuje ze zmianą medium, ale nie stanowi kontrolowanego pomiaru zależności od przewodności. Nie ma równoczesnych wartości $Q$, temperatury i jednoznacznie wyznaczonej przewodności pierwotnego roztworu.
+
+\begin{table}[htbp]\centering
+\caption{Opisowy rozrzut $A_5$ między próbami z 9.10.2026. SD obliczono z poprawką $n-1$.}\label{tab:grupy}
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}\toprule
+Grupa & $n$ & Średnia [V] & SD [V] \\\midrule
+$9{,}83\jedn{k\Omega}$ & 3 & 0,113 & 0,133 \\
+$6{,}60\jedn{k\Omega}$, przed dodaniem NaCl & 1 & 0,117 & -- \\
+$6{,}60\jedn{k\Omega}$, po dodaniu NaCl & 3 & 0,375 & 0,089 \\\bottomrule
+\end{tabularx}
+\end{table}
+
+Duży rozrzut pierwszej grupy ogranicza sens przedstawiania wyłącznie jej średniej. SD między próbami nie jest pełną niepewnością wskazania urządzenia. Dla grupy pojedynczej SD nie wyznaczono.
+
+\section{Wrażliwość na znacznik i poziom DC}
+Rysunek~\ref{fig:czaswraz} przedstawia ponowne obliczenie $A_5$ po przesunięciu znacznika o maksymalnie 2 s. Dla P01 zakres wynosi około 0,233--0,265 V, a dla P03 około $-0{,}013$--$0{,}023\jedn{V}$. W drugiej z tych prób nawet znak małej różnicy zależy od wyboru okien. Dla P05 zakres wynosi około 0,354--0,416 V, dla P06 0,358--0,438 V, a dla P07 0,228--0,278 V. Są to wyniki testu wrażliwości, bez założenia, że rzeczywisty błąd synchronizacji wynosi dokładnie 2 s.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.94\textwidth]{wrazliwosc_czas.pdf}
+\caption{Wrażliwość opisowej miary $A_5$ na przesunięcie znacznika. Nie jest to wykres niepewności przyrządu.}\label{fig:czaswraz}
+\end{figure}
+
+W P06 górny poziom około 4,92754 V powtarza się w dziewięciu próbkach. W P07 maksimum wynosi około 4,93125 V. Takie wartości wymagają kontroli zapasu względem rzeczywistych szyn zasilania i zakresu wejściowego AD2. Powtarzanie wartości może mieć również związek z siatką odczytów. Bez pomiaru zasilania i zakresu wspólnego nie określono, które próbki zostały obcięte. Nie utożsamiono wysokiego DC z dużą użyteczną SEM.
+
+W siedmiu zbiorach potwierdzono empiryczny krok około $3{,}70612\jedn{mV}$. Odchylenia od wspólnej siatki są na poziomie błędów arytmetyki zapisu zmiennoprzecinkowego. Wartość $A_5$ może zawierać ułamki tego kroku, ponieważ jest różnicą średnich. Nie oznacza to uzyskania odpowiednio większej dokładności ani zwiększenia natywnej rozdzielczości ADC.
+
+\section{Nastawy wzmocnienia}
+\begin{table}[htbp]\centering
+\caption{Wzmocnienia obliczone z podanych rezystancji. Liczba cyfr służy kontroli rachunku, nie deklaracji dokładności.}\label{tab:gain}
+\begin{tabular}{@{}rrl@{}}\toprule
+$R_G$ & $G$ ze wzoru & Status wynikający z materiału \\\midrule
+$98{,}1\jedn{\Omega}$ & 1020,36799 & test elektroniki; ponad zakresem $G$ \\
+$98{,}8\jedn{\Omega}$ & 1013,14575 & opisane nasycenie; ponad zakresem $G$ \\
+$1{,}286\jedn{k\Omega}$ & 78,76050 & opisane nasycenie \\
+$2{,}92\jedn{k\Omega}$ & 35,24658 & wariant 10 mm, brak znacznej odpowiedzi \\
+$4{,}58\jedn{k\Omega}$ & 22,83406 & opisane nasycenie \\
+$5{,}40\jedn{k\Omega}$ & 19,51852 & opisane nasycenie \\
+$6{,}60\jedn{k\Omega}$ & 16,15152 & cztery eksporty z 9.10 \\
+$7{,}96\jedn{k\Omega}$ & 13,56281 & późniejsze próby według autora \\
+$9{,}76\jedn{k\Omega}$ & 11,24590 & test elektroniki 7.10 \\
+$9{,}83\jedn{k\Omega}$ & 11,17294 & trzy eksporty z 9.10 \\\bottomrule
+\end{tabular}
+\end{table}
+Podane nastawy potwierdzają potrzebę rozróżniania oznaczeń przybliżonych, takich jak „x11” lub „x13”, od obliczenia z $R_G$. Żadna z tych liczb nie jest wynikiem wzorcowania toru za pomocą niezależnego znanego napięcia. Nastaw z rezystorem poniżej 100 $\Omega$ nie opisano jako zweryfikowanej pracy liniowej przy wzmocnieniu ponad 1000.
+
+\section{Pomiary pola magnetycznego}
+W źródłowym zapisie dla magnesu neodymowego odczyt w środku szczeliny wynosi 272,0 mT przy 13 mm i 228,0 mT przy 15 mm. Są to pomiary punktowe. Nie wykonano na ich podstawie mapy pola ani całki ważonej z równania~\eqref{eq:waga}. Iloraz odczytów magnesu i elektromagnesu nie jest wyznaczonym ilorazem czułości przepływomierzy.
+
+\begin{table}[htbp]\centering
+\caption{Wszystkie zapisane punkty elektromagnesu dla odstępu 13 mm.}\label{tab:pole}
+\begin{tabular}{@{}rrrrrrrrrr@{}}\toprule
+$U$ [V] & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
+$B$ [mT] & 10,5 & 14,5 & 18,5 & 22,5 & 26,5 & 30,5 & 34,5 & 38,5 & 41,5 \\\bottomrule
+\end{tabular}
+\end{table}
+
+Pierwszych osiem punktów jest zgodnych z prostą $B[\mathrm{mT}]=4U[\mathrm V]-5{,}5$. Dziewiąty punkt jest od niej niższy o 1,0 mT. Wszystkie punkty zachowano. Nieważone dopasowanie prostej do dziewięciu zapisów daje
+\begin{equation}\widehat B[\mathrm{mT}]=3{,}93333\,U[\mathrm V]-5{,}07778,\qquad 4\leq U[\mathrm V]\leq12.\label{eq:Bfit}\end{equation}
+Pierwiastek ze średniego kwadratu reszt wynosi około 0,263 mT. To opis dopasowania do zaokrąglonych punktów, nie niepewność teslometru. Nie wiadomo, czy ostatni zapis wynika z własności elektromagnesu, warunków odczytu czy wpisu. Nie poprawiono go arbitralnie i nie ekstrapolowano prostej do 0 V.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.91\textwidth]{pole_magnetyczne.pdf}
+\caption{Pomiary elektromagnesu, dopasowanie do wszystkich punktów i reszty. Wcześniejsza prosta jest pokazana wyłącznie w zbadanym zakresie.}\label{fig:pole}
+\end{figure}
+
+\section{Weryfikacja przewodności i rozcieńczenia}
+Dla zapisu $X=9{,}61\jedn g$, $Y=119{,}52\jedn g$, $Z=5647\jedn{\mu S/cm}$ i $b=537\jedn{\mu S/cm}$ uzyskano
+\begin{equation}D=13{,}43704475,\qquad \kappa_{0,\mathrm{lin}}=69{,}20030\jedn{mS/cm}.\label{eq:ecwynik}\end{equation}
+Wpis w dzienniku „około 69201 $\mu$S/cm” różni się od ponownego rachunku o około $0{,}70\jedn{\mu S/cm}$. Różnica jest rachunkowo mała wobec nierozstrzygniętych ograniczeń modelu. Wynik~\eqref{eq:ecwynik} jest oszacowaniem modelowym, nie bezpośrednim wskazaniem dla nierozcieńczonego medium. Wcześniejszej liczby 57,45 mS/cm nie zatwierdzono: wymagałaby osobnej identyfikacji modelu nieliniowego, temperatury i składu.
+
+\begin{table}[htbp]\centering
+\caption{Niespójne zapisy przewodności zachowane bez korekty. Udział dotyczy dodanego NaCl względem masy mieszaniny z wodą bazową.}\label{tab:ecsprzeczne}
+\begin{tabular}{@{}rrrr@{}}\toprule
+NaCl [g] & Woda bazowa [g] & Udział masowy [\%] & Wskazanie [$\mu$S/cm] \\\midrule
+0,35 & 101,64 & 0,34317 & 4247 \\
+0,56 & 196,44 & 0,28426 & 9490 \\\bottomrule
+\end{tabular}
+\end{table}
+
+Pierwszy zapis ma większy udział dodanego NaCl i mniejszą przewodność. Dziennik zawiera ponadto przekroczenia zakresu podczas pośrednich dodatków i rozcieńczeń. Nie pozwala to wskazać jednej przyczyny rozbieżności. Do weryfikacji pozostają zapis mas, jednostki, wskazania, mieszanie i temperatura. Nie utworzono z tych punktów monotonicznej krzywej wzorcowej przez usunięcie niewygodnego wyniku.
+
+Wartości warunkowe dla trzech roztworów z 16 października nie zostały użyte jako współrzędne zmierzonych przewodności. Nie ma podstaw do wykresu $A_5(\kappa)$ z liczbową osią przewodności dla tej serii ani do zastąpienia charakterystyki $U(Q)$ numerem roztworu.
+
+\section{Archiwum starsze i nieprzypisane bufory}
+Oscyloskopowy zapis z 26.11.2025 zawiera 8192 próbki kanału 2 przy zapisanej częstotliwości 40 kHz. Minimum wynosi około $-5{,}079\jedn V$, a maksimum $5{,}049\jedn V$. Zapis nie zawiera zsynchronizowanego znacznika uruchomienia wypływu. Nie połączono go z październikową grupą ani nie zinterpretowano jego całego rozstępu jako amplitudy przepływu.
+
+Dwa loggery z 9.06.2026 zawierają po 61 próbek C1 i C2. W pierwszym C1 pozostaje na jednym zapisanym poziomie około $-5{,}305\jedn{mV}$; C2 zmienia się w przybliżeniu od $-1{,}113$ do $-0{,}024\jedn V$. W drugim zakresy wynoszą około $-9{,}011$ do $-5{,}305\jedn{mV}$ dla C1 i $-1{,}578$ do $-0{,}00018\jedn V$ dla C2. Bez kompletnego powiązania kanałów i zdarzeń nie wyznaczono z nich odpowiedzi na przepływ.
+
+Ponadto oba pliki \texttt{dwf3work} zawierają własne bufory po 51 próbek C1 i C2, różne od siedmiu eksportów. Zachowano je jako nieprzypisane konfiguracji. W \plik{Flowmeter_Workspace.dwf3work} C1 obejmuje 4,03066--4,06031 V, a w \plik{Discovery.dwf3work} około $-1{,}598$--$2{,}108\jedn{mV}$. Nie usunięto tych danych i nie potraktowano ich jako kolejnych udanych prób. Ich identyfikację i statystyki zawiera plik \plik{workspace_buffers.csv}.
+
+\section{Granica dostępnego opracowania serii 16 października}
+Źródłowe potwierdzenie ilościowych wyników tego dnia wymaga brakujących eksportów. Dokumentacja fotograficzna i relacja autora potwierdzają rozwój działającego stanowiska, ale nie umożliwiają niezależnego odtworzenia średnich, SD i pełnej liczby próbek. Liczb 0,555, 0,557 i 0,174 V z wcześniejszego opracowania nie wprowadzono do tabel wynikowych. Nie da się obecnie porównać ich rachunkowo z surowymi danymi ani wyjaśnić ewentualnych różnic.

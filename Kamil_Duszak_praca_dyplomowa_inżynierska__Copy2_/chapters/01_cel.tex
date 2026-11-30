@@ -1,0 +1,29 @@
+\section{Motywacja i przedmiot badań}
+Pomiar ilości przepływającej cieczy jest jednym z zadań układów dozowania. W zastosowaniach takich jak automatyczne ekspresy do kawy przydatny byłby przetwornik o niewielkich wymiarach, pozbawiony wirnika w kanale. Punktem wyjścia projektu była możliwość zastosowania indukcji elektromagnetycznej do pomiaru przepływu wody zawierającej jony. Przepływ przewodzącego medium przez obszar pola magnetycznego może wytwarzać różnicę potencjałów między elektrodami. Zjawisko to umożliwia konstrukcję bez ruchomego elementu pomiarowego.
+
+Brak wirnika usuwa jeden z mechanizmów blokowania urządzenia, ale sam w sobie nie dowodzi niezawodności całego przepływomierza. Pozostają wymagania dotyczące szczelności, kontaktu elektrod z cieczą, odporności materiałów, stabilności elektroniki i warunków hydraulicznych. W niniejszej pracy badany jest prototyp laboratoryjny. Nie przeprowadzono kwalifikacji do kontaktu z żywnością, pracy z gorącą wodą ani zabudowy w ekspresie.
+
+\section{Formalny temat i zadania}
+Zgłoszenie tematu pracy inżynierskiej na semestr zimowy 2025/2026 określa temat jako \textit{Projekt, wykonanie oraz charakteryzacja przepływomierza magnetycznego}. Jego angielskie brzmienie to \textit{Design, construction and characterization of a magnetic flow meter}. Termin „elektromagnetyczny” stosowany w tekście precyzuje zasadę przetwarzania; tytuł zachowano w zatwierdzonym brzmieniu.
+
+Z dokumentu wynikają cztery zadania: projekt i wykonanie przepływomierza z elektroniką sterującą i odczytową, wykonanie stanowiska testowego, charakteryzacja urządzenia oraz badanie wpływu twardości wody. Opis zakłada ponadto odniesienie do mechanicznego przepływomierza.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabularx}{\linewidth}{|l|X|}
+\hline
+\textbf{Zadanie} & \textbf{Zakres potwierdzony i ograniczenie}  \\ \hline
+Przetwornik i elektronika & Wykonano modele CAD, wydrukowano prototypy oraz ostateczny korpus, dokumentacja fotograficzna i próby z AD623 oraz Analog Discovery 2. Ustalono jednoznaczny końcowy schemat połączeń.  \\ \hline
+Stanowisko testowe & Udokumentowano stanowisko grawitacyjne z lejkiem oraz stanowisko pomiaru sygnału dla mechanicznego przepływomierza.  \\ \hline
+Charakteryzacja & Dostępna jest ocena odpowiedzi napięciowej i jej zróżnicowania. Wyznaczono charakterystykę $U(Q)$.  \\ \hline
+Wpływ twardości & Nie zbadano wpływu twardości wody (stężenia kationów wielowartościowych metali). W zamian, zbadano wpływ stężenia NaCl w roztworze z wodą.   \\ \hline
+\end{tabularx}
+\caption{Zakres formalny i zakres osiągnięty zadań.}
+\label{tab: Zakres formalny i zakres osiągnięty}
+\end{centering}
+\end{table}
+
+\section{Cel praktyczny i kryteria oceny}
+Celem wykonawczym było zbudowanie układu umożliwiającego zarejestrowanie odpowiedzi przy przepływie cieczy przewodzącej. Ocena obejmuje trzy odrębne poziomy. Pierwszym jest fizyczne wykonanie przetwornika i stanowiska. Drugim jest rejestracja zmiany napięcia związanej z rozpoczęciem przepływu. Trzecim byłoby wzorcowanie względem niezależnie zmierzonego strumienia objętości i określenie niepewności.
+
+Pierwsze pomiary zakończone powodzeniem osiągnięto po licznych próbach z różnymi prototypami przetwornika oraz metodami pomiaru i filtracji sygnału. Dlatego wcześniejsze trudności przedstawiono jako etapy rozwoju konstrukcji. Pozostają one ważne dla wyjaśnienia doboru geometrii i wzmocnienia, ale nie opisują aktualnego projektu jako konstrukcji, której nie udało się uruchomić.

@@ -1,0 +1,50 @@
+\section{Jednostka obserwacji i kontrola duplikatów}
+Jednostką porównania jest niezależna próba, nie pojedynczy plik ani pojedyncza próbka. Siedem październikowych eksportów TXT zawiera po 51 wartości C1. Odpowiadające PNG przedstawiają te same zapisy i nie zwiększają liczby powtórzeń. Rozróżniono oryginalne eksporty, dokumentację konfiguracji i dawne obliczenia przechowywane w katalogach formatki. Tych ostatnich nie użyto jako danych pomiarowych.
+
+W pliku \plik{Logger_project.dwf3logger} odczytano skompresowane bufory i ustawienia. Po odwróceniu kolejności oraz przesunięciu kołowym o 25 elementów wartości C1 zgadzają się z P01 do różnic numerycznych nie większych niż $4{,}45\cdot10^{-16}\jedn{V}$. Projekt jest więc dodatkowym nośnikiem tego przebiegu, a nie ósmą próbą. Kanał C2 i ustawienia zachowano osobno. Sposób zapisu bufora nie może być interpretowany jak zwykły uporządkowany wektor czasu.
+
+Archiwalne CSV i TXT oscyloskopu z 26.11.2025 zawierają ten sam znacznik daty i te same 8192 pary danych, mimo różnic tekstowych. Ich tożsamość sprawdzono numerycznie, nie tylko skrótem pliku. Z kolei dwa eksporty loggera z tego dnia zawierają wyłącznie kolumnę czasu, bez napięcia. Nie policzono ich jako dwóch krzywych odpowiedzi.
+
+\section{Orientacja osi czasu}
+W końcowych eksportach TXT czas rośnie od 0 do 50 s, podczas gdy oryginalne PNG przedstawiają 50 s po lewej i 0 s po prawej stronie. Projekt loggera zapisuje ustawienie \texttt{Right to Left}. Aby zachować kierunek przebiegu oraz ujemne znaczniki podane w nagłówku, zastosowano
+\begin{equation}\tau=-t_{\mathrm{eksport}},\qquad s=\tau-\tau_0,\label{eq:czas}\end{equation}
+gdzie $\tau_0$ oznacza zapisany początek próby, a $s=0$ jest tym znacznikiem. Dla P05 $\tau_0=-41\jedn{s}$, dla pozostałych sześciu prób $-40\jedn{s}$. Znacznik końca jest odpowiednio równy $-18$ lub $-17\jedn{s}$. Przesunięcie $t_{\mathrm{eksport}}-50$ odwracałoby tu porządek zdarzeń względem oryginalnego wykresu i nie zostało zastosowane.
+
+Ta interpretacja dotyczy opisanych zapisów październikowych. Nie narzucono jej starszemu przebiegowi oscyloskopowemu ani loggerom z czerwca. Data eksportu jest metadaną pliku, a nie automatycznie chwilą fizycznego otwarcia. Różnice godzin pomiędzy PNG i TXT tego samego przebiegu nie określają czasu reakcji urządzenia.
+
+\section{Miara odpowiedzi i kontrola jej zasadności}
+Zastosowano opisową miarę porównawczą
+\begin{equation}A_5=\overline U_{[-5,-1]}-\overline U_{[3,7]},\label{eq:a5}\end{equation}
+gdzie granice oznaczają sekundy względem znacznika początku, a każde okno zawiera pięć zapisanych próbek. Dodatnia wartość oznacza spadek napięcia po rozpoczęciu próby. Wybór opóźnionego okna ogranicza bezpośredni udział pierwszych próbek przejścia, ale nie gwarantuje stanu ustalonego. W układzie opróżniającym się grawitacyjnie stan taki może w ogóle nie występować.
+
+Miara nie jest amplitudą samej SEM ani czułością na jednostkę przepływu. Jej zaletą jest jawna, jednakowa reguła dla wszystkich zapisów. Ograniczeniami są dryf, mała liczba próbek, niepewność znacznika i zmiana hydrauliki. Dlatego obok $A_5$ pokazano pełne przebiegi, poziomy obu okien oraz analizę przesunięcia znacznika o $-2,-1,0,1,2\jedn{s}$. Zakres wyników tej analizy jest wskaźnikiem wrażliwości, a nie wyznaczoną niepewnością czasu.
+
+Nie dopasowano wieloparametrowego modelu hydraulicznego do napięcia bez pomiaru odniesienia. Taki model mógłby wyjaśniać kształt krzywej, ale jego dobre dopasowanie nie identyfikowałoby samodzielnie źródła sygnału. Nie odrzucano prób o małej odpowiedzi ani nie wybierano dogodniejszego końcowego podzbioru.
+
+\section{Powtarzalność, dryf i korelacje}
+Średnią i odchylenie standardowe między próbami obliczono tylko dla jawnie wydzielonych grup. Nastawy $9{,}83\jedn{k\Omega}$ i $6{,}60\jedn{k\Omega}$ nie tworzą jednego powtórzenia. Przy drugiej nastawie próba przed dosypaniem soli pozostała oddzielona od trzech późniejszych. Nawet w obrębie grupy nie udokumentowano identyczności wszystkich warunków napełnienia, więc SD opisuje zaobserwowany rozrzut, nie wyłącznie stabilność elektroniki.
+
+W zapisie ogólnym $A_5=\mathbf w^\mathsf T\mathbf U$, gdzie wagi pięciu próbek przed znacznikiem wynoszą $+1/5$, pięciu po nim $-1/5$, a pozostałych zero. Jeżeli znana byłaby macierz kowariancji $\symbf\Sigma$, składowa wariancji wyniosłaby
+\begin{equation}u^2(A_5)=\mathbf w^\mathsf T\symbf\Sigma\mathbf w.\label{eq:cov}\end{equation}
+Zastąpienie tego zapisu sumą wariancji dzielonych przez pięć wymaga niezależności próbek i właściwego modelu stacjonarności. Nie wykazano ich dla tych przebiegów. Reszt po odjęciu trendu nie nazwano czystym szumem elektroniki.
+
+Zasady oddzielania oceny statystycznej, informacji o przyrządach i korelacji wynikają z GUM~\citeD{gum}. W obecnym materiale nie ma danych wystarczających do liczbowego zamknięcia budżetu niepewności. Nie przyjęto niepewności wskazania na podstawie samej liczby cyfr eksportu.
+
+\section{Wzmocnienie, przewodność i przepływ odniesienia}
+Wartości $G$ obliczono z równania~\eqref{eq:gain}. Jeżeli $R_G$ zostało zmierzone, nie należy ponownie dodawać nominalnej tolerancji tego samego rezystora jako niezależnego składnika. Pozostają niepewność pomiaru rezystancji i charakterystyka samego wzmacniacza. Dla prostego modelu $G=1+c/R_G$ czułości wynoszą $\partial G/\partial c=1/R_G$ i $\partial G/\partial R_G=-c/R_G^2$. Użycie specyfikacji błędu wzmocnienia wymaga uniknięcia ponownego liczenia tych samych efektów.
+
+Dla modelu przewodności z równania~\eqref{eq:ec}, po podstawieniu $D=1+Y/X$, pochodne są równe
+\begin{align}
+\frac{\partial\kappa}{\partial X}&=-\frac{Y}{X^2}(Z-b),&
+\frac{\partial\kappa}{\partial Y}&=\frac{Z-b}{X},\\
+\frac{\partial\kappa}{\partial Z}&=D,&
+\frac{\partial\kappa}{\partial b}&=1-D.\label{eq:ecpochodne}
+\end{align}
+Duże $D$ wzmacnia wpływ niepewności $Z$ i $b$. Wspólna waga, ten sam miernik i odniesienie temperatury mogą wprowadzać korelacje. Pochodne dotyczą tylko przyjętego modelu liniowego. Nie opisują błędu wynikającego z jego nieliniowości ani nieznanego składu wody mineralnej.
+
+Gdyby istniały zsynchronizowane pomiary masy, można byłoby zastosować
+\begin{equation}Q_{\mathrm{ref}}=\frac{\Delta m}{\rho\,\Delta t}.\label{eq:qref}\end{equation}
+Gęstość $\rho$ powinna odpowiadać badanemu roztworowi i temperaturze. Okno $\Delta t$ musi odpowiadać oknu analizy napięcia. Przy założeniu niezależności wielkości względna wariancja jest sumą kwadratów względnych niepewności $\Delta m$, $\rho$ i $\Delta t$; przy korelacjach konieczne są dodatkowe wyrazy. Nie znaleziono danych umożliwiających wykonanie takiej kalibracji. Nie zastąpiono ich przewidywaniem przepływu z równania idealnego wypływu.
+
+\section{Rozdzielczość zapisu i próbkowanie}
+Sprawdzono odstępy wartości napięcia i ich zgodność z siatką. Uzyskany krok opisuje zapisane dane i ustawienia, a nie natywny kwant ADC. Rejestracja co 1 s nie pozwala wyznaczyć tłumienia 50 Hz. Wymagałoby to zapisu o odpowiednim paśmie i znanej konfiguracji akwizycji.
