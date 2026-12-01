@@ -1,0 +1,7 @@
+Z uchwytami (Odległość między magnesami 14mm):
+15x8mm  (V = 754mm^3) -> 257mT - 232mT
+10x10mm (V = 628mm^3) -> 187mT - 159mT 
+
+Bez uchwytów (Odległość między magnesami 9mm):
+15x8mm  (V = 754mm^3) -> 412mT - 377mT
+10x10mm (V = 628mm^3) -> 392mT - 309mT 
